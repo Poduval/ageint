@@ -1,0 +1,83 @@
+# CLAUDE.md
+
+R package `rs`: kernel and empirical estimators of the **ageing
+intensity function** L_X(t) (Rasin R.S’s PhD thesis; paper in
+`dev/paper/`). Concept and research are Rasin R S’s; the package is
+engineered and maintained by Rakesh Poduval. Full file map and known
+issues: @PROJECT_INDEX.md.
+
+## Commands
+
+Run from the repo root (renv activates via `.Rprofile`; first run may
+need `renv::restore()`).
+
+``` sh
+Rscript -e 'devtools::document()'      # regenerate man/ and NAMESPACE from roxygen
+Rscript -e 'devtools::load_all()'      # load without installing
+Rscript -e 'devtools::test()'          # run tests/testthat
+Rscript -e 'devtools::check()'         # full R CMD check
+Rscript -e 'devtools::run_examples()'  # roxygen @examples
+```
+
+Releases go through `dev/build-package.R` (document → build to
+`dev/build/` → check → install); see the `release-package` skill.
+
+## Architecture
+
+- `R/distributions.R`: `rinvlomax`, `rsCall` (simulation + true Ai
+  function; RNG state is restored), `print.rsCall`.
+- `R/data.R`, `data/bearings.rda` (built by `data-raw/bearings.R`): the
+  23-lifetime example data.
+- `R/kernel-univariate.R`: `rsKDE` computes Ln (empirical,
+  `rsEmpericalDensity`) and Lk (kernel, `rsEmpericalKernal` ← `rsPDF`,
+  `rsCDF`) at `rsQuantiles` points.
+- Bivariate code (`rsKDE2` & co, `rBED2`) is parked in
+  `dev/experimental/` (not shipped: unfinished, true Ai undefined,
+  `MDBED` is not on CRAN).
+- `R/extract.R`: `rsExtract` aggregates many runs into bias/MSE, with
+  print/summary/plot methods.
+- Results are S3 objects with metadata in attributes (`params`, `seed`,
+  `bw`, `nq`).
+- `data-raw/` holds manual simulation/plot scripts (`simulations/`,
+  `figures/`) and local saved results, **not** automated tests (those
+  are in `tests/testthat/`). `dev/` holds maintainer material: `paper/`,
+  `specs/`, `archive/` (legacy prototypes), `build-package.R`. Neither
+  ships (see `.Rbuildignore`).
+
+## Conventions
+
+- Never hand-edit `NAMESPACE` or `man/*.Rd`; edit roxygen comments in
+  `R/` and run `document()`.
+
+- Exported API uses the `rs` prefix. Spellings `Emperical` / `Kernal`
+  are intentional legacy: do not “fix” them without an explicit
+  breaking-change decision (bump version, note in NEWS).
+
+- Every user-visible change gets a `NEWS.md` entry under a new version
+  heading, plus a `DESCRIPTION` version/Date bump when releasing.
+
+- Simulations must be reproducible: pass/store `seed` (see `rsCall`).
+
+- Keep `.Rbuildignore` in sync when adding top-level non-package files.
+
+- Don’t commit large generated artifacts (`*.RData`, tarballs) without
+  asking; `.RData` is gitignored.
+
+- Commits: grouped by topic, no AI attribution or co-author trailers
+  (see `commit-by-topic` skill and `.claude/rules/git-commits.md`).
+
+Detailed rules live in `.claude/rules/`; task playbooks in
+`.claude/skills/`.
+
+## Known pitfalls (check before building on them)
+
+- Do not add `MDBED` back as a dependency: it is not on CRAN (blocks
+  submission).
+- `README.md` is generated from `README.Rmd`; figures come from
+  `data-raw/readme-figures.R`.
+- Run checks via a copy excluding `renv/` (its `library/` has broken
+  symlinks) and with `Rscript --no-init-file` on R 4.5.
+- `data-raw/results/` is gitignored; saved simulation `.RData` files
+  exist only locally.
+- Simulations of 1000 reps × several sample sizes are slow; use small
+  `m` when verifying.

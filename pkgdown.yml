@@ -1,0 +1,9 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  ageing-intensity: ageing-intensity.html
+last_built: 2026-11-25T17:00Z
+urls:
+  reference: https://poduval.github.io/r-package.rs/reference
+  article: https://poduval.github.io/r-package.rs/articles
