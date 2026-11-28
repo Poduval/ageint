@@ -4,14 +4,16 @@
 \alias{ageint_study-methods}
 \title{Methods for ageint_study objects}
 \arguments{
-\item{x, object}{An \link{ageint_study} object.}
+\item{x, object}{An \link{ageint_study} object (\code{x} for \code{print()} and \code{plot()},
+\code{object} for \code{summary()}).}
 
-\item{...}{Further arguments (ignored for \code{print} and \code{summary}; passed to
-\code{\link[graphics:matplot]{graphics::matplot()}} for \code{plot}).}
+\item{...}{Further arguments: passed to \code{\link[=print]{print()}} for \code{print()}, to
+\code{\link[graphics:matplot]{graphics::matplot()}} for \code{plot()}, ignored by \code{summary()}.}
 }
 \value{
-\code{print()} returns \code{x} invisibly, \code{summary()} a data frame, \code{plot()}
-\code{x} invisibly.
+\code{print()} and \code{plot()} return \code{x} invisibly. \code{summary()} returns a
+data frame with columns \code{position}, \code{empirical} and \code{kernel} (bias (MSE),
+formatted) and \code{RE}, the relative efficiency.
 }
 \description{
 \code{print()} shows the bias/MSE table, \code{summary()} a compact table
@@ -24,4 +26,7 @@ r <- ageint_study(x)
 print(r)
 summary(r)
 plot(r)
+}
+\seealso{
+\code{\link[=ageint_study]{ageint_study()}}
 }

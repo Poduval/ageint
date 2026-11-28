@@ -7,6 +7,7 @@
 #' @param shape Shape parameter \eqn{\alpha > 0}{shape > 0}.
 #' @param scale Scale parameter \eqn{\sigma > 0}{scale > 0}.
 #' @return A numeric vector of `n` random variates.
+#' @seealso [ageint_simulate()], which uses it for `distribution = "invlomax"`.
 #' @examples
 #' set.seed(1)
 #' rinvlomax(5, shape = 2, scale = 1)
@@ -30,25 +31,32 @@ rinvlomax <- function(n, shape = 1, scale = 1) {
 #' | `distribution` | generator | parameters | true \eqn{L_X(t)} |
 #' |:--|:--|:--|:--|
 #' | `"weibull"` | [stats::rweibull()] | `shape`, `scale` | `shape` (constant) |
-#' | `"gompertz"` | [flexsurv::rgompertz()] | `shape`, `rate` | \eqn{t a e^{at} / (e^{at} - 1)} |
+#' | `"gompertz"` | [flexsurv::rgompertz()] | `shape`, `rate` | \eqn{t a e^{at} / (e^{at} - 1)}, `a = shape` |
 #' | `"makeham"` | [VGAM::rmakeham()] | `shape`, `scale`, `epsilon` | see below |
 #' | `"invlomax"` | [rinvlomax()] | `shape`, `scale` | see below |
+#'
+#' For the Gompertz law the true function does not depend on `rate`.
 #'
 #' For the Makeham law in the parameterisation of VGAM the hazard is
 #' \eqn{h(t) = \epsilon + a e^{bt}}{h(t) = epsilon + shape * exp(scale * t)}
 #' (with `a = shape`, `b = scale`), so
 #' \eqn{L_X(t) = b t (\epsilon + a e^{bt}) / (b \epsilon t + a (e^{bt} - 1))}.
 #'
+#' For the inverse Lomax law with \eqn{F(x) = (1 + \sigma/x)^{-\alpha}},
+#' \eqn{L_X(t) = -\sigma\alpha (1 + \sigma/t)^{-\alpha-1} /
+#' (t\, S(t) \log S(t))} with \eqn{S(t) = 1 - F(t)}.
+#'
 #' The generator is seeded with `seed` but the global random number stream of
 #' your session is left untouched.
 #'
-#' @param ... Parameters of the chosen distribution, plus the sample size `n`.
-#'   Unknown names are dropped with a message, missing ones fall back to the
-#'   generator's defaults.
+#' @param ... Named parameters of the chosen distribution, plus the sample size
+#'   `n` (see the table in Details). Unknown names are dropped with a message,
+#'   missing ones fall back to the generator's defaults. At least one valid
+#'   name is required.
 #' @param distribution One of `"weibull"` (default), `"gompertz"`, `"makeham"`
 #'   or `"invlomax"`.
-#' @param seed Integer seed. If `NULL` a random seed is drawn and stored, so any
-#'   run can be reproduced afterwards.
+#' @param seed Integer seed. If `NULL` (default) a random seed is drawn and
+#'   stored in the result, so any run can be reproduced afterwards.
 #' @return An [ageint_sample] object: the numeric sample (`@values`) with the
 #'   parameters used (`@params`), the true ageing intensity function
 #'   (`@ai`, a function of `t`), the `@seed` and the `@distribution`.
@@ -56,6 +64,7 @@ rinvlomax <- function(n, shape = 1, scale = 1) {
 #' Rasin R S, Sunoj S M and Poduval R (2023). Kernel-based Estimation of
 #' Ageing Intensity Function: Properties and Applications. *Austrian Journal of
 #' Statistics*, 52(5), 16-33. \doi{10.17713/ajs.v52i5.1497}
+#' @seealso [ageint_sample] for the result, [ageint_fit()] to estimate from it.
 #' @examples
 #' x <- ageint_simulate(n = 30, shape = 2, seed = 500)
 #' x

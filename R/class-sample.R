@@ -18,9 +18,14 @@
 #' sample as on a plain numeric vector (subsetting returns a plain numeric
 #' vector).
 #'
-#' @param values,params,ai,seed,distribution Property values, see Details.
+#' @param values Numeric vector, the sampled lifetimes.
+#' @param params Named numeric vector of the distribution parameters used.
+#' @param ai Function of `t` returning the true ageing intensity \eqn{L_X(t)}.
+#' @param seed Single number, the seed of the draw.
+#' @param distribution Name of the distribution, one of `"weibull"`,
+#'   `"gompertz"`, `"makeham"`, `"invlomax"`.
 #' @return An object of class `ageint_sample`.
-#' @seealso [ageint_simulate()]
+#' @seealso [ageint_simulate()], [ageint_sample-methods]
 #' @examples
 #' x <- ageint_simulate(n = 10, shape = 2, seed = 1)
 #' length(x)

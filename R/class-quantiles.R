@@ -8,8 +8,10 @@
 #' `print()` and `format()` work as for a numeric vector.
 #'
 #' @param x Numeric vector (the sample), or an [ageint_sample].
-#' @param nq Number of quantiles, default 9 (the deciles).
+#' @param nq Number of quantiles (a single number, at least 1), default 9
+#'   (the deciles). The probabilities are `1/(nq + 1), ..., nq/(nq + 1)`.
 #' @return An object of class `ageint_quantiles`.
+#' @seealso [ageint_fit()], [ageint_sample-methods]
 #' @examples
 #' q <- ageint_quantiles(iris$Sepal.Length, 4)
 #' q

@@ -7,13 +7,14 @@
 ageint_pdf(t, X, bw_method = 1, km_method = 1)
 }
 \arguments{
-\item{t}{Numeric vector of points of interest.}
+\item{t}{Numeric vector of points at which to evaluate the density.}
 
-\item{X}{Numeric vector, the sample.}
+\item{X}{Numeric vector, the sample, or an \link{ageint_sample}.}
 
-\item{bw_method}{Bandwidth rule, see \code{\link[=ageint_kernel]{ageint_kernel()}}.}
+\item{bw_method}{Bandwidth rule: \code{1} (default) normal-reference or \code{2}
+Silverman; see \code{\link[=ageint_kernel]{ageint_kernel()}}.}
 
-\item{km_method}{Kernel, \code{1} Gaussian or \code{2} Epanechnikov.}
+\item{km_method}{Kernel, \code{1} Gaussian (default) or \code{2} Epanechnikov.}
 }
 \value{
 A list with the density \code{values} at \code{t} and the bandwidth \code{bw}.
@@ -27,4 +28,7 @@ set.seed(1)
 x <- rexp(30, 1)
 ageint_pdf(0.3, x)
 ageint_pdf(seq(0, 1, 0.1), x, km_method = 2)
+}
+\seealso{
+\code{\link[=ageint_cdf]{ageint_cdf()}}, \code{\link[=ageint_kernel]{ageint_kernel()}}
 }

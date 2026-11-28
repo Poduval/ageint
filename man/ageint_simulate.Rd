@@ -7,15 +7,16 @@
 ageint_simulate(..., distribution = "weibull", seed = NULL)
 }
 \arguments{
-\item{...}{Parameters of the chosen distribution, plus the sample size \code{n}.
-Unknown names are dropped with a message, missing ones fall back to the
-generator's defaults.}
+\item{...}{Named parameters of the chosen distribution, plus the sample size
+\code{n} (see the table in Details). Unknown names are dropped with a message,
+missing ones fall back to the generator's defaults. At least one valid
+name is required.}
 
 \item{distribution}{One of \code{"weibull"} (default), \code{"gompertz"}, \code{"makeham"}
 or \code{"invlomax"}.}
 
-\item{seed}{Integer seed. If \code{NULL} a random seed is drawn and stored, so any
-run can be reproduced afterwards.}
+\item{seed}{Integer seed. If \code{NULL} (default) a random seed is drawn and
+stored in the result, so any run can be reproduced afterwards.}
 }
 \value{
 An \link{ageint_sample} object: the numeric sample (\verb{@values}) with the
@@ -33,16 +34,22 @@ simulation studies reproducible.
 Supported distributions and the arguments passed through \code{...}:\tabular{llll}{
    \code{distribution} \tab generator \tab parameters \tab true \eqn{L_X(t)} \cr
    \code{"weibull"} \tab \code{\link[stats:rweibull]{stats::rweibull()}} \tab \code{shape}, \code{scale} \tab \code{shape} (constant) \cr
-   \code{"gompertz"} \tab \code{\link[flexsurv:rgompertz]{flexsurv::rgompertz()}} \tab \code{shape}, \code{rate} \tab \eqn{t a e^{at} / (e^{at} - 1)} \cr
+   \code{"gompertz"} \tab \code{\link[flexsurv:rgompertz]{flexsurv::rgompertz()}} \tab \code{shape}, \code{rate} \tab \eqn{t a e^{at} / (e^{at} - 1)}, \code{a = shape} \cr
    \code{"makeham"} \tab \code{\link[VGAM:rmakeham]{VGAM::rmakeham()}} \tab \code{shape}, \code{scale}, \code{epsilon} \tab see below \cr
    \code{"invlomax"} \tab \code{\link[=rinvlomax]{rinvlomax()}} \tab \code{shape}, \code{scale} \tab see below \cr
 }
 
 
+For the Gompertz law the true function does not depend on \code{rate}.
+
 For the Makeham law in the parameterisation of VGAM the hazard is
 \eqn{h(t) = \epsilon + a e^{bt}}{h(t) = epsilon + shape * exp(scale * t)}
 (with \code{a = shape}, \code{b = scale}), so
 \eqn{L_X(t) = b t (\epsilon + a e^{bt}) / (b \epsilon t + a (e^{bt} - 1))}.
+
+For the inverse Lomax law with \eqn{F(x) = (1 + \sigma/x)^{-\alpha}},
+\eqn{L_X(t) = -\sigma\alpha (1 + \sigma/t)^{-\alpha-1} /
+(t\, S(t) \log S(t))} with \eqn{S(t) = 1 - F(t)}.
 
 The generator is seeded with \code{seed} but the global random number stream of
 your session is left untouched.
@@ -59,4 +66,7 @@ g@ai(c(0.5, 1, 2))
 Rasin R S, Sunoj S M and Poduval R (2023). Kernel-based Estimation of
 Ageing Intensity Function: Properties and Applications. \emph{Austrian Journal of
 Statistics}, 52(5), 16-33. \doi{10.17713/ajs.v52i5.1497}
+}
+\seealso{
+\link{ageint_sample} for the result, \code{\link[=ageint_fit]{ageint_fit()}} to estimate from it.
 }

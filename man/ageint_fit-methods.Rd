@@ -6,24 +6,27 @@
 \arguments{
 \item{x}{An \link{ageint_fit} object.}
 
-\item{digits}{Number of significant digits shown.}
+\item{digits}{Number of significant digits shown (default 4).}
 
 \item{ylim}{Optional y-axis limits; by default chosen robustly from the
 finite estimates.}
 
-\item{legend}{Logical; draw a legend?}
+\item{legend}{Logical; draw a legend? Default \code{TRUE}.}
 
 \item{row.names, optional}{Ignored; present for compatibility with the
 \code{as.data.frame()} generic.}
 
-\item{...}{Further arguments passed to \code{\link[=print]{print()}} or \code{\link[graphics:plot]{graphics::plot()}}.}
+\item{...}{Further arguments passed to \code{\link[=print]{print()}} (\code{print}) or
+\code{\link[graphics:plot]{graphics::plot()}} (\code{plot}, which overrides the default axis labels and
+limits); ignored by the others.}
 }
 \value{
-\code{print()} and \code{plot()} return \code{x} invisibly, \code{as.data.frame()} a
-data frame.
+\code{print()} and \code{plot()} return \code{x} invisibly, \code{format()} a character
+string and \code{as.data.frame()} a data frame.
 }
 \description{
-\code{print()} shows a compact table of the estimates, and
+\code{print()} shows a compact table of the estimates, \code{format()}
+returns a one-line description, and
 \code{as.data.frame()} coerces to a data frame with columns \code{t}, \code{Ln}, \code{Lk}, \code{Ai}
 (handy for custom plots). \code{plot()} draws the empirical (\eqn{L_n}) and kernel
 (\eqn{L_k}) estimates against \code{t}, together with the true ageing intensity
@@ -34,4 +37,7 @@ r <- ageint_fit(n = 50, shape = 2, seed = 3)
 r
 head(as.data.frame(r))
 plot(r)
+}
+\seealso{
+\code{\link[=ageint_fit]{ageint_fit()}}
 }

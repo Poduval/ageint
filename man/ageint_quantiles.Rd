@@ -9,7 +9,8 @@ ageint_quantiles(x, nq = 9)
 \arguments{
 \item{x}{Numeric vector (the sample), or an \link{ageint_sample}.}
 
-\item{nq}{Number of quantiles, default 9 (the deciles).}
+\item{nq}{Number of quantiles (a single number, at least 1), default 9
+(the deciles). The probabilities are \verb{1/(nq + 1), ..., nq/(nq + 1)}.}
 }
 \value{
 An object of class \code{ageint_quantiles}.
@@ -27,4 +28,7 @@ Properties, read with \code{@}: \code{values} (the quantiles) and \code{probs}
 q <- ageint_quantiles(iris$Sepal.Length, 4)
 q
 q@probs
+}
+\seealso{
+\code{\link[=ageint_fit]{ageint_fit()}}, \link{ageint_sample-methods}
 }

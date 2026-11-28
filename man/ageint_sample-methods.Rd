@@ -6,11 +6,12 @@
 \arguments{
 \item{x}{An \link{ageint_sample} or \link{ageint_quantiles} object.}
 
-\item{i}{Index.}
+\item{i}{Index: positive, negative or logical subscript, as for a vector.}
 
-\item{digits}{Number of significant digits shown.}
+\item{digits}{Number of significant digits shown (default 4).}
 
-\item{...}{Further arguments passed to \code{\link[=print]{print()}} (ignored by the others).}
+\item{...}{Further arguments passed to \code{\link[=print]{print()}} for \code{print()}; ignored by
+the others.}
 }
 \value{
 \code{print()} returns \code{x} invisibly, \code{format()} a character string,
@@ -29,4 +30,7 @@ length(x)
 x[1:3]
 as.numeric(x)
 format(x)
+}
+\seealso{
+\code{\link[=ageint_simulate]{ageint_simulate()}}, \code{\link[=ageint_quantiles]{ageint_quantiles()}}
 }

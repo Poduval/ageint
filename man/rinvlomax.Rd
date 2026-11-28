@@ -24,3 +24,6 @@ distribution function \eqn{F(x) = (1 + \sigma / x)^{-\alpha}}{F(x) = (1 + scale 
 set.seed(1)
 rinvlomax(5, shape = 2, scale = 1)
 }
+\seealso{
+\code{\link[=ageint_simulate]{ageint_simulate()}}, which uses it for \code{distribution = "invlomax"}.
+}

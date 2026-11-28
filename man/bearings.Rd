@@ -26,4 +26,7 @@ summary(bearings)
 r <- ageint_fit(input = bearings, nq = NULL, bw_value = 21)
 plot(r, ylim = c(0, 8))
 }
+\seealso{
+\code{\link[=ageint_fit]{ageint_fit()}}, which accepts it through \code{input}.
+}
 \keyword{datasets}

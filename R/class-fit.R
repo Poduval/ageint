@@ -16,25 +16,33 @@
 #' * `params`, `seed`, `distribution`: the simulation settings (empty, `NA`
 #'   and `NA` for real data).
 #'
-#' @param ... Sample size `n` and parameters of the distribution, passed to
-#'   [ageint_simulate()] (this includes `seed`). Ignored when `input` is given.
-#' @param distribution One of `"weibull"`, `"gompertz"`, `"makeham"`,
-#'   `"invlomax"`.
-#' @param bw_method Bandwidth rule, see [ageint_kernel()].
-#' @param bw_value Fixed bandwidth, optional; used by the empirical estimator
-#'   (the kernel estimator always uses `bw_method`).
-#' @param km_method Kernel, `1` Gaussian or `2` Epanechnikov.
-#' @param nq Number of sample quantiles at which the estimators are
-#'   evaluated (default 9). If `NULL`, every observation is used.
-#' @param input Optional numeric vector of observed lifetimes (real data);
-#'   then no true function is available and `ai` is `NA`.
-#' @return An object of class `ageint_fit`.
+#' @param ... Sample size `n`, the parameters of the distribution and,
+#'   optionally, `seed`, all passed to [ageint_simulate()]. Ignored when
+#'   `input` is given.
+#' @param distribution Distribution to simulate from: `"weibull"` (default),
+#'   `"gompertz"`, `"makeham"` or `"invlomax"`. Ignored (and stored as `NA`)
+#'   when `input` is given.
+#' @param bw_method Bandwidth rule shared by both estimators: `1`
+#'   (normal-reference, default) or `2` (Silverman); see [ageint_kernel()].
+#' @param bw_value Optional fixed bandwidth (a single positive number) for the
+#'   empirical estimator; the kernel estimator always uses `bw_method`. If
+#'   `NULL` (default) both estimators share the bandwidth given by `bw_method`.
+#' @param km_method Kernel of the kernel estimator: `1` Gaussian (default) or
+#'   `2` Epanechnikov.
+#' @param nq Number of equidistant sample quantiles at which the estimators
+#'   are evaluated (default 9, the deciles); see [ageint_quantiles()]. If
+#'   `NULL`, every observation is used as an evaluation point.
+#' @param input Optional numeric vector of observed lifetimes (real data, at
+#'   least 3 non-negative finite values). No true function is then available
+#'   and `ai` is `NA`.
+#' @return An object of class `ageint_fit`; see Details for its properties.
 #' @references
 #' Rasin R S, Sunoj S M and Poduval R (2023). Kernel-based Estimation of
 #' Ageing Intensity Function: Properties and Applications. *Austrian Journal of
 #' Statistics*, 52(5), 16-33. \doi{10.17713/ajs.v52i5.1497}
-#' @seealso [ageint_study()] to summarise many runs, [bearings] for a
-#'   real-data example.
+#' @seealso [ageint_simulate()] for the simulation step, [ageint_study()] to
+#'   summarise many runs, [bearings] for a real-data example, and
+#'   [ageint_fit-methods] for `print()`, `plot()` and `as.data.frame()`.
 #' @examples
 #' r <- ageint_fit(n = 30, shape = 2, seed = 1)
 #' r

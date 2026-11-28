@@ -1,21 +1,25 @@
 #' Methods for ageint_fit objects
 #'
-#' @description `print()` shows a compact table of the estimates, and
+#' @description `print()` shows a compact table of the estimates, `format()`
+#' returns a one-line description, and
 #' `as.data.frame()` coerces to a data frame with columns `t`, `Ln`, `Lk`, `Ai`
 #' (handy for custom plots). `plot()` draws the empirical (\eqn{L_n}) and kernel
 #' (\eqn{L_k}) estimates against `t`, together with the true ageing intensity
 #' function when it is known.
 #'
 #' @param x An [ageint_fit] object.
-#' @param digits Number of significant digits shown.
+#' @param digits Number of significant digits shown (default 4).
 #' @param ylim Optional y-axis limits; by default chosen robustly from the
 #'   finite estimates.
-#' @param legend Logical; draw a legend?
+#' @param legend Logical; draw a legend? Default `TRUE`.
 #' @param row.names,optional Ignored; present for compatibility with the
 #'   `as.data.frame()` generic.
-#' @param ... Further arguments passed to [print()] or [graphics::plot()].
-#' @return `print()` and `plot()` return `x` invisibly, `as.data.frame()` a
-#'   data frame.
+#' @param ... Further arguments passed to [print()] (`print`) or
+#'   [graphics::plot()] (`plot`, which overrides the default axis labels and
+#'   limits); ignored by the others.
+#' @return `print()` and `plot()` return `x` invisibly, `format()` a character
+#'   string and `as.data.frame()` a data frame.
+#' @seealso [ageint_fit()]
 #' @examples
 #' r <- ageint_fit(n = 50, shape = 2, seed = 3)
 #' r

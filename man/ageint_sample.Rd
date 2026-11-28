@@ -13,7 +13,16 @@ ageint_sample(
 )
 }
 \arguments{
-\item{values, params, ai, seed, distribution}{Property values, see Details.}
+\item{values}{Numeric vector, the sampled lifetimes.}
+
+\item{params}{Named numeric vector of the distribution parameters used.}
+
+\item{ai}{Function of \code{t} returning the true ageing intensity \eqn{L_X(t)}.}
+
+\item{seed}{Single number, the seed of the draw.}
+
+\item{distribution}{Name of the distribution, one of \code{"weibull"},
+\code{"gompertz"}, \code{"makeham"}, \code{"invlomax"}.}
 }
 \value{
 An object of class \code{ageint_sample}.
@@ -47,5 +56,5 @@ x[1:3]
 x@seed
 }
 \seealso{
-\code{\link[=ageint_simulate]{ageint_simulate()}}
+\code{\link[=ageint_simulate]{ageint_simulate()}}, \link{ageint_sample-methods}
 }

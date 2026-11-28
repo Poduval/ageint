@@ -4,16 +4,23 @@
 #' study) into the bias and mean squared error of both estimators at each
 #' evaluation position. With bias \eqn{= \mathrm{mean}(L_X - \hat L)} and
 #' MSE \eqn{= \mathrm{mean}((L_X - \hat L)^2)}; the relative efficiency of the
-#' kernel estimator is \eqn{RE = MSE(L_n) / MSE(L_k)} (see [summary()] in
-#' [ageint_study-methods]).
+#' kernel estimator is \eqn{RE = MSE(L_n) / MSE(L_k)} (see `summary()` in
+#' [ageint_study-methods]). Here \eqn{\hat L} is \eqn{L_n} or \eqn{L_k}
+#' and `NA` estimates are dropped.
 #'
-#' @details Properties, read with `@`: `performance` (a data frame with the
-#' bias and MSE per estimator and position) and `residuals` (a data frame with
-#' the residuals of every run).
+#' @details Properties, read with `@`:
+#' * `performance`: data frame with columns `estimator` (`"Ln"` or `"Lk"`),
+#'   `position` (`"P1"`, `"P2"`, ...), `bias` and `mse`.
+#' * `residuals`: data frame with one row per run and estimator and columns
+#'   `estimator`, `sample`, `bw` (bandwidth of the run) and `P1`, `P2`, ...
+#'   holding \eqn{L_X - \hat L} at each evaluation position.
 #'
-#' @param x A list of [ageint_fit] objects, all evaluated at the same number of
-#'   quantiles.
+#' All runs must come from simulated data, since the true function is needed.
+#'
+#' @param x A non-empty list of [ageint_fit] objects from simulated data, all
+#'   evaluated at the same number of points (`nq`).
 #' @return An object of class `ageint_study`.
+#' @seealso [ageint_study-methods], [ageint_fit()]
 #' @references
 #' Rasin R S, Sunoj S M and Poduval R (2023). Kernel-based Estimation of
 #' Ageing Intensity Function: Properties and Applications. *Austrian Journal of

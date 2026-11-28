@@ -15,6 +15,7 @@
 #' * [ageint_study()]: bias, MSE and relative efficiency over many runs.
 #' * [ageint_kernel()], [ageint_empirical()], [ageint_pdf()], [ageint_cdf()],
 #'   [ageint_quantiles()]: the building blocks.
+#' * [rinvlomax()]: inverse Lomax random numbers.
 #' * [bearings]: real lifetime data.
 #'
 #' @section Classes:
@@ -32,5 +33,4 @@
 "_PACKAGE"
 
 #' @import S7
-#' @importFrom stats rweibull
 NULL

@@ -7,16 +7,18 @@
 ageint_empirical(t, X, bw_method = 1, bw_value = NULL)
 }
 \arguments{
-\item{t}{Numeric vector of points at which to evaluate the estimator.}
+\item{t}{Numeric vector of points (\code{t > 0}) at which to evaluate the
+estimator.}
 
-\item{X}{Numeric vector of observed lifetimes (or an \link{ageint_sample}).}
+\item{X}{Numeric vector of observed lifetimes (at least 3 non-negative,
+finite values) or an \link{ageint_sample}.}
 
-\item{bw_method}{Bandwidth rule: \code{1} is the normal-reference rule
+\item{bw_method}{Bandwidth rule: \code{1} (default) is the normal-reference rule
 \eqn{1.06\, s\, n^{-1/5}}{1.06 * sd * n^(-1/5)}, \code{2} is Silverman's rule
 \eqn{0.9 \min(s, IQR/1.34)\, n^{-1/5}}{0.9 * min(sd, IQR/1.34) * n^(-1/5)}.}
 
-\item{bw_value}{Fixed bandwidth. If \code{NULL} the bandwidth of \code{bw_method} is
-used.}
+\item{bw_value}{Fixed bandwidth, a single positive number (the interval width
+\code{h}). If \code{NULL} (default) the bandwidth of \code{bw_method} is used.}
 }
 \value{
 A numeric vector of estimates (same length as \code{t}; \code{NA} where the

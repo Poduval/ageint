@@ -15,27 +15,34 @@ ageint_fit(
 )
 }
 \arguments{
-\item{...}{Sample size \code{n} and parameters of the distribution, passed to
-\code{\link[=ageint_simulate]{ageint_simulate()}} (this includes \code{seed}). Ignored when \code{input} is given.}
+\item{...}{Sample size \code{n}, the parameters of the distribution and,
+optionally, \code{seed}, all passed to \code{\link[=ageint_simulate]{ageint_simulate()}}. Ignored when
+\code{input} is given.}
 
-\item{distribution}{One of \code{"weibull"}, \code{"gompertz"}, \code{"makeham"},
-\code{"invlomax"}.}
+\item{distribution}{Distribution to simulate from: \code{"weibull"} (default),
+\code{"gompertz"}, \code{"makeham"} or \code{"invlomax"}. Ignored (and stored as \code{NA})
+when \code{input} is given.}
 
-\item{bw_method}{Bandwidth rule, see \code{\link[=ageint_kernel]{ageint_kernel()}}.}
+\item{bw_method}{Bandwidth rule shared by both estimators: \code{1}
+(normal-reference, default) or \code{2} (Silverman); see \code{\link[=ageint_kernel]{ageint_kernel()}}.}
 
-\item{bw_value}{Fixed bandwidth, optional; used by the empirical estimator
-(the kernel estimator always uses \code{bw_method}).}
+\item{bw_value}{Optional fixed bandwidth (a single positive number) for the
+empirical estimator; the kernel estimator always uses \code{bw_method}. If
+\code{NULL} (default) both estimators share the bandwidth given by \code{bw_method}.}
 
-\item{km_method}{Kernel, \code{1} Gaussian or \code{2} Epanechnikov.}
+\item{km_method}{Kernel of the kernel estimator: \code{1} Gaussian (default) or
+\code{2} Epanechnikov.}
 
-\item{nq}{Number of sample quantiles at which the estimators are
-evaluated (default 9). If \code{NULL}, every observation is used.}
+\item{nq}{Number of equidistant sample quantiles at which the estimators
+are evaluated (default 9, the deciles); see \code{\link[=ageint_quantiles]{ageint_quantiles()}}. If
+\code{NULL}, every observation is used as an evaluation point.}
 
-\item{input}{Optional numeric vector of observed lifetimes (real data);
-then no true function is available and \code{ai} is \code{NA}.}
+\item{input}{Optional numeric vector of observed lifetimes (real data, at
+least 3 non-negative finite values). No true function is then available
+and \code{ai} is \code{NA}.}
 }
 \value{
-An object of class \code{ageint_fit}.
+An object of class \code{ageint_fit}; see Details for its properties.
 }
 \description{
 Main entry point of the package. Draws (or takes) a sample of
@@ -71,6 +78,7 @@ Ageing Intensity Function: Properties and Applications. \emph{Austrian Journal o
 Statistics}, 52(5), 16-33. \doi{10.17713/ajs.v52i5.1497}
 }
 \seealso{
-\code{\link[=ageint_study]{ageint_study()}} to summarise many runs, \link{bearings} for a
-real-data example.
+\code{\link[=ageint_simulate]{ageint_simulate()}} for the simulation step, \code{\link[=ageint_study]{ageint_study()}} to
+summarise many runs, \link{bearings} for a real-data example, and
+\link{ageint_fit-methods} for \code{print()}, \code{plot()} and \code{as.data.frame()}.
 }

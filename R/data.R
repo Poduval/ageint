@@ -6,6 +6,7 @@
 #' roughly constant ageing intensity function \eqn{L_X(t) \approx 2}.
 #'
 #' @format A numeric vector of length 23 (millions of revolutions to failure).
+#' @seealso [ageint_fit()], which accepts it through `input`.
 #' @source Lieblein, J. and Zelen, M. (1956). Statistical investigation of the
 #'   fatigue life of deep-groove ball bearings. *Journal of Research of the
 #'   National Bureau of Standards*, 57(5), 273-316.

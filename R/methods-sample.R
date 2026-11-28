@@ -6,11 +6,13 @@
 #' `format()` returns a one-line description.
 #'
 #' @param x An [ageint_sample] or [ageint_quantiles] object.
-#' @param i Index.
-#' @param digits Number of significant digits shown.
-#' @param ... Further arguments passed to [print()] (ignored by the others).
+#' @param i Index: positive, negative or logical subscript, as for a vector.
+#' @param digits Number of significant digits shown (default 4).
+#' @param ... Further arguments passed to [print()] for `print()`; ignored by
+#'   the others.
 #' @return `print()` returns `x` invisibly, `format()` a character string,
 #'   `length()` an integer, `[` and `as.numeric()` numeric vectors.
+#' @seealso [ageint_simulate()], [ageint_quantiles()]
 #' @examples
 #' x <- ageint_simulate(n = 8, shape = 2, seed = 9)
 #' x
@@ -27,7 +29,7 @@ method(length, ageint_quantiles) <- function(x) length(x@values)
 method(`[`, ageint_quantiles) <- function(x, i, ...) x@values[i]
 
 # `as.numeric()` is an internal generic that S7 cannot register, so the S3
-# methods are registered in .onLoad() (see zzz.R) under the qualified class name.
+# methods are registered in .onLoad() (see onload.R) under the qualified class name.
 as_double_values <- function(x, ...) x@values
 
 method(format, ageint_sample) <- function(x, digits = 4, ...) {

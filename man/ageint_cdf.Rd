@@ -7,9 +7,9 @@
 ageint_cdf(t, X)
 }
 \arguments{
-\item{t}{Numeric vector of points of interest.}
+\item{t}{Numeric vector of points at which to evaluate the function.}
 
-\item{X}{Numeric vector, the sample.}
+\item{X}{Numeric vector, the sample, or an \link{ageint_sample}.}
 }
 \value{
 A numeric vector with \eqn{F_n(t)} for each \code{t}.
@@ -21,4 +21,7 @@ evaluated at the points \code{t}.
 \examples{
 ageint_cdf(1, seq(0, 10, 1))
 ageint_cdf(c(1, 3), seq(0, 10, 1))
+}
+\seealso{
+\code{\link[=ageint_pdf]{ageint_pdf()}}, \code{\link[=ageint_kernel]{ageint_kernel()}}
 }

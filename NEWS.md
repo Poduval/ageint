@@ -4,6 +4,11 @@ First CRAN release.
 
 The package is named `ageint`.
 
+The project dates back to August 2021 (first commit on 2021-08-20, as the `rs`
+package, versions 0.0.1 to 0.0.5, last updated in January 2022). The git history
+of this repository starts at the S7 refactoring that produced `ageint`; the
+earlier history is not kept here.
+
 ## S7 classes and new function names
 
 Results are now [S7](https://rconsortium.github.io/S7/) objects with validated
@@ -61,6 +66,13 @@ keep `length()`, `[` and `as.numeric()`; use `@values` for the plain vector.
   restored.
 * Complete documentation: bandwidth rules, return values, references and
   runnable examples for every exported function; package help page `?ageint`.
+* Revised the roxygen documentation of every function and class: each argument
+  now states its default and constraints, `ageint_sample` properties are
+  documented individually, `ageint_study` documents the columns of `@performance`
+  and `@residuals`, `ageint_pdf()`/`ageint_cdf()` document that they accept an
+  `ageint_sample`, the Gompertz and inverse Lomax true functions are spelled out
+  in `ageint_simulate()`, and cross-references (`@seealso`) link the classes,
+  methods and estimators.
 * Added a test suite, GitHub Actions (R CMD check, coverage, pkgdown), a
   `CITATION` file and a pkgdown website.
 * `DESCRIPTION`: proper title and description, `URL`, `BugReports`, `Suggests`.

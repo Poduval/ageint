@@ -24,12 +24,17 @@ check_lifetimes <- function(X, arg = "X") {
 #' [ageint_pdf()], the distribution function with [ageint_cdf()] and \eqn{H} is obtained
 #' by numerical integration of \eqn{h}.
 #'
-#' @param t Numeric vector of points at which to evaluate the estimator.
-#' @param X Numeric vector of observed lifetimes (or an [ageint_sample]).
-#' @param bw_method Bandwidth rule: `1` is the normal-reference rule
+#' @details The bandwidth is computed once from the whole sample `X`
+#' (not from `t`) and returned as the `bw` attribute.
+#'
+#' @param t Numeric vector of points (`t > 0`) at which to evaluate the
+#'   estimator.
+#' @param X Numeric vector of observed lifetimes (at least 3 non-negative,
+#'   finite values) or an [ageint_sample].
+#' @param bw_method Bandwidth rule: `1` (default) is the normal-reference rule
 #'   \eqn{1.06\, s\, n^{-1/5}}{1.06 * sd * n^(-1/5)}, `2` is Silverman's rule
 #'   \eqn{0.9 \min(s, IQR/1.34)\, n^{-1/5}}{0.9 * min(sd, IQR/1.34) * n^(-1/5)}.
-#' @param km_method Kernel: `1` Gaussian, `2` Epanechnikov.
+#' @param km_method Kernel: `1` Gaussian (default), `2` Epanechnikov.
 #' @return A numeric vector of estimates (same length as `t`) with attribute
 #'   `bw`, the bandwidth used.
 #' @references
@@ -80,8 +85,8 @@ ageint_kernel <- function(t, X, bw_method = 1, km_method = 1) {
 #' `t + h`.
 #'
 #' @inheritParams ageint_kernel
-#' @param bw_value Fixed bandwidth. If `NULL` the bandwidth of `bw_method` is
-#'   used.
+#' @param bw_value Fixed bandwidth, a single positive number (the interval width
+#'   `h`). If `NULL` (default) the bandwidth of `bw_method` is used.
 #' @return A numeric vector of estimates (same length as `t`; `NA` where the
 #'   estimator is undefined) with attribute `bw`.
 #' @references
@@ -130,11 +135,13 @@ ageint_empirical <- function(t, X, bw_method = 1, bw_value = NULL) {
 #' @description Gaussian or Epanechnikov kernel density estimate evaluated at
 #' the points `t`.
 #'
-#' @param t Numeric vector of points of interest.
-#' @param X Numeric vector, the sample.
-#' @param bw_method Bandwidth rule, see [ageint_kernel()].
-#' @param km_method Kernel, `1` Gaussian or `2` Epanechnikov.
+#' @param t Numeric vector of points at which to evaluate the density.
+#' @param X Numeric vector, the sample, or an [ageint_sample].
+#' @param bw_method Bandwidth rule: `1` (default) normal-reference or `2`
+#'   Silverman; see [ageint_kernel()].
+#' @param km_method Kernel, `1` Gaussian (default) or `2` Epanechnikov.
 #' @return A list with the density `values` at `t` and the bandwidth `bw`.
+#' @seealso [ageint_cdf()], [ageint_kernel()]
 #' @examples
 #' set.seed(1)
 #' x <- rexp(30, 1)
@@ -170,9 +177,10 @@ ageint_pdf <- function(t, X, bw_method = 1, km_method = 1) {
 #' @description Empirical cumulative distribution function of a sample,
 #' evaluated at the points `t`.
 #'
-#' @param t Numeric vector of points of interest.
-#' @param X Numeric vector, the sample.
+#' @param t Numeric vector of points at which to evaluate the function.
+#' @param X Numeric vector, the sample, or an [ageint_sample].
 #' @return A numeric vector with \eqn{F_n(t)} for each `t`.
+#' @seealso [ageint_pdf()], [ageint_kernel()]
 #' @examples
 #' ageint_cdf(1, seq(0, 10, 1))
 #' ageint_cdf(c(1, 3), seq(0, 10, 1))

@@ -22,6 +22,7 @@ Makeham and inverse Lomax lifetimes, with their true \eqn{L_X}.
 \item \code{\link[=ageint_study]{ageint_study()}}: bias, MSE and relative efficiency over many runs.
 \item \code{\link[=ageint_kernel]{ageint_kernel()}}, \code{\link[=ageint_empirical]{ageint_empirical()}}, \code{\link[=ageint_pdf]{ageint_pdf()}}, \code{\link[=ageint_cdf]{ageint_cdf()}},
 \code{\link[=ageint_quantiles]{ageint_quantiles()}}: the building blocks.
+\item \code{\link[=rinvlomax]{rinvlomax()}}: inverse Lomax random numbers.
 \item \link{bearings}: real lifetime data.
 }
 }
