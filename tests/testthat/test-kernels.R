@@ -232,9 +232,8 @@ test_that("ageint_empirical returns NA for t outside the usable range", {
 
 test_that("ageint_empirical validates bw_value and bw_method", {
   X <- c(1, 2, 4, 7, 8, 11)
-  for (bad in list("a", Inf, NA_real_, c(1, 2), 0, -1, NULL + 0))
-    if (!length(bad)) next else
-      expect_error(ageint_empirical(1, X, bw_value = bad), "positive", info = deparse(bad))
+  for (bad in list("a", Inf, NA_real_, c(1, 2), 0, -1, numeric(0)))
+    expect_error(ageint_empirical(1, X, bw_value = bad), "positive", info = deparse(bad))
   expect_error(ageint_empirical(1, X, bw_method = 5))
 })
 

@@ -221,3 +221,10 @@ test_that("ageint_quantiles methods: indexing, print digits, validation on assig
   expect_error(set_prop(q, "values", 1:2), "same length")
   expect_equal(as.double(q), q@values)
 })
+
+test_that("plot.ageint_fit widens a flat y range (all estimates identical)", {
+  pdf(NULL); on.exit(dev.off())
+  flat <- fit()
+  for (nm in c("ln", "lk", "ai")) flat <- set_prop(flat, nm, rep(2, 9))
+  expect_silent(plot(flat))
+})
