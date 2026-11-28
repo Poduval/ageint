@@ -28,6 +28,9 @@ Reproducible lifetimes with their true ageing intensity function.
 
 ## Building blocks
 
+Density, distribution function and evaluation points used by the
+estimators.
+
 - [`ageint_pdf()`](https://poduval.github.io/ageint/reference/ageint_pdf.md)
   : Kernel density estimate
 - [`ageint_cdf()`](https://poduval.github.io/ageint/reference/ageint_cdf.md)
@@ -36,6 +39,8 @@ Reproducible lifetimes with their true ageing intensity function.
   : Equidistant sample quantiles (S7 class)
 
 ## Monte Carlo summaries
+
+Bias, mean squared error and relative efficiency over many runs.
 
 - [`ageint_study()`](https://poduval.github.io/ageint/reference/ageint_study.md)
   : Summarise many ageing intensity runs
