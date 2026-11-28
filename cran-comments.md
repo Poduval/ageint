@@ -18,5 +18,3 @@ This is the first CRAN submission of `ageint` (version 0.1.0).
 * The package implements the estimators described in
   <doi:10.17713/ajs.v52i5.1497>, cited in the Description field and in
   `inst/CITATION`.
-* The spellings `Emperical` and `Kernal` in two function names are historical
-  and kept for backward compatibility.
