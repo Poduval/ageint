@@ -41,6 +41,10 @@ ageint_study <- new_class(
         !all(vapply(x, S7_inherits, logical(1), ageint_fit)))
       stop("`x` must be a list of ageint_fit objects", call. = FALSE)
 
+    if (any(vapply(x, function(f) all(is.na(f@ai)), logical(1))))
+      stop("All ageint_fit results must come from simulated data (the true ",
+           "function is needed)", call. = FALSE)
+
     nc <- unique(vapply(x, function(x) length(x@ln), numeric(1)))
     if (length(nc) != 1L)
       stop("All ageint_fit results must have the same number of evaluation points",

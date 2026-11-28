@@ -68,7 +68,8 @@ ageint_fit <- new_class(
                          nq = 9, input = NULL) {
 
     check_distribution(distribution)
-    if (!is.null(nq) && (length(nq) != 1L || !is.numeric(nq) || nq < 1))
+    if (!is.null(nq) && (length(nq) != 1L || !is.numeric(nq) || is.na(nq) ||
+                         nq < 1 || nq != round(nq)))
       stop("`nq` must be NULL or a single positive integer", call. = FALSE)
 
     # Prepare random variable

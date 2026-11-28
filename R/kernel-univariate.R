@@ -120,6 +120,7 @@ ageint_empirical <- function(t, X, bw_method = 1, bw_value = NULL) {
 
   # function used for calculation
   Lxt <- function(t) {
+    if (is.na(t)) return(NA_real_)
     Ht1 <- sum(t > h_intervals) - 1
     Ht2 <- sum(t + h > h_intervals) - 1
     Ns1 <- sum(h_intervals[names(h_intervals) == Ht1] <= X)
@@ -127,7 +128,7 @@ ageint_empirical <- function(t, X, bw_method = 1, bw_value = NULL) {
     out <- -t * (Ns1 - Ns2) / (Ns1 * h * log(Ns1 / n))
     ifelse(is.finite(out), out, NA_real_)
   }
-  structure(unlist(lapply(t, Lxt)), bw = h)
+  structure(vapply(t, Lxt, numeric(1)), bw = h)
 }
 
 #' Kernel density estimate
@@ -152,7 +153,8 @@ ageint_empirical <- function(t, X, bw_method = 1, bw_value = NULL) {
 ageint_pdf <- function(t, X, bw_method = 1, km_method = 1) {
   X <- lifetimes(X)
 
-  stopifnot(bw_method %in% 1:2, km_method %in% 1:2)
+  stopifnot(length(bw_method) == 1L, bw_method %in% 1:2,
+            length(km_method) == 1L, km_method %in% 1:2)
   n <- length(X)
 
   # calculating band width

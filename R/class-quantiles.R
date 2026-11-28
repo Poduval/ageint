@@ -8,7 +8,7 @@
 #' `print()` and `format()` work as for a numeric vector.
 #'
 #' @param x Numeric vector (the sample), or an [ageint_sample].
-#' @param nq Number of quantiles (a single number, at least 1), default 9
+#' @param nq Number of quantiles (a single whole number, at least 1), default 9
 #'   (the deciles). The probabilities are `1/(nq + 1), ..., nq/(nq + 1)`.
 #' @return An object of class `ageint_quantiles`.
 #' @seealso [ageint_fit()], [ageint_sample-methods]
@@ -23,7 +23,8 @@ ageint_quantiles <- new_class(
   properties = list(values = class_numeric, probs = class_numeric),
   constructor = function(x, nq = 9) {
     x <- lifetimes(x)
-    stopifnot(is.numeric(x), length(nq) == 1L, nq >= 1)
+    stopifnot(is.numeric(x), length(nq) == 1L, is.numeric(nq), nq >= 1,
+              nq == round(nq))
     q <- seq(0, 1, length.out = nq + 2)
     new_object(S7_object(),
                values = as.numeric(quantile(x, probs = q))[2:(nq + 1)],

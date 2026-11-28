@@ -47,10 +47,13 @@ method(plot, ageint_study) <- function(x, ...) {
   op <- par(mfrow = c(1, 2)); on.exit(par(op))
   i <- seq_len(nrow(Ln))
   for (m in c("bias", "mse")) {
-    matplot(i, cbind(Ln[[m]], Lk[[m]]), type = "o", pch = c(16, 17), lty = 1,
-            col = c("#1f77b4", "#d62728"), lwd = 2, xaxt = "n",
-            xlab = "evaluation point", ylab = toupper(m),
-            main = if (m == "bias") "Bias" else "Mean squared error", ...)
+    args <- list(x = i, y = cbind(Ln[[m]], Lk[[m]]), type = "o",
+                 pch = c(16, 17), lty = 1, col = c("#1f77b4", "#d62728"),
+                 lwd = 2, xaxt = "n", xlab = "evaluation point",
+                 ylab = toupper(m),
+                 main = if (m == "bias") "Bias" else "Mean squared error")
+    args[names(list(...))] <- NULL
+    do.call(matplot, c(args, list(...)))
     graphics::axis(1, at = i, labels = Ln$position)
     if (m == "mse") legend("topright", c("Ln", "Lk"), pch = c(16, 17),
                            col = c("#1f77b4", "#d62728"), lty = 1, bty = "n")

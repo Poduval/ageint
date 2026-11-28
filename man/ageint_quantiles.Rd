@@ -9,7 +9,7 @@ ageint_quantiles(x, nq = 9)
 \arguments{
 \item{x}{Numeric vector (the sample), or an \link{ageint_sample}.}
 
-\item{nq}{Number of quantiles (a single number, at least 1), default 9
+\item{nq}{Number of quantiles (a single whole number, at least 1), default 9
 (the deciles). The probabilities are \verb{1/(nq + 1), ..., nq/(nq + 1)}.}
 }
 \value{

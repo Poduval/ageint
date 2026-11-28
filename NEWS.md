@@ -56,6 +56,16 @@ keep `length()`, `[` and `as.numeric()`; use `@values` for the plain vector.
 * The `print()` and `summary()` methods for `ageint_study` follow the generic
   signatures (`...`), and `print()` returns its argument invisibly.
 * `ageint_fit(input = )` now returns `@ai` as a vector of `NA` of the right length.
+* `ageint_empirical()` returns `numeric(0)` (not an empty list with a deprecation
+  warning) for an empty `t`, and no longer warns about recycling when `t` contains `NA`.
+* `ageint_pdf()` (and so `ageint_kernel()`) rejects vector-valued `bw_method` and
+  `km_method` instead of silently recycling them.
+* `ageint_quantiles()` and `ageint_fit()` reject a non-integer `nq` (`nq = 2.5` used to
+  return two quantiles).
+* `plot()` for `ageint_study` accepts `main` (and other arguments that it sets itself) in
+  `...` instead of failing with a duplicated argument.
+* `ageint_study()` gives a clear error for fits of real data (no true function) instead
+  of returning `NaN` tables.
 
 ## New features
 
