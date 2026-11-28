@@ -13,9 +13,14 @@ Pattern:
 ```r
 devtools::load_all()
 sample_size <- rep(c(30, 50, 100), each = m)        # m = 1000 for thesis; use 10-20 to verify
+# preferred: ageint_replicate() seeds every run and can use several cores
+res <- ageint_replicate(n = c(30, 50, 100), reps = m, shape = 2, scale = 2,
+         bw_value = 1.5, seed = 1, cores = 4, study = TRUE)   # named list of studies
+lapply(res, summary)                                   # bias (MSE) for Ln and Lk, plus RE
+# plain loop alternative:
 r <- suppressMessages(lapply(sample_size, ageint_fit,
        shape = 2, scale = 2, bw_value = 1.5, distribution = "weibull"))
-res <- ageint_study(r); summary(res)                   # bias (MSE) for Ln and Lk, plus RE
+res <- ageint_study(r); summary(res)
 # reproduce exactly:
 seed <- vapply(r, function(x) x@seed, numeric(1))
 r2 <- mapply(ageint_fit, n = sample_size, seed = seed,
