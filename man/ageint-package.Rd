@@ -50,13 +50,13 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Rakesh Poduval \email{poduval.rakesh@icloud.com}
+\strong{Maintainer}: Rakesh Poduval \email{poduval.rakesh@icloud.com} [copyright holder]
 
 Authors:
 \itemize{
-  \item Rakesh Poduval \email{poduval.rakesh@icloud.com}
-  \item R S Rasin \email{rasinrs@gmail.com}
-  \item S M Sunoj
+  \item Rakesh Poduval \email{poduval.rakesh@icloud.com} [copyright holder]
+  \item R S Rasin \email{rasinrs@gmail.com} [copyright holder]
+  \item S M Sunoj [copyright holder]
 }
 
 }

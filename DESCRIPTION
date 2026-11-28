@@ -5,14 +5,14 @@ Date: 2026-11-25
 Authors@R: 
     c(person(given = "R S",
              family = "Rasin",
-             role = "aut",
+             role = c("aut", "cph"),
              email = "rasinrs@gmail.com"),
       person(given = "S M",
              family = "Sunoj",
-             role = "aut"),
+             role = c("aut", "cph")),
       person(given = "Rakesh",
              family = "Poduval",
-             role = c("aut", "cre"),
+             role = c("aut", "cre", "cph"),
              email = "poduval.rakesh@icloud.com"))
 Description: Non-parametric estimators of the ageing intensity function of a
     lifetime distribution, the ratio of the hazard rate to the average hazard
