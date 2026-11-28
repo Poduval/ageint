@@ -63,9 +63,10 @@ simulation studies reproducible.</p>
 
 <dl><dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Named parameters of the chosen distribution, plus the sample size
-<code>n</code> (see the table in Details). Unknown names are dropped with a message,
-missing ones fall back to the generator's defaults. At least one valid
-name is required.</p></dd>
+<code>n</code> (see the table in Details). Unknown names are dropped with a message.
+Parameters that have a default in the generator (such as <code>scale</code>) may be
+omitted; <code>n</code> (and <code>shape</code> for the Weibull and Makeham laws) has no default and
+is required, otherwise an error is raised. At least one valid name is required.</p></dd>
 
 
 <dt id="arg-distribution">distribution<a class="anchor" aria-label="anchor" href="#arg-distribution"></a></dt>

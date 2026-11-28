@@ -178,7 +178,7 @@ citation("ageint")
 - **S M Sunoj**: co-author of the research paper and the package
   ([LinkedIn](https://www.linkedin.com/in/sunoj-s-m-78b816a)).
 - **Rakesh Poduval**: package engineer and maintainer
-  ([LinkedIn](https://www.linkedin.com/in/poduvalrakesh/)).
+  ([LinkedIn](https://www.linkedin.com/in/poduvalrakesh)).
 
 ## 🤝 Contributing
 

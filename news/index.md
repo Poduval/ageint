@@ -11,6 +11,14 @@ the `rs` package, versions 0.0.1 to 0.0.5, last updated in January
 2022). The git history of this repository starts at the S7 refactoring
 that produced `ageint`; the earlier history is not kept here.
 
+### Clearer errors in simulation
+
+- [`ageint_simulate()`](https://poduval.github.io/ageint/reference/ageint_simulate.md)
+  now stops with an informative error when a required parameter (`n`, or
+  `shape` for the Weibull and Makeham laws, which have no default) is
+  missing, instead of announcing a default and failing with an obscure
+  message.
+
 ### Faster simulation studies
 
 - Added

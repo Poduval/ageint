@@ -42,16 +42,6 @@ data frame with columns `position`, `empirical` and `kernel` (bias
 
 ``` r
 x <- lapply(rep(40, 5), ageint_fit, shape = 1, scale = 2, distribution = "weibull")
-#> Following parameters are missing, set to default --> n
-#> Following parameters are not usable, removing them --> 
-#> Following parameters are missing, set to default --> n
-#> Following parameters are not usable, removing them --> 
-#> Following parameters are missing, set to default --> n
-#> Following parameters are not usable, removing them --> 
-#> Following parameters are missing, set to default --> n
-#> Following parameters are not usable, removing them --> 
-#> Following parameters are missing, set to default --> n
-#> Following parameters are not usable, removing them --> 
 r <- ageint_study(x)
 print(r)
 #>    estimator position       bias        mse

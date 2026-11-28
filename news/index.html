@@ -41,6 +41,11 @@
 <p>The package is named <code>ageint</code>.</p>
 <p>The project dates back to August 2021 (first commit on 2021-08-20, as the <code>rs</code> package, versions 0.0.1 to 0.0.5, last updated in January 2022). The git history of this repository starts at the S7 refactoring that produced <code>ageint</code>; the earlier history is not kept here.</p>
 <div class="section level3">
+<h3 id="clearer-errors-in-simulation-0-1-0">Clearer errors in simulation<a class="anchor" aria-label="anchor" href="#clearer-errors-in-simulation-0-1-0"></a></h3>
+<ul><li>
+<code><a href="../reference/ageint_simulate.html">ageint_simulate()</a></code> now stops with an informative error when a required parameter (<code>n</code>, or <code>shape</code> for the Weibull and Makeham laws, which have no default) is missing, instead of announcing a default and failing with an obscure message.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="faster-simulation-studies-0-1-0">Faster simulation studies<a class="anchor" aria-label="anchor" href="#faster-simulation-studies-0-1-0"></a></h3>
 <ul><li>Added <code><a href="../reference/ageint_replicate.html">ageint_replicate()</a></code>, which runs many <code><a href="../reference/ageint_fit.html">ageint_fit()</a></code> replications, optionally in parallel (<code>cores</code>, base <code>parallel</code>; or <code>backend = "future"</code> with <code>future.apply</code>), and can return the <code><a href="../reference/ageint_study.html">ageint_study()</a></code> summary directly (<code>study = TRUE</code>). Every run gets its own seed derived from a master <code>seed</code>, so results do not depend on <code>cores</code>.</li>
 <li>

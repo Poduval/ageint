@@ -60,16 +60,6 @@ Journal of Statistics*, 52(5), 16-33.
 
 ``` r
 x <- lapply(rep(40, 5), ageint_fit, shape = 1, scale = 2, distribution = "weibull")
-#> Following parameters are missing, set to default --> n
-#> Following parameters are not usable, removing them --> 
-#> Following parameters are missing, set to default --> n
-#> Following parameters are not usable, removing them --> 
-#> Following parameters are missing, set to default --> n
-#> Following parameters are not usable, removing them --> 
-#> Following parameters are missing, set to default --> n
-#> Following parameters are not usable, removing them --> 
-#> Following parameters are missing, set to default --> n
-#> Following parameters are not usable, removing them --> 
 r <- ageint_study(x)
 r
 #>    estimator position        bias        mse

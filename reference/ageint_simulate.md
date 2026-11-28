@@ -18,9 +18,11 @@ ageint_simulate(..., distribution = "weibull", seed = NULL)
 - ...:
 
   Named parameters of the chosen distribution, plus the sample size `n`
-  (see the table in Details). Unknown names are dropped with a message,
-  missing ones fall back to the generator's defaults. At least one valid
-  name is required.
+  (see the table in Details). Unknown names are dropped with a message.
+  Parameters that have a default in the generator (such as `scale`) may
+  be omitted; `n` (and `shape` for the Weibull and Makeham laws) has no
+  default and is required, otherwise an error is raised. At least one
+  valid name is required.
 
 - distribution:
 
