@@ -162,7 +162,8 @@ identical(a@lk, b@lk)
 
 - Vignette: `vignette("ageing-intensity", package = "ageint")`
 - Function reference: `?ageint`
-- Changes: [NEWS.md](NEWS.md)
+- Changes:
+  [NEWS.md](https://github.com/Poduval/ageint/blob/main/NEWS.md)
 
 ## 📝 Citation
 
@@ -176,11 +177,11 @@ citation("ageint")
   package; co-author of the package
   ([LinkedIn](https://www.linkedin.com/in/rasin-r-s-82196a32/)).
 - **S M Sunoj**: co-author of the research paper and the package
-  ([LinkedIn](https://www.linkedin.com/in/sunoj-s-m-78b816a/)).
+  ([LinkedIn](https://www.linkedin.com/in/sunoj-s-m-78b816a)).
 - **Rakesh Poduval**: package engineer and maintainer
   ([LinkedIn](https://www.linkedin.com/in/poduvalrakesh/)).
 
 ## 🤝 Contributing
 
 Issues and pull requests are welcome; see
-[CONTRIBUTING.md](CONTRIBUTING.md).
+[CONTRIBUTING.md](https://github.com/Poduval/ageint/blob/main/CONTRIBUTING.md).
