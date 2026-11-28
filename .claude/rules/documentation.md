@@ -13,7 +13,8 @@ paths:
   `@description`, `@param` for each argument, `@return`/`@returns`, runnable `@examples`, `@export`,
   and `@importFrom` for each external function.
 - `NAMESPACE` and `man/*.Rd` are generated. Never edit by hand; run `devtools::document()` and commit the diff.
-- S3 methods (`print.*`, `summary.*`) must keep the generic's signature, i.e. include `...`.
+- S7 methods on base generics (`print`, `summary`, `plot`, ...) must keep the generic's signature, i.e. include `...`.
+  Document them with a `NULL` topic block (`@name <class>-methods`) above the `method(...) <-` assignments.
 - Fill in the empty bandwidth text ("1: , 2:") when touching those docs: method 1 is the normal-reference
   rule `1.06 * sd * n^(-1/5)`, method 2 is Silverman `0.9 * min(sd, IQR/1.34) * n^(-1/5)`.
 - Every user-visible change adds a bullet to `NEWS.md` under a new top heading

@@ -1,4 +1,4 @@
-# Assistant skills for the `rs` package
+# Assistant skills for the `ageint` package
 
 Skills are short instruction files (`SKILL.md`) that a coding assistant such as Claude Code loads
 when a task matches the skill's `description`. They live in `.claude/skills/<name>/` and are
@@ -8,8 +8,8 @@ excluded from the built package (`.Rbuildignore`). Standing rules live separatel
 
 | Skill | Use it to |
 |---|---|
-| `add-distribution` | Add a lifetime distribution (generator plus true ageing intensity) to `rsCall` / `rsKDE`. |
-| `add-tests` | Create or extend testthat tests for `rs` functions. |
+| `add-distribution` | Add a lifetime distribution (generator plus true ageing intensity) to `ageint_simulate` / `ageint_fit`. |
+| `add-tests` | Create or extend testthat tests for `ageint` functions. |
 | `commit-by-topic` | Commit changes as topic-grouped commits with no AI attribution. |
 | `document-api` | Fix roxygen2 docs, NAMESPACE exports and NEWS entries. |
 | `export-bivariate` | Finish and ship `rsKDE2` and the other bivariate functions. |

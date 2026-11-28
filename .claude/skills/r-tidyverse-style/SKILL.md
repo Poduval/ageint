@@ -13,7 +13,7 @@ metadata:
 license: MIT
 ---
 
-> **Repo notes (rs package):** Behaviour-preserving only: do not rename Emperical/Kernal functions, do not alter estimator formulas, and keep the rs prefix and camelCase exports from .claude/rules/r-code-style.md, which wins on conflicts. Upstream: posit-dev/skills r-lib, MIT.
+> **Repo notes (ageint package):** Behaviour-preserving only: do not alter estimator formulas, and keep the `ageint_` snake_case exports from .claude/rules/r-code-style.md, which wins on conflicts. Upstream: posit-dev/skills r-lib, MIT.
 
 
 # Tidyverse style for R package code

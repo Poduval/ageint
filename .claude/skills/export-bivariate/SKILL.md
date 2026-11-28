@@ -11,7 +11,7 @@ State at indexing time: code in `R/kernel-bivariate.R`, exercised only through
 Work list (verify each defect first, as they were spotted by reading, not by running):
 1. Add `MDBED` to `DESCRIPTION` Imports (code calls `MDBED::rBED`).
 2. `rsKDE2` passes `bw_value` to `rsEmpericalDensity2`, whose argument is `bw_values` (a `list(hi, hj)`).
-3. `rsKDE2` reads `XY$x`, `XY$y` from `rsCall(...)` output; check what `MDBED::rBED` returns and that attributes
+3. `rsKDE2` reads `XY$x`, `XY$y` from `ageint_simulate(...)` output; check what `MDBED::rBED` returns and that attributes
    (`params`, `Ai`, `seed`) survive. `Ai` is `1` for `biExponential` (a constant, not a function).
 4. `rsKDE2` validates `stopifnot(length(Ln) == length(Lk))` on lists and compares `attr(Lk, "bw")` while
    `Lk` is a list with `$bw`; likely never meaningful.
