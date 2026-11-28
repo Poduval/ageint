@@ -13,6 +13,7 @@ excluded from the built package (`.Rbuildignore`). Standing rules live separatel
 | `commit-by-topic` | Commit changes as topic-grouped commits with no AI attribution. |
 | `document-api` | Fix roxygen2 docs, NAMESPACE exports and NEWS entries. |
 | `export-bivariate` | Finish and ship `rsKDE2` and the other bivariate functions. |
+| `cran-release-readiness` | Pick the semver bump from new commits, update DESCRIPTION and NEWS, run the full CRAN gate and report go/no-go. |
 | `release-package` | Bump version, update NEWS, document, check and build a tarball into `dev/build/`. |
 | `run-simulation-study` | Run or adapt Monte Carlo studies of the Ln/Lk estimators. |
 
