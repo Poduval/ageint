@@ -5,9 +5,9 @@ description: Create or extend testthat tests for rs functions. Use when adding f
 
 # Add tests
 
-Follow `.claude/rules/testing.md`. Existing scaffold: `tests/testthat.R`, `tests/testthat/test-univariate.R`.
+Follow `.claude/rules/testing.md`. Existing scaffold: `tests/testthat.R` and `tests/testthat/test-*.R` (distributions, kernels, methods, replicate, golden, onload). Helpers (`print_visible`, `set_prop`) are in `helper-print.R`. For a full review use `test-audit`; for the boundary-case list use `test-edge-cases`.
 
-Checklist per function:
+Checklist per function (all argument variants, every error branch, edge cases):
 - Output class/length/properties (`ageint_fit`: `@ln`, `@lk`, `@ai`, `@t`, `@seed`, `@bw`, `@params`, `@nq`);
   check S7 classes with `S7::S7_inherits(x, ageint_fit)`, validator failures with `expect_error()`.
 - Determinism: same `seed` ⇒ identical sample/results.
