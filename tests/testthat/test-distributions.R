@@ -94,6 +94,16 @@ test_that("ageint_simulate validates input and reports ignored parameters", {
   suppressMessages(expect_message(ageint_simulate(n = 5, shape = 1), "missing"))
 })
 
+test_that("ageint_simulate gives a clear error when a required parameter is missing", {
+  expect_error(ageint_simulate(n = 5), "Required parameter.*shape")
+  expect_error(ageint_simulate(shape = 1), "Required parameter.*n")
+  expect_error(ageint_simulate(n = 5, distribution = "makeham", seed = 1),
+               "Required parameter.*shape")
+  # Gompertz and inverse Lomax generators default every parameter except `n`
+  expect_message(ageint_simulate(n = 5, distribution = "gompertz", seed = 1),
+                 "missing")
+})
+
 test_that("print.ageint_simulate summarises the draw", {
   x <- suppressMessages(ageint_simulate(n = 5, shape = 2, seed = 9))
   expect_output(print(x), "ageint_sample.*weibull")

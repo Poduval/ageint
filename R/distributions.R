@@ -50,9 +50,10 @@ rinvlomax <- function(n, shape = 1, scale = 1) {
 #' your session is left untouched.
 #'
 #' @param ... Named parameters of the chosen distribution, plus the sample size
-#'   `n` (see the table in Details). Unknown names are dropped with a message,
-#'   missing ones fall back to the generator's defaults. At least one valid
-#'   name is required.
+#'   `n` (see the table in Details). Unknown names are dropped with a message.
+#'   Parameters that have a default in the generator (such as `scale`) may be
+#'   omitted; `n` (and `shape` for the Weibull and Makeham laws) has no default and
+#'   is required, otherwise an error is raised. At least one valid name is required.
 #' @param distribution One of `"weibull"` (default), `"gompertz"`, `"makeham"`
 #'   or `"invlomax"`.
 #' @param seed Integer seed. If `NULL` (default) a random seed is drawn and
@@ -89,6 +90,13 @@ ageint_simulate <- function(..., distribution = "weibull", seed = NULL) {
 
   # Parameter bookkeeping
   p <- list(...)
+  # Resolve positional arguments (e.g. `ageint_fit(40, shape = 2)`) to names
+  if (length(p) && (is.null(names(p)) || any(!nzchar(names(p))))) {
+    mc <- tryCatch(
+      match.call(distribution_fn, as.call(c(list(quote(f)), p))),
+      error = function(e) NULL)
+    if (!is.null(mc)) p <- as.list(mc)[-1L]
+  }
   p_nms <- names(p)
   d_nms <- names(formals(distribution_fn))
   d_nms <- d_nms[nchar(d_nms) > 0]
@@ -100,6 +108,14 @@ ageint_simulate <- function(..., distribution = "weibull", seed = NULL) {
   if (!length(input_param))
     stop("No valid parameters provided; `", distribution,
          "` accepts: ", paste(d_nms, collapse = ", "), call. = FALSE)
+
+  # Parameters without a default in the generator (e.g. `n`, `shape`) are required
+  fm <- formals(distribution_fn)
+  required <- names(fm)[vapply(fm, function(a) identical(a, quote(expr = )), logical(1))]
+  required_missing <- intersect(missing_params, required)
+  if (length(required_missing))
+    stop("Required parameter(s) missing for `", distribution, "`: ",
+         paste(required_missing, collapse = ", "), call. = FALSE)
 
   if (length(missing_params))
     message("Following parameters are missing, set to default --> ",
