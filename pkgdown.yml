@@ -3,7 +3,7 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   ageing-intensity: ageing-intensity.html
-last_built: 2026-11-25T17:00Z
+last_built: 2026-11-28T10:39Z
 urls:
-  reference: https://poduval.github.io/r-package.rs/reference
-  article: https://poduval.github.io/r-package.rs/articles
+  reference: https://poduval.github.io/ageint/reference
+  article: https://poduval.github.io/ageint/articles

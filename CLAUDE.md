@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-R package `rs`: kernel and empirical estimators of the **ageing
+R package `ageint`: kernel and empirical estimators of the **ageing
 intensity function** L_X(t) (Rasin R.S’s PhD thesis; paper in
 `dev/paper/`). Concept and research are Rasin R S’s; the package is
 engineered and maintained by Rakesh Poduval. Full file map and known
@@ -24,20 +24,25 @@ Releases go through `dev/build-package.R` (document → build to
 
 ## Architecture
 
-- `R/distributions.R`: `rinvlomax`, `rsCall` (simulation + true Ai
-  function; RNG state is restored), `print.rsCall`.
+- `R/distributions.R`: `rinvlomax`, `ageint_simulate` (simulation + true
+  Ai function; RNG state is restored).
 - `R/data.R`, `data/bearings.rda` (built by `data-raw/bearings.R`): the
   23-lifetime example data.
-- `R/kernel-univariate.R`: `rsKDE` computes Ln (empirical,
-  `rsEmpericalDensity`) and Lk (kernel, `rsEmpericalKernal` ← `rsPDF`,
-  `rsCDF`) at `rsQuantiles` points.
+- `R/kernel-univariate.R`: `ageint_fit` computes Ln (empirical,
+  `ageint_empirical`) and Lk (kernel, `ageint_kernel` ← `ageint_pdf`,
+  `ageint_cdf`) at `ageint_quantiles` points.
 - Bivariate code (`rsKDE2` & co, `rBED2`) is parked in
   `dev/experimental/` (not shipped: unfinished, true Ai undefined,
   `MDBED` is not on CRAN).
-- `R/extract.R`: `rsExtract` aggregates many runs into bias/MSE, with
-  print/summary/plot methods.
-- Results are S3 objects with metadata in attributes (`params`, `seed`,
-  `bw`, `nq`).
+- `R/class-study.R`: `ageint_study` aggregates many runs into bias/MSE.
+- Results are **S7** classes (`R/class-sample.R`, `class-quantiles.R`,
+  `class-fit.R`, `class-study.R`), read with `@` (`fit@lk`, `fit@bw`,
+  `fit@seed`, `sample@ai`, `study@performance`). Methods (print, format,
+  summary, plot, as.data.frame, length, `[`) live in `R/methods-*.R`;
+  `.onLoad` in `R/onload.R` calls
+  [`S7::methods_register()`](https://rconsortium.github.io/S7/reference/S7_on_load.html)
+  and registers `as.double` for
+  [`as.numeric()`](https://rdrr.io/r/base/numeric.html).
 - `data-raw/` holds manual simulation/plot scripts (`simulations/`,
   `figures/`) and local saved results, **not** automated tests (those
   are in `tests/testthat/`). `dev/` holds maintainer material: `paper/`,
@@ -49,14 +54,16 @@ Releases go through `dev/build-package.R` (document → build to
 - Never hand-edit `NAMESPACE` or `man/*.Rd`; edit roxygen comments in
   `R/` and run `document()`.
 
-- Exported API uses the `rs` prefix. Spellings `Emperical` / `Kernal`
-  are intentional legacy: do not “fix” them without an explicit
-  breaking-change decision (bump version, note in NEWS).
+- Exported API uses the `ageint_` prefix (snake_case); S7 classes share
+  the name of their user-facing function. The legacy `rs*` names (and
+  the `Emperical` / `Kernal` spellings) were removed before the first
+  release.
 
 - Every user-visible change gets a `NEWS.md` entry under a new version
   heading, plus a `DESCRIPTION` version/Date bump when releasing.
 
-- Simulations must be reproducible: pass/store `seed` (see `rsCall`).
+- Simulations must be reproducible: pass/store `seed` (see
+  `ageint_simulate`).
 
 - Keep `.Rbuildignore` in sync when adding top-level non-package files.
 

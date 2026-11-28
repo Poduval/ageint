@@ -3,11 +3,11 @@
 Instructions for AI coding agents (Codex, Cursor, Copilot, Claude Code,
 etc.).
 
-**Project:** R package `rs`: kernel/empirical estimators of the ageing
-intensity function. **Read first:**
-[PROJECT_INDEX.md](https://poduval.github.io/r-package.rs/PROJECT_INDEX.md)
+**Project:** R package `ageint`: kernel/empirical estimators of the
+ageing intensity function. **Read first:**
+[PROJECT_INDEX.md](https://poduval.github.io/ageint/PROJECT_INDEX.md)
 (file map, API, known issues) and
-[CLAUDE.md](https://poduval.github.io/r-package.rs/CLAUDE.md) (commands,
+[CLAUDE.md](https://poduval.github.io/ageint/CLAUDE.md) (commands,
 architecture, conventions). Topic rules are in `.claude/rules/`; task
 playbooks in `.claude/skills/*/SKILL.md`; both are plain Markdown and
 usable by any agent.

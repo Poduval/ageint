@@ -19,22 +19,22 @@ The package implements two non-parametric estimators:
 
 - $`L_n`$, the **empirical** estimator, based on counts in intervals of
   width equal to the bandwidth
-  ([`rsEmpericalDensity()`](https://poduval.github.io/r-package.rs/reference/rsEmpericalDensity.md));
+  ([`ageint_empirical()`](https://poduval.github.io/ageint/reference/ageint_empirical.md));
 - $`L_k`$, the **kernel** estimator, built from a kernel density
   estimate and the empirical distribution function
-  ([`rsEmpericalKernal()`](https://poduval.github.io/r-package.rs/reference/rsEmpericalKernal.md)).
+  ([`ageint_kernel()`](https://poduval.github.io/ageint/reference/ageint_kernel.md)).
 
 ## One simulated sample
 
-[`rsKDE()`](https://poduval.github.io/r-package.rs/reference/rsKDE.md)
+[`ageint_fit()`](https://poduval.github.io/ageint/reference/ageint_fit.md)
 simulates lifetimes, evaluates both estimators at sample quantiles and
 attaches the true function:
 
 ``` r
 
-fit <- rsKDE(n = 100, shape = 2, scale = 2, seed = 11)
+fit <- ageint_fit(n = 100, shape = 2, scale = 2, seed = 11)
 fit
-#> <rsKDE> ageing intensity estimates (bandwidth = 0.3778)
+#> <ageint_fit> ageing intensity estimates (bandwidth = 0.3778)
 #>   distribution: weibull, seed: 11
 #>       t    Ln    Lk Ai
 #>  0.9107 7.997 2.251  2
@@ -55,24 +55,28 @@ plot(fit, ylim = c(0, 5))
 
 ![](ageing-intensity_files/figure-html/unnamed-chunk-3-1.png)
 
+The result is an S7 object; its properties are read with `@`, for
+example `fit@lk` (kernel estimates), `fit@ln` (empirical), `fit@ai`
+(truth), `fit@t` (evaluation points) and `fit@bw` (bandwidth).
+
 The `seed` is stored in the result, so the run can always be reproduced.
 The session’s own random number stream is left untouched.
 
 ## Other lifetime distributions
 
-[`rsCall()`](https://poduval.github.io/r-package.rs/reference/rsCall.md)
+[`ageint_simulate()`](https://poduval.github.io/ageint/reference/ageint_simulate.md)
 supports Weibull, Gompertz, Makeham and inverse Lomax lifetimes and
 returns the true $`L_X`$ as a function:
 
 ``` r
 
 t <- seq(0.05, 3, length.out = 200)
-g <- rsCall(n = 10, shape = 1, rate = 1, distribution = "gompertz", seed = 1)
-m <- rsCall(n = 10, shape = 1, scale = 1, epsilon = 0.5,
+g <- ageint_simulate(n = 10, shape = 1, rate = 1, distribution = "gompertz", seed = 1)
+m <- ageint_simulate(n = 10, shape = 1, scale = 1, epsilon = 0.5,
             distribution = "makeham", seed = 1)
-plot(t, attr(g, "Ai")(t), type = "l", lwd = 2, col = "#d62728", ylim = c(0, 4),
+plot(t, g@ai(t), type = "l", lwd = 2, col = "#d62728", ylim = c(0, 4),
      xlab = "t", ylab = expression(L[X](t)))
-lines(t, attr(m, "Ai")(t), lwd = 2, col = "#2ca02c")
+lines(t, m@ai(t), lwd = 2, col = "#2ca02c")
 legend("topright", c("Gompertz", "Makeham"), col = c("#d62728", "#2ca02c"),
        lwd = 2, bty = "n")
 ```
@@ -94,9 +98,9 @@ empirical estimator can additionally use a fixed `bw_value`.
 
 ``` r
 
-rsKDE(n = 50, shape = 2, seed = 4, bw_method = 2, km_method = 2, nq = 4)
+ageint_fit(n = 50, shape = 2, seed = 4, bw_method = 2, km_method = 2, nq = 4)
 #> Following parameters are missing, set to default --> scale
-#> <rsKDE> ageing intensity estimates (bandwidth = 0.1673)
+#> <ageint_fit> ageing intensity estimates (bandwidth = 0.1673)
 #>   distribution: weibull, seed: 4
 #>       t    Ln    Lk Ai
 #>  0.3355 1.123 1.651  2
@@ -107,18 +111,18 @@ rsKDE(n = 50, shape = 2, seed = 4, bw_method = 2, km_method = 2, nq = 4)
 
 ## A Monte Carlo study
 
-[`rsExtract()`](https://poduval.github.io/r-package.rs/reference/rsExtract.md)
+[`ageint_study()`](https://poduval.github.io/ageint/reference/ageint_study.md)
 aggregates many runs into bias, mean squared error and the relative
 efficiency $`RE = \mathrm{MSE}(L_n)/\mathrm{MSE}(L_k)`$; values above 1
 favour the kernel estimator.
 
 ``` r
 
-runs <- lapply(1:50, function(s) rsKDE(n = 50, shape = 2, scale = 2,
+runs <- lapply(1:50, function(s) ageint_fit(n = 50, shape = 2, scale = 2,
                                        nq = 5, seed = s))
-res <- rsExtract(runs)
+res <- ageint_study(runs)
 summary(res)
-#>   position              emperical                 kernal       RE
+#>   position              empirical                 kernel       RE
 #> 1       P1 -2.054e+00 (1.209e+01)  1.407e-01 (8.527e-02) 1.42e+02
 #> 2       P2 -1.002e+00 (2.956e+00) -2.346e-03 (6.956e-02) 4.25e+01
 #> 3       P3 -4.791e-01 (8.575e-01) -8.123e-02 (9.359e-02) 9.16e+00
@@ -141,7 +145,7 @@ ball bearings. Passing them through `input` skips the simulation; with
 
 ``` r
 
-rb <- rsKDE(input = bearings, nq = NULL, bw_value = 21)
+rb <- ageint_fit(input = bearings, nq = NULL, bw_value = 21)
 #> Input variable is considered
 #> Parameters will not be available in the output
 d <- as.data.frame(rb)
@@ -162,7 +166,7 @@ empirical estimator returns `NA` where it is undefined.
 
 ## References
 
-Rasin R.S., Sunoj S.M. and Poduval R. (2023). Kernel-based Estimation of
+Rasin R S, Sunoj S M and Poduval R (2023). Kernel-based Estimation of
 Ageing Intensity Function: Properties and Applications. *Austrian
 Journal of Statistics*, 52(5), 16-33.
 [doi:10.17713/ajs.v52i5.1497](https://doi.org/10.17713/ajs.v52i5.1497)

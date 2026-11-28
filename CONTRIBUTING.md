@@ -1,4 +1,4 @@
-# Contributing to rs
+# Contributing to ageint
 
 Thanks for helping! 🎉
 
@@ -17,9 +17,8 @@ Thanks for helping! 🎉
 
 ## Conventions
 
-- Exported functions use the `rs` prefix. The spellings
-  `Emperical`/`Kernal` are historical public API and are kept
-  deliberately.
+- Exported functions use the `ageint_` prefix. Results are S7 objects
+  read with `@`. The old `rs*` names are gone.
 - Estimator formulas follow the paper; changes need a reference and a
   test that pins numeric output.
 - Simulations must be reproducible: pass or store a `seed`.

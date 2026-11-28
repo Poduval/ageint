@@ -4,43 +4,78 @@
 
 First CRAN release.
 
+The package is named `ageint`.
+
+The project dates back to August 2021 (first commit on 2021-08-20, as
+the `rs` package, versions 0.0.1 to 0.0.5, last updated in January
+2022). The git history of this repository starts at the S7 refactoring
+that produced `ageint`; the earlier history is not kept here.
+
+### S7 classes and new function names
+
+Results are now [S7](https://rconsortium.github.io/S7/) objects with
+validated properties instead of attribute-laden S3 objects, and every
+exported function uses the `ageint_` prefix (the legacy `rs` prefix and
+the `Emperical`/`Kernal` spellings are gone). The estimators and their
+numerical results are unchanged. `S7` is a new dependency. Version 0.1.0
+was never released, so no deprecation layer is provided.
+
+| Old | New |
+|:---|:---|
+| `rsCall()` | [`ageint_simulate()`](https://poduval.github.io/ageint/reference/ageint_simulate.md), returns an `ageint_sample` |
+| `rsKDE()` | [`ageint_fit()`](https://poduval.github.io/ageint/reference/ageint_fit.md), returns an `ageint_fit` |
+| `rsExtract()` | [`ageint_study()`](https://poduval.github.io/ageint/reference/ageint_study.md), returns an `ageint_study` |
+| `rsQuantiles()` | [`ageint_quantiles()`](https://poduval.github.io/ageint/reference/ageint_quantiles.md), returns an `ageint_quantiles` |
+| `rsEmpericalKernal()` | [`ageint_kernel()`](https://poduval.github.io/ageint/reference/ageint_kernel.md) |
+| `rsEmpericalDensity()` | [`ageint_empirical()`](https://poduval.github.io/ageint/reference/ageint_empirical.md) |
+| `rsPDF()`, `rsCDF()` | [`ageint_pdf()`](https://poduval.github.io/ageint/reference/ageint_pdf.md), [`ageint_cdf()`](https://poduval.github.io/ageint/reference/ageint_cdf.md) |
+
+Read results with `@` instead of `$` or
+[`attr()`](https://rdrr.io/r/base/attr.html): `fit@ln`, `fit@lk`,
+`fit@ai`, `fit@t`, `fit@bw`, `fit@seed`, `sample@ai` (the true
+function), `study@performance` and `study@residuals` (formerly `$res`).
+`ageint_sample` and `ageint_quantiles` keep
+[`length()`](https://rdrr.io/r/base/length.html), `[` and
+[`as.numeric()`](https://rdrr.io/r/base/numeric.html); use `@values` for
+the plain vector.
+
 ### Bug fixes
 
 - Fixed the sign of the true ageing intensity function of the `invlomax`
   distribution in
-  [`rsCall()`](https://poduval.github.io/r-package.rs/reference/rsCall.md);
+  [`ageint_simulate()`](https://poduval.github.io/ageint/reference/ageint_simulate.md);
   it was negative, but `L_X(t)` is positive.
 - Fixed the true ageing intensity function of the `makeham` distribution
   in
-  [`rsCall()`](https://poduval.github.io/r-package.rs/reference/rsCall.md):
+  [`ageint_simulate()`](https://poduval.github.io/ageint/reference/ageint_simulate.md):
   the cumulative hazard was missing the `shape` factor and did not match
   the VGAM parameterisation used by the generator.
-- [`summary.rsExtract()`](https://poduval.github.io/r-package.rs/reference/rsExtract-methods.md)
+- [`summary()`](https://rdrr.io/r/base/summary.html) for `ageint_study`
   no longer orders positions as text (`P1, P10, P2, ...`) when more than
   nine quantiles are used.
-- [`print.rsExtract()`](https://poduval.github.io/r-package.rs/reference/rsExtract-methods.md)
-  and
-  [`summary.rsExtract()`](https://poduval.github.io/r-package.rs/reference/rsExtract-methods.md)
-  now follow the S3 generic signatures (`...`), and
+- The [`print()`](https://rdrr.io/r/base/print.html) and
+  [`summary()`](https://rdrr.io/r/base/summary.html) methods for
+  `ageint_study` follow the generic signatures (`...`), and
   [`print()`](https://rdrr.io/r/base/print.html) returns its argument
   invisibly.
-- `rsKDE(input = )` now returns `Ai` as a vector of `NA` of the right
-  length.
+- `ageint_fit(input = )` now returns `@ai` as a vector of `NA` of the
+  right length.
 
 ### New features
 
 - Added [`print()`](https://rdrr.io/r/base/print.html),
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html) and
   [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) methods
-  for `rsKDE` objects, a [`print()`](https://rdrr.io/r/base/print.html)
-  method for `rsCall` objects and a
+  for `ageint_fit` objects, a
+  [`print()`](https://rdrr.io/r/base/print.html) method for
+  `ageint_sample` objects and a
   [`plot()`](https://rdrr.io/r/graphics/plot.default.html) method for
-  `rsExtract` objects.
+  `ageint_study` objects.
 - Added the `bearings` data set (23 ball-bearing lifetimes) as a
   real-data example.
-- [`rsKDE()`](https://poduval.github.io/r-package.rs/reference/rsKDE.md)
-  results now carry the evaluation `points` and the `distribution` as
-  attributes.
+- [`ageint_fit()`](https://poduval.github.io/ageint/reference/ageint_fit.md)
+  results now carry the evaluation points (`@t`) and the `@distribution`
+  as properties.
 - Added a vignette, “Estimating the ageing intensity function”.
 - Cited the published article (Austrian Journal of Statistics 52(5),
   2023, <doi:10.17713/ajs.v52i5.1497>) in the documentation,
@@ -50,13 +85,23 @@ First CRAN release.
 
 ### Improvements
 
-- [`rsCall()`](https://poduval.github.io/r-package.rs/reference/rsCall.md)
+- [`ageint_simulate()`](https://poduval.github.io/ageint/reference/ageint_simulate.md)
   no longer changes the global random number stream: the supplied (or
   generated) `seed` is used internally and the session’s RNG state is
   restored.
 - Complete documentation: bandwidth rules, return values, references and
   runnable examples for every exported function; package help page
-  [`?rs`](https://poduval.github.io/r-package.rs/reference/rs-package.md).
+  [`?ageint`](https://poduval.github.io/ageint/reference/ageint-package.md).
+- Revised the roxygen documentation of every function and class: each
+  argument now states its default and constraints, `ageint_sample`
+  properties are documented individually, `ageint_study` documents the
+  columns of `@performance` and `@residuals`,
+  [`ageint_pdf()`](https://poduval.github.io/ageint/reference/ageint_pdf.md)/[`ageint_cdf()`](https://poduval.github.io/ageint/reference/ageint_cdf.md)
+  document that they accept an `ageint_sample`, the Gompertz and inverse
+  Lomax true functions are spelled out in
+  [`ageint_simulate()`](https://poduval.github.io/ageint/reference/ageint_simulate.md),
+  and cross-references (`@seealso`) link the classes, methods and
+  estimators.
 - Added a test suite, GitHub Actions (R CMD check, coverage, pkgdown), a
   `CITATION` file and a pkgdown website.
 - `DESCRIPTION`: proper title and description, `URL`, `BugReports`,
@@ -66,7 +111,7 @@ First CRAN release.
 
 - Removed the experimental, unfinished bivariate code (`rBED2()`, the
   `biExponential` option of
-  [`rsCall()`](https://poduval.github.io/r-package.rs/reference/rsCall.md)),
+  [`ageint_simulate()`](https://poduval.github.io/ageint/reference/ageint_simulate.md)),
   which depended on the `MDBED` package that is not on CRAN. It is kept
   for future development in `dev/experimental/`.
 

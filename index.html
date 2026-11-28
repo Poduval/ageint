@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Kernel and Empirical Estimation of the Ageing Intensity Function • rs</title>
+<title>Kernel and Empirical Estimation of the Ageing Intensity Function • ageint</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Kernel and Empirical Estimation of the Ageing Intensity Function">
-<meta name="description" content="Non-parametric estimators of the ageing intensity function of a lifetime distribution, the ratio of the hazard rate to the average hazard rate scaled by time. Provides an empirical estimator and a kernel estimator built from kernel density estimation, reproducible simulation of lifetimes from Weibull, Gompertz, Makeham and inverse Lomax laws together with the true ageing intensity function, and tools to summarise bias, mean squared error and relative efficiency over Monte Carlo replications. The methods follow Rasin, Sunoj and Poduval (2023) &lt;doi:10.17713/ajs.v52i5.1497&gt;.">
-<meta property="og:description" content="Non-parametric estimators of the ageing intensity function of a lifetime distribution, the ratio of the hazard rate to the average hazard rate scaled by time. Provides an empirical estimator and a kernel estimator built from kernel density estimation, reproducible simulation of lifetimes from Weibull, Gompertz, Makeham and inverse Lomax laws together with the true ageing intensity function, and tools to summarise bias, mean squared error and relative efficiency over Monte Carlo replications. The methods follow Rasin, Sunoj and Poduval (2023) &lt;doi:10.17713/ajs.v52i5.1497&gt;.">
-<meta property="og:image" content="https://poduval.github.io/r-package.rs/logo.png">
+<meta name="description" content="Non-parametric estimators of the ageing intensity function of a lifetime distribution, the ratio of the hazard rate to the average hazard rate scaled by time. Provides an empirical estimator and a kernel estimator built from kernel density estimation, reproducible simulation of lifetimes from Weibull, Gompertz, Makeham and inverse Lomax laws together with the true ageing intensity function, and tools to summarise bias, mean squared error and relative efficiency over Monte Carlo replications. The methods are described in &lt;doi:10.17713/ajs.v52i5.1497&gt;.">
+<meta property="og:description" content="Non-parametric estimators of the ageing intensity function of a lifetime distribution, the ratio of the hazard rate to the average hazard rate scaled by time. Provides an empirical estimator and a kernel estimator built from kernel density estimation, reproducible simulation of lifetimes from Weibull, Gompertz, Makeham and inverse Lomax laws together with the true ageing intensity function, and tools to summarise bias, mean squared error and relative efficiency over Monte Carlo replications. The methods are described in &lt;doi:10.17713/ajs.v52i5.1497&gt;.">
+<meta property="og:image" content="https://poduval.github.io/ageint/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -20,7 +20,7 @@
 
     <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
 
-    <a class="navbar-brand me-2" href="index.html">rs</a>
+    <a class="navbar-brand me-2" href="index.html">ageint</a>
 
     <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
@@ -39,7 +39,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/Poduval/r-package.rs/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/Poduval/ageint/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -47,18 +47,18 @@
   </div>
 </nav><div class="container template-home">
 <div class="row">
-  <main id="main" class="col-md-9"><p><img src="reference/figures/logo.png" align="right" height="139" alt="rs logo"></p>
+  <main id="main" class="col-md-9"><p><img src="reference/figures/logo.png" align="right" height="139" alt="ageint logo"></p>
 <div class="section level1">
 <div class="page-header">
-<img src="logo.png" class="logo" alt=""><h1 id="rs-ageing-intensity-estimation-chart_with_upwards_trendhourglass_flowing_sand">rs: ageing intensity estimation 📈⏳<a class="anchor" aria-label="anchor" href="#rs-ageing-intensity-estimation-chart_with_upwards_trendhourglass_flowing_sand"></a>
+<img src="logo.png" class="logo" alt=""><h1 id="ageint-ageing-intensity-estimation-chart_with_upwards_trendhourglass_flowing_sand">ageint: ageing intensity estimation 📈⏳<a class="anchor" aria-label="anchor" href="#ageint-ageing-intensity-estimation-chart_with_upwards_trendhourglass_flowing_sand"></a>
 </h1>
 </div>
 <!-- badges: start -->
 
 <blockquote>
-<p><strong>How fast does something age?</strong> <code>rs</code> estimates the <strong>ageing intensity function</strong> of a lifetime distribution with a classic <em>empirical</em> estimator and a <em>kernel</em> estimator, and ships everything needed to simulate, compare and reproduce them. 🔬</p>
+<p><strong>How fast does something age?</strong> <code>ageint</code> estimates the <strong>ageing intensity function</strong> of a lifetime distribution with a classic <em>empirical</em> estimator and a <em>kernel</em> estimator, and ships everything needed to simulate, compare and reproduce them. 🔬</p>
 </blockquote>
-<p>It implements the methods of Rasin R.S., Sunoj S.M. and Poduval R. (2023), <a href="https://doi.org/10.17713/ajs.v52i5.1497" class="external-link"><em>Kernel-based Estimation of Ageing Intensity Function: Properties and Applications</em></a>, <em>Austrian Journal of Statistics</em> 52(5), 16-33. 📄</p>
+<p>It implements the methods of the paper <a href="https://doi.org/10.17713/ajs.v52i5.1497" class="external-link"><em>Kernel-based Estimation of Ageing Intensity Function: Properties and Applications</em></a>, <em>Austrian Journal of Statistics</em> 52(5), 16-33. 📄</p>
 <div class="section level2">
 <h2 id="sparkles-why-the-ageing-intensity-function">✨ Why the ageing intensity function?<a class="anchor" aria-label="anchor" href="#sparkles-why-the-ageing-intensity-function"></a>
 </h2>
@@ -92,21 +92,21 @@
 </h2>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># from CRAN (once released)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"rs"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"ageint"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># development version</span></span>
 <span><span class="co"># install.packages("remotes")</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"Poduval/r-package.rs"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"Poduval/ageint"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="rocket-quick-start">🚀 Quick start<a class="anchor" aria-label="anchor" href="#rocket-quick-start"></a>
 </h2>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Poduval/r-package.rs" class="external-link">rs</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/Poduval/ageint" class="external-link">ageint</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/rsKDE.html">rsKDE</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">100</span>, shape <span class="op">=</span> <span class="fl">2</span>, scale <span class="op">=</span> <span class="fl">2</span>, seed <span class="op">=</span> <span class="fl">11</span><span class="op">)</span>   <span class="co"># Weibull: true L = 2</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/ageint_fit.html">ageint_fit</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">100</span>, shape <span class="op">=</span> <span class="fl">2</span>, scale <span class="op">=</span> <span class="fl">2</span>, seed <span class="op">=</span> <span class="fl">11</span><span class="op">)</span>   <span class="co"># Weibull: true L = 2</span></span>
 <span><span class="va">fit</span></span>
-<span><span class="co">#&gt; &lt;rsKDE&gt; ageing intensity estimates (bandwidth = 0.3778)</span></span>
+<span><span class="co">#&gt; &lt;ageint_fit&gt; ageing intensity estimates (bandwidth = 0.3778)</span></span>
 <span><span class="co">#&gt;   distribution: weibull, seed: 11</span></span>
 <span><span class="co">#&gt;       t    Ln    Lk Ai</span></span>
 <span><span class="co">#&gt;  0.9107 7.997 2.251  2</span></span>
@@ -127,13 +127,13 @@
 <h2 id="compass-how-it-works">🧭 How it works<a class="anchor" aria-label="anchor" href="#compass-how-it-works"></a>
 </h2>
 <pre class="mermaid"><code>flowchart LR
-    A["🎲 rsCall()&lt;br/&gt;simulate lifetimes&lt;br/&gt;+ true L(t)"] --&gt; C
-    B["📋 your data&lt;br/&gt;rsKDE(input = ...)"] --&gt; C
-    C{{"rsKDE()"}} --&gt; D["Ln: empirical&lt;br/&gt;rsEmpericalDensity()"]
-    C --&gt; E["Lk: kernel&lt;br/&gt;rsEmpericalKernal()&lt;br/&gt;rsPDF() + rsCDF()"]
+    A["🎲 ageint_simulate()&lt;br/&gt;simulate lifetimes&lt;br/&gt;+ true L(t)"] --&gt; C
+    B["📋 your data&lt;br/&gt;ageint_fit(input = ...)"] --&gt; C
+    C{{"ageint_fit()"}} --&gt; D["Ln: empirical&lt;br/&gt;ageint_empirical()"]
+    C --&gt; E["Lk: kernel&lt;br/&gt;ageint_kernel()&lt;br/&gt;ageint_pdf() + ageint_cdf()"]
     D --&gt; F["📊 plot() / print()"]
     E --&gt; F
-    F --&gt; G["🔁 rsExtract()&lt;br/&gt;bias · MSE · RE"]</code></pre>
+    F --&gt; G["🔁 ageint_study()&lt;br/&gt;bias · MSE · RE"]</code></pre>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -148,25 +148,25 @@
 <tbody>
 <tr>
 <td align="left">🎲 simulate</td>
-<td align="left"><code><a href="reference/rsCall.html">rsCall()</a></code></td>
+<td align="left"><code><a href="reference/ageint_simulate.html">ageint_simulate()</a></code></td>
 <td align="left">Weibull, Gompertz, Makeham, inverse Lomax, with the <strong>true</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>X</mi></msub><annotation encoding="application/x-tex">L_X</annotation></semantics></math> and a stored seed</td>
 </tr>
 <tr>
 <td align="left">📐 estimate</td>
-<td align="left"><code><a href="reference/rsKDE.html">rsKDE()</a></code></td>
+<td align="left"><code><a href="reference/ageint_fit.html">ageint_fit()</a></code></td>
 <td align="left">
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub><annotation encoding="application/x-tex">L_n</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>k</mi></msub><annotation encoding="application/x-tex">L_k</annotation></semantics></math> at sample quantiles (or at every observation)</td>
 </tr>
 <tr>
 <td align="left">🧱 building blocks</td>
 <td align="left">
-<code><a href="reference/rsPDF.html">rsPDF()</a></code>, <code><a href="reference/rsCDF.html">rsCDF()</a></code>, <code><a href="reference/rsQuantiles.html">rsQuantiles()</a></code>, <code><a href="reference/rsEmpericalKernal.html">rsEmpericalKernal()</a></code>, <code><a href="reference/rsEmpericalDensity.html">rsEmpericalDensity()</a></code>
+<code><a href="reference/ageint_pdf.html">ageint_pdf()</a></code>, <code><a href="reference/ageint_cdf.html">ageint_cdf()</a></code>, <code><a href="reference/ageint_quantiles.html">ageint_quantiles()</a></code>, <code><a href="reference/ageint_kernel.html">ageint_kernel()</a></code>, <code><a href="reference/ageint_empirical.html">ageint_empirical()</a></code>
 </td>
 <td align="left">kernel density, empirical cdf, evaluation grid, the two estimators</td>
 </tr>
 <tr>
 <td align="left">🔁 summarise</td>
-<td align="left"><code><a href="reference/rsExtract.html">rsExtract()</a></code></td>
+<td align="left"><code><a href="reference/ageint_study.html">ageint_study()</a></code></td>
 <td align="left">bias, MSE and relative efficiency over Monte Carlo runs</td>
 </tr>
 <tr>
@@ -186,9 +186,9 @@
 <h2 id="test_tube-monte-carlo-comparison">🧪 Monte Carlo comparison<a class="anchor" aria-label="anchor" href="#test_tube-monte-carlo-comparison"></a>
 </h2>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">runs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">100</span>, <span class="kw">function</span><span class="op">(</span><span class="va">s</span><span class="op">)</span> <span class="fu"><a href="reference/rsKDE.html">rsKDE</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">50</span>, shape <span class="op">=</span> <span class="fl">2</span>, scale <span class="op">=</span> <span class="fl">2</span>, nq <span class="op">=</span> <span class="fl">5</span>, seed <span class="op">=</span> <span class="va">s</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="fu"><a href="reference/rsExtract.html">rsExtract</a></span><span class="op">(</span><span class="va">runs</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   position              emperical                 kernal       RE</span></span>
+<code class="sourceCode R"><span><span class="va">runs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">100</span>, <span class="kw">function</span><span class="op">(</span><span class="va">s</span><span class="op">)</span> <span class="fu"><a href="reference/ageint_fit.html">ageint_fit</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">50</span>, shape <span class="op">=</span> <span class="fl">2</span>, scale <span class="op">=</span> <span class="fl">2</span>, nq <span class="op">=</span> <span class="fl">5</span>, seed <span class="op">=</span> <span class="va">s</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="fu"><a href="reference/ageint_study.html">ageint_study</a></span><span class="op">(</span><span class="va">runs</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   position              empirical                 kernel       RE</span></span>
 <span><span class="co">#&gt; 1       P1 -2.537e+00 (1.799e+01)  1.421e-01 (7.886e-02) 2.28e+02</span></span>
 <span><span class="co">#&gt; 2       P2 -9.234e-01 (2.583e+00)  9.341e-03 (6.112e-02) 4.23e+01</span></span>
 <span><span class="co">#&gt; 3       P3 -5.220e-01 (9.697e-01) -5.286e-02 (7.925e-02) 1.22e+01</span></span>
@@ -201,7 +201,7 @@
 <h2 id="gear-real-data-ball-bearings-nut_and_bolt">⚙️ Real data: ball bearings 🔩<a class="anchor" aria-label="anchor" href="#gear-real-data-ball-bearings-nut_and_bolt"></a>
 </h2>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">rb</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/rsKDE.html">rsKDE</a></span><span class="op">(</span>input <span class="op">=</span> <span class="va">bearings</span>, nq <span class="op">=</span> <span class="cn">NULL</span>, bw_value <span class="op">=</span> <span class="fl">21</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">rb</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/ageint_fit.html">ageint_fit</a></span><span class="op">(</span>input <span class="op">=</span> <span class="va">bearings</span>, nq <span class="op">=</span> <span class="cn">NULL</span>, bw_value <span class="op">=</span> <span class="fl">21</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Input variable is considered</span></span>
 <span><span class="co">#&gt; Parameters will not be available in the output</span></span></code></pre></div>
 <p><img src="reference/figures/bearings.png" alt="" width="80%" style="display: block; margin: auto;"></p>
@@ -210,22 +210,22 @@
 <div class="section level2">
 <h2 id="repeat-reproducibility">🔁 Reproducibility<a class="anchor" aria-label="anchor" href="#repeat-reproducibility"></a>
 </h2>
-<p>Every <code><a href="reference/rsCall.html">rsCall()</a></code>/<code><a href="reference/rsKDE.html">rsKDE()</a></code> run stores its <code>seed</code>, and your own random number stream is never disturbed:</p>
+<p>Every <code><a href="reference/ageint_simulate.html">ageint_simulate()</a></code>/<code><a href="reference/ageint_fit.html">ageint_fit()</a></code> run stores its <code>seed</code>, and your own random number stream is never disturbed:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/rsKDE.html">rsKDE</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">30</span>, shape <span class="op">=</span> <span class="fl">2</span>, seed <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/ageint_fit.html">ageint_fit</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">30</span>, shape <span class="op">=</span> <span class="fl">2</span>, seed <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Following parameters are missing, set to default --&gt; scale</span></span>
-<span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/rsKDE.html">rsKDE</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">30</span>, shape <span class="op">=</span> <span class="fl">2</span>, seed <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">a</span>, <span class="st">"seed"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/ageint_fit.html">ageint_fit</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">30</span>, shape <span class="op">=</span> <span class="fl">2</span>, seed <span class="op">=</span> <span class="va">a</span><span class="op">@</span><span class="va">seed</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Following parameters are missing, set to default --&gt; scale</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">a</span><span class="op">$</span><span class="va">Lk</span>, <span class="va">b</span><span class="op">$</span><span class="va">Lk</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">a</span><span class="op">@</span><span class="va">lk</span>, <span class="va">b</span><span class="op">@</span><span class="va">lk</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="books-learn-more">📚 Learn more<a class="anchor" aria-label="anchor" href="#books-learn-more"></a>
 </h2>
 <ul>
-<li>Vignette: <code><a href="articles/ageing-intensity.html">vignette("ageing-intensity", package = "rs")</a></code>
+<li>Vignette: <code><a href="articles/ageing-intensity.html">vignette("ageing-intensity", package = "ageint")</a></code>
 </li>
-<li>Function reference: <code><a href="reference/rs-package.html">?rs</a></code>
+<li>Function reference: <code><a href="reference/ageint-package.html">?ageint</a></code>
 </li>
 <li>Changes: <a href="NEWS.html">NEWS.md</a>
 </li>
@@ -235,16 +235,16 @@
 <h2 id="pencil-citation">📝 Citation<a class="anchor" aria-label="anchor" href="#pencil-citation"></a>
 </h2>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"rs"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"ageint"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="busts_in_silhouette-authors">👥 Authors<a class="anchor" aria-label="anchor" href="#busts_in_silhouette-authors"></a>
 </h2>
 <ul>
 <li>
-<strong>Rasin R.S.</strong>: author of the research paper and the concept behind the package; co-author of the package (<a href="https://www.linkedin.com/in/rasin-r-s-82196a32/" class="external-link">LinkedIn</a>).</li>
+<strong>R S Rasin</strong>: author of the research paper and the concept behind the package; co-author of the package (<a href="https://www.linkedin.com/in/rasin-r-s-82196a32/" class="external-link">LinkedIn</a>).</li>
 <li>
-<strong>S. M. Sunoj</strong>: co-author of the research paper and the package.</li>
+<strong>S M Sunoj</strong>: co-author of the research paper and the package (<a href="https://www.linkedin.com/in/sunoj-s-m-78b816a/" class="external-link">LinkedIn</a>).</li>
 <li>
 <strong>Rakesh Poduval</strong>: package engineer and maintainer (<a href="https://www.linkedin.com/in/poduvalrakesh/" class="external-link">LinkedIn</a>).</li>
 </ul>
@@ -259,8 +259,8 @@
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">
-<li><a href="https://github.com/Poduval/r-package.rs/" class="external-link">Browse source code</a></li>
-<li><a href="https://github.com/Poduval/r-package.rs/issues" class="external-link">Report a bug</a></li>
+<li><a href="https://github.com/Poduval/ageint/" class="external-link">Browse source code</a></li>
+<li><a href="https://github.com/Poduval/ageint/issues" class="external-link">Report a bug</a></li>
 </ul>
 </div>
 
@@ -282,15 +282,15 @@
 <div class="citation">
 <h2 data-toc-skip>Citation</h2>
 <ul class="list-unstyled">
-<li><a href="authors.html#citation">Citing rs</a></li>
+<li><a href="authors.html#citation">Citing ageint</a></li>
 </ul>
 </div>
 
 <div class="developers">
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
-<li>Rasin R S <br><small class="roles"> Author </small>   </li>
-<li>S. M. Sunoj <br><small class="roles"> Author </small>   </li>
+<li>R S Rasin <br><small class="roles"> Author </small>   </li>
+<li>S M Sunoj <br><small class="roles"> Author </small>   </li>
 <li>Rakesh Poduval <br><small class="roles"> Author, maintainer </small>   </li>
 </ul>
 </div>
@@ -298,8 +298,8 @@
 <div class="dev-status">
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
-<li><a href="https://github.com/Poduval/r-package.rs/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/Poduval/r-package.rs/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
-<li><a href="https://app.codecov.io/gh/Poduval/r-package.rs" class="external-link"><img src="https://codecov.io/gh/Poduval/r-package.rs/graph/badge.svg" alt="Codecov"></a></li>
+<li><a href="https://github.com/Poduval/ageint/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/Poduval/ageint/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
+<li><a href="https://app.codecov.io/gh/Poduval/ageint" class="external-link"><img src="https://codecov.io/gh/Poduval/ageint/graph/badge.svg" alt="Codecov"></a></li>
 <li><a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html" class="external-link"><img src="https://img.shields.io/badge/License-GPL%20v2-blue.svg" alt="License: GPL v2"></a></li>
 <li><a href="https://lifecycle.r-lib.org/articles/stages.html" class="external-link"><img src="https://img.shields.io/badge/lifecycle-stable-brightgreen.svg" alt="Lifecycle: stable"></a></li>
 </ul>
@@ -310,7 +310,7 @@
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by Rasin R S, S. M. Sunoj, Rakesh Poduval.</p>
+  <p>Developed by R S Rasin, S M Sunoj, Rakesh Poduval.</p>
 </div>
 
 <div class="pkgdown-footer-right">

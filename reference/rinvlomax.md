@@ -27,6 +27,11 @@ rinvlomax(n, shape = 1, scale = 1)
 
 A numeric vector of `n` random variates.
 
+## See also
+
+[`ageint_simulate()`](https://poduval.github.io/ageint/reference/ageint_simulate.md),
+which uses it for `distribution = "invlomax"`.
+
 ## Examples
 
 ``` r

@@ -1,16 +1,16 @@
-# rs: ageing intensity estimation 📈⏳
+# ageint: ageing intensity estimation 📈⏳
 
-![rs logo](reference/figures/logo.png)
+![ageint logo](reference/figures/logo.png)
 
-> **How fast does something age?** `rs` estimates the **ageing intensity
-> function** of a lifetime distribution with a classic *empirical*
-> estimator and a *kernel* estimator, and ships everything needed to
-> simulate, compare and reproduce them. 🔬
+> **How fast does something age?** `ageint` estimates the **ageing
+> intensity function** of a lifetime distribution with a classic
+> *empirical* estimator and a *kernel* estimator, and ships everything
+> needed to simulate, compare and reproduce them. 🔬
 
-It implements the methods of Rasin R.S., Sunoj S.M. and Poduval R.
-(2023), [*Kernel-based Estimation of Ageing Intensity Function:
-Properties and Applications*](https://doi.org/10.17713/ajs.v52i5.1497),
-*Austrian Journal of Statistics* 52(5), 16-33. 📄
+It implements the methods of the paper [*Kernel-based Estimation of
+Ageing Intensity Function: Properties and
+Applications*](https://doi.org/10.17713/ajs.v52i5.1497), *Austrian
+Journal of Statistics* 52(5), 16-33. 📄
 
 ## ✨ Why the ageing intensity function?
 
@@ -38,22 +38,22 @@ $`t`$.
 ``` r
 
 # from CRAN (once released)
-install.packages("rs")
+install.packages("ageint")
 
 # development version
 # install.packages("remotes")
-remotes::install_github("Poduval/r-package.rs")
+remotes::install_github("Poduval/ageint")
 ```
 
 ## 🚀 Quick start
 
 ``` r
 
-library(rs)
+library(ageint)
 
-fit <- rsKDE(n = 100, shape = 2, scale = 2, seed = 11)   # Weibull: true L = 2
+fit <- ageint_fit(n = 100, shape = 2, scale = 2, seed = 11)   # Weibull: true L = 2
 fit
-#> <rsKDE> ageing intensity estimates (bandwidth = 0.3778)
+#> <ageint_fit> ageing intensity estimates (bandwidth = 0.3778)
 #>   distribution: weibull, seed: 11
 #>       t    Ln    Lk Ai
 #>  0.9107 7.997 2.251  2
@@ -82,21 +82,21 @@ $`L_n`$ ✅.
 
 ``` mermaid
 flowchart LR
-    A["🎲 rsCall()<br/>simulate lifetimes<br/>+ true L(t)"] --> C
-    B["📋 your data<br/>rsKDE(input = ...)"] --> C
-    C{{"rsKDE()"}} --> D["Ln: empirical<br/>rsEmpericalDensity()"]
-    C --> E["Lk: kernel<br/>rsEmpericalKernal()<br/>rsPDF() + rsCDF()"]
+    A["🎲 ageint_simulate()<br/>simulate lifetimes<br/>+ true L(t)"] --> C
+    B["📋 your data<br/>ageint_fit(input = ...)"] --> C
+    C{{"ageint_fit()"}} --> D["Ln: empirical<br/>ageint_empirical()"]
+    C --> E["Lk: kernel<br/>ageint_kernel()<br/>ageint_pdf() + ageint_cdf()"]
     D --> F["📊 plot() / print()"]
     E --> F
-    F --> G["🔁 rsExtract()<br/>bias · MSE · RE"]
+    F --> G["🔁 ageint_study()<br/>bias · MSE · RE"]
 ```
 
 | Step | Function | What it does |
 |:---|:---|:---|
-| 🎲 simulate | [`rsCall()`](https://poduval.github.io/r-package.rs/reference/rsCall.md) | Weibull, Gompertz, Makeham, inverse Lomax, with the **true** $`L_X`$ and a stored seed |
-| 📐 estimate | [`rsKDE()`](https://poduval.github.io/r-package.rs/reference/rsKDE.md) | $`L_n`$ and $`L_k`$ at sample quantiles (or at every observation) |
-| 🧱 building blocks | [`rsPDF()`](https://poduval.github.io/r-package.rs/reference/rsPDF.md), [`rsCDF()`](https://poduval.github.io/r-package.rs/reference/rsCDF.md), [`rsQuantiles()`](https://poduval.github.io/r-package.rs/reference/rsQuantiles.md), [`rsEmpericalKernal()`](https://poduval.github.io/r-package.rs/reference/rsEmpericalKernal.md), [`rsEmpericalDensity()`](https://poduval.github.io/r-package.rs/reference/rsEmpericalDensity.md) | kernel density, empirical cdf, evaluation grid, the two estimators |
-| 🔁 summarise | [`rsExtract()`](https://poduval.github.io/r-package.rs/reference/rsExtract.md) | bias, MSE and relative efficiency over Monte Carlo runs |
+| 🎲 simulate | [`ageint_simulate()`](https://poduval.github.io/ageint/reference/ageint_simulate.md) | Weibull, Gompertz, Makeham, inverse Lomax, with the **true** $`L_X`$ and a stored seed |
+| 📐 estimate | [`ageint_fit()`](https://poduval.github.io/ageint/reference/ageint_fit.md) | $`L_n`$ and $`L_k`$ at sample quantiles (or at every observation) |
+| 🧱 building blocks | [`ageint_pdf()`](https://poduval.github.io/ageint/reference/ageint_pdf.md), [`ageint_cdf()`](https://poduval.github.io/ageint/reference/ageint_cdf.md), [`ageint_quantiles()`](https://poduval.github.io/ageint/reference/ageint_quantiles.md), [`ageint_kernel()`](https://poduval.github.io/ageint/reference/ageint_kernel.md), [`ageint_empirical()`](https://poduval.github.io/ageint/reference/ageint_empirical.md) | kernel density, empirical cdf, evaluation grid, the two estimators |
+| 🔁 summarise | [`ageint_study()`](https://poduval.github.io/ageint/reference/ageint_study.md) | bias, MSE and relative efficiency over Monte Carlo runs |
 | 🗃️ data | `bearings` | 23 ball-bearing lifetimes |
 
 ## 🎯 Supported lifetime laws
@@ -107,9 +107,9 @@ flowchart LR
 
 ``` r
 
-runs <- lapply(1:100, function(s) rsKDE(n = 50, shape = 2, scale = 2, nq = 5, seed = s))
-summary(rsExtract(runs))
-#>   position              emperical                 kernal       RE
+runs <- lapply(1:100, function(s) ageint_fit(n = 50, shape = 2, scale = 2, nq = 5, seed = s))
+summary(ageint_study(runs))
+#>   position              empirical                 kernel       RE
 #> 1       P1 -2.537e+00 (1.799e+01)  1.421e-01 (7.886e-02) 2.28e+02
 #> 2       P2 -9.234e-01 (2.583e+00)  9.341e-03 (6.112e-02) 4.23e+01
 #> 3       P3 -5.220e-01 (9.697e-01) -5.286e-02 (7.925e-02) 1.22e+01
@@ -126,7 +126,7 @@ summary(rsExtract(runs))
 
 ``` r
 
-rb <- rsKDE(input = bearings, nq = NULL, bw_value = 21)
+rb <- ageint_fit(input = bearings, nq = NULL, bw_value = 21)
 #> Input variable is considered
 #> Parameters will not be available in the output
 ```
@@ -139,45 +139,46 @@ the well-known Weibull fit (shape ≈ 2) of this data set.
 ## 🔁 Reproducibility
 
 Every
-[`rsCall()`](https://poduval.github.io/r-package.rs/reference/rsCall.md)/[`rsKDE()`](https://poduval.github.io/r-package.rs/reference/rsKDE.md)
+[`ageint_simulate()`](https://poduval.github.io/ageint/reference/ageint_simulate.md)/[`ageint_fit()`](https://poduval.github.io/ageint/reference/ageint_fit.md)
 run stores its `seed`, and your own random number stream is never
 disturbed:
 
 ``` r
 
-a <- rsKDE(n = 30, shape = 2, seed = 3)
+a <- ageint_fit(n = 30, shape = 2, seed = 3)
 #> Following parameters are missing, set to default --> scale
-b <- rsKDE(n = 30, shape = 2, seed = attr(a, "seed"))
+b <- ageint_fit(n = 30, shape = 2, seed = a@seed)
 #> Following parameters are missing, set to default --> scale
-identical(a$Lk, b$Lk)
+identical(a@lk, b@lk)
 #> [1] TRUE
 ```
 
 ## 📚 Learn more
 
 - Vignette:
-  [`vignette("ageing-intensity", package = "rs")`](https://poduval.github.io/r-package.rs/articles/ageing-intensity.md)
+  [`vignette("ageing-intensity", package = "ageint")`](https://poduval.github.io/ageint/articles/ageing-intensity.md)
 - Function reference:
-  [`?rs`](https://poduval.github.io/r-package.rs/reference/rs-package.md)
-- Changes: [NEWS.md](https://poduval.github.io/r-package.rs/NEWS.md)
+  [`?ageint`](https://poduval.github.io/ageint/reference/ageint-package.md)
+- Changes: [NEWS.md](https://poduval.github.io/ageint/NEWS.md)
 
 ## 📝 Citation
 
 ``` r
 
-citation("rs")
+citation("ageint")
 ```
 
 ## 👥 Authors
 
-- **Rasin R.S.**: author of the research paper and the concept behind
-  the package; co-author of the package
+- **R S Rasin**: author of the research paper and the concept behind the
+  package; co-author of the package
   ([LinkedIn](https://www.linkedin.com/in/rasin-r-s-82196a32/)).
-- **S. M. Sunoj**: co-author of the research paper and the package.
+- **S M Sunoj**: co-author of the research paper and the package
+  ([LinkedIn](https://www.linkedin.com/in/sunoj-s-m-78b816a/)).
 - **Rakesh Poduval**: package engineer and maintainer
   ([LinkedIn](https://www.linkedin.com/in/poduvalrakesh/)).
 
 ## 🤝 Contributing
 
 Issues and pull requests are welcome; see
-[CONTRIBUTING.md](https://poduval.github.io/r-package.rs/CONTRIBUTING.md).
+[CONTRIBUTING.md](https://poduval.github.io/ageint/CONTRIBUTING.md).
