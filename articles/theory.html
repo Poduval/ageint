@@ -29,6 +29,7 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../articles/ageing-intensity.html">Get started</a></li>
+<li class="nav-item"><a class="nav-link" href="../articles/handbook.html">Handbook</a></li>
 <li class="active nav-item"><a class="nav-link" href="../articles/theory.html">Theory</a></li>
 <li class="nav-item"><a class="nav-link" href="../articles/technical.html">Technical notes</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
@@ -675,6 +676,113 @@ cells are blank in the tables. This is the <code>NA</code> behaviour of
 </ul>
 <p>You can repeat a small version of this design with
 <code><a href="../reference/ageint_study.html">ageint_study()</a></code>; see <code><a href="../articles/technical.html">vignette("technical")</a></code>.</p>
+<div class="section level3">
+<h3 id="re-running-the-design-with-the-package">Re-running the design with the package<a class="anchor" aria-label="anchor" href="#re-running-the-design-with-the-package"></a>
+</h3>
+<p>The design was re-run with the package (1000 replications, the same
+sample sizes and positions, default bandwidth rule; script
+<code>data-raw/simulations/paper-tables.R</code> in the source
+repository). The seeds of the paper are not known, so the comparison is
+of Monte Carlo summaries.</p>
+<ul>
+<li>
+<strong>Gompertz and Weibull.</strong> The package reproduces the
+paper’s tables. The median ratio of the kernel MSE (package over paper)
+is 0.98 for Gompertz and 1.12 for Weibull, and the sign of the kernel
+bias agrees in 27 of 27 and 25 of 27 cells. The one exception is the
+paper’s Weibull kernel results at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">n = 100</annotation></semantics></math>,
+where the paper’s bias at some positions (for example
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>2</mn></msub><annotation encoding="application/x-tex">P_2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.92</mn></mrow><annotation encoding="application/x-tex">+0.92</annotation></semantics></math>)
+is larger than at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">n = 30</annotation></semantics></math>,
+while the package gives a smooth decrease.</li>
+<li>
+<strong>Makeham.</strong> The empirical estimator agrees (median MSE
+ratio 0.95), but the package’s kernel MSE is about four times the
+paper’s. Reading the paper’s parameters the other way round makes no
+difference.</li>
+<li>
+<strong>Exponential and inverse Lomax.</strong> The tables are not
+reproduced. The paper’s Table 1 kernel columns at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">n = 30</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">n = 100</annotation></semantics></math>
+are almost identical to its Weibull Table 2 (differences of about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.01</mn><annotation encoding="application/x-tex">0.01</annotation></semantics></math>
+in bias), although the true
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>X</mi></msub><annotation encoding="application/x-tex">L_X</annotation></semantics></math>
+differs (1 versus 4), which suggests they come from the same run. The
+paper’s inverse Lomax kernel rows have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo>≈</mo><msup><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{MSE} \approx \mathrm{bias}^2</annotation></semantics></math>
+at every position and sample size (about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2.2</mn></mrow><annotation encoding="application/x-tex">-2.2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5.1</mn><annotation encoding="application/x-tex">5.1</annotation></semantics></math>),
+that is, almost no variance, which a smooth estimator on heavy-tailed
+data does not show. The package gives an MSE of about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.3</mn><annotation encoding="application/x-tex">0.3</annotation></semantics></math>
+there.</li>
+<li>
+<strong>Relative efficiency.</strong>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>k</mi></msub><annotation encoding="application/x-tex">L_k</annotation></semantics></math>
+beats
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub><annotation encoding="application/x-tex">L_n</annotation></semantics></math>
+in most cells for Weibull (24 of 27), Gompertz (24 of 27) and Makeham
+(21 of 24), as in the paper. It is weaker for the exponential (16 of 24)
+and does not hold for the inverse Lomax (2 of 18 comparable cells).</li>
+</ul>
+<p>Two finite-sample features of the package explain part of the
+differences and are worth knowing:</p>
+<ul>
+<li>
+<strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub><annotation encoding="application/x-tex">L_n</annotation></semantics></math>
+is undefined near zero.</strong> When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+lies in the first interval
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0, h)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mn>1</mn></msub><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">N_1 = n</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mn>1</mn></msub><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\log(N_1/n) = 0</annotation></semantics></math>,
+so <code><a href="../reference/ageint_empirical.html">ageint_empirical()</a></code> returns <code>NA</code>. This happens
+at the lowest deciles, for example at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>1</mn></msub><annotation encoding="application/x-tex">P_1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>2</mn></msub><annotation encoding="application/x-tex">P_2</annotation></semantics></math>
+for the exponential law at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">n = 30</annotation></semantics></math>
+(almost always), while the paper reports finite values in some of these
+cells.</li>
+<li>
+<strong>Boundary bias of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>k</mi></msub><annotation encoding="application/x-tex">L_k</annotation></semantics></math>.</strong>
+The Gaussian kernel is not corrected at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t = 0</annotation></semantics></math>.
+At low quantiles the bandwidth can exceed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>:
+for the exponential law with mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5</mn><annotation encoding="application/x-tex">0.5</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">n = 100</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≈</mo><mn>0.21</mn></mrow><annotation encoding="application/x-tex">h \approx 0.21</annotation></semantics></math>
+while the first decile is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\approx 0.05</annotation></semantics></math>.
+The kernel bias at such positions (about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.15</mn></mrow><annotation encoding="application/x-tex">-0.15</annotation></semantics></math>
+for Makeham and the exponential at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>1</mn></msub><annotation encoding="application/x-tex">P_1</annotation></semantics></math>)
+therefore does not shrink between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">n = 30</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">n = 100</annotation></semantics></math>.
+The paper’s consistency results are for fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t &gt; 0</annotation></semantics></math>
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b \to 0</annotation></semantics></math>
+and are not contradicted, but the convergence is slow at these
+positions.</li>
+</ul>
 <p><strong>Real data</strong> (RSP 2023, Section 4.2). The
 <code>bearings</code> data are the millions of revolutions to failure of
 23 deep-groove ball bearings (Kundu and Manglick, 2004), who found a
@@ -696,6 +804,7 @@ constant
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>X</mi></msub><annotation encoding="application/x-tex">L_X</annotation></semantics></math>
 characterises the Weibull family, to help identify the underlying
 distribution.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="limitations-to-keep-in-mind">8. Limitations to keep in mind<a class="anchor" aria-label="anchor" href="#limitations-to-keep-in-mind"></a>

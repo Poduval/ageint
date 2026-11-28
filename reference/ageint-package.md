@@ -61,12 +61,13 @@ Useful links:
 
 ## Author
 
-**Maintainer**: Rakesh Poduval <poduval.rakesh@icloud.com>
+**Maintainer**: Rakesh Poduval <poduval.rakesh@icloud.com> \[copyright
+holder\]
 
 Authors:
 
-- Rakesh Poduval <poduval.rakesh@icloud.com>
+- Rakesh Poduval <poduval.rakesh@icloud.com> \[copyright holder\]
 
-- R S Rasin <rasinrs@gmail.com>
+- R S Rasin <rasinrs@gmail.com> \[copyright holder\]
 
-- S M Sunoj
+- S M Sunoj \[copyright holder\]

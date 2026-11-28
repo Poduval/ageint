@@ -96,6 +96,7 @@ flowchart LR
 | 🎲 simulate | [`ageint_simulate()`](https://poduval.github.io/ageint/reference/ageint_simulate.md) | Weibull, Gompertz, Makeham, inverse Lomax, with the **true** $`L_X`$ and a stored seed |
 | 📐 estimate | [`ageint_fit()`](https://poduval.github.io/ageint/reference/ageint_fit.md) | $`L_n`$ and $`L_k`$ at sample quantiles (or at every observation) |
 | 🧱 building blocks | [`ageint_pdf()`](https://poduval.github.io/ageint/reference/ageint_pdf.md), [`ageint_cdf()`](https://poduval.github.io/ageint/reference/ageint_cdf.md), [`ageint_quantiles()`](https://poduval.github.io/ageint/reference/ageint_quantiles.md), [`ageint_kernel()`](https://poduval.github.io/ageint/reference/ageint_kernel.md), [`ageint_empirical()`](https://poduval.github.io/ageint/reference/ageint_empirical.md) | kernel density, empirical cdf, evaluation grid, the two estimators |
+| ⚡ replicate | [`ageint_replicate()`](https://poduval.github.io/ageint/reference/ageint_replicate.md) | many runs, optionally in parallel (`cores`) |
 | 🔁 summarise | [`ageint_study()`](https://poduval.github.io/ageint/reference/ageint_study.md) | bias, MSE and relative efficiency over Monte Carlo runs |
 | 🗃️ data | `bearings` | 23 ball-bearing lifetimes |
 
@@ -159,7 +160,8 @@ identical(a@lk, b@lk)
   [`vignette("ageing-intensity", package = "ageint")`](https://poduval.github.io/ageint/articles/ageing-intensity.md)
 - Function reference:
   [`?ageint`](https://poduval.github.io/ageint/reference/ageint-package.md)
-- Changes: [NEWS.md](https://poduval.github.io/ageint/NEWS.md)
+- Changes:
+  [NEWS.md](https://github.com/Poduval/ageint/blob/main/NEWS.md)
 
 ## 📝 Citation
 
@@ -174,14 +176,14 @@ citation("ageint")
   package; co-author of the package
   ([LinkedIn](https://www.linkedin.com/in/rasin-r-s-82196a32/)).
 - **S M Sunoj**: co-author of the research paper and the package
-  ([LinkedIn](https://www.linkedin.com/in/sunoj-s-m-78b816a/)).
+  ([LinkedIn](https://www.linkedin.com/in/sunoj-s-m-78b816a)).
 - **Rakesh Poduval**: package engineer and maintainer
   ([LinkedIn](https://www.linkedin.com/in/poduvalrakesh/)).
 
 ## 🤝 Contributing
 
 Issues and pull requests are welcome; see
-[CONTRIBUTING.md](https://poduval.github.io/ageint/CONTRIBUTING.md).
+[CONTRIBUTING.md](https://github.com/Poduval/ageint/blob/main/CONTRIBUTING.md).
 
 # Package index
 
@@ -225,8 +227,11 @@ estimators.
 
 ## Monte Carlo summaries
 
-Bias, mean squared error and relative efficiency over many runs.
+Run many replications, optionally in parallel, and summarise bias, mean
+squared error and relative efficiency.
 
+- [`ageint_replicate()`](https://poduval.github.io/ageint/reference/ageint_replicate.md)
+  : Run many ageing intensity simulations, optionally in parallel
 - [`ageint_study()`](https://poduval.github.io/ageint/reference/ageint_study.md)
   : Summarise many ageing intensity runs
 - [`ageint_study-methods`](https://poduval.github.io/ageint/reference/ageint_study-methods.md)
@@ -252,6 +257,8 @@ Start here, then read the theory and the implementation notes.
 
 - [Estimating the ageing intensity
   function](https://poduval.github.io/ageint/articles/ageing-intensity.md):
+- [📘 The ageint
+  Handbook](https://poduval.github.io/ageint/articles/handbook.md):
 - [Theory: the ageing intensity function and its
   estimators](https://poduval.github.io/ageint/articles/theory.md):
 - [Technical notes: algorithms, objects and

@@ -11,6 +11,30 @@ the `rs` package, versions 0.0.1 to 0.0.5, last updated in January
 2022). The git history of this repository starts at the S7 refactoring
 that produced `ageint`; the earlier history is not kept here.
 
+### Faster simulation studies
+
+- Added
+  [`ageint_replicate()`](https://poduval.github.io/ageint/reference/ageint_replicate.md),
+  which runs many
+  [`ageint_fit()`](https://poduval.github.io/ageint/reference/ageint_fit.md)
+  replications, optionally in parallel (`cores`, base `parallel`; or
+  `backend = "future"` with `future.apply`), and can return the
+  [`ageint_study()`](https://poduval.github.io/ageint/reference/ageint_study.md)
+  summary directly (`study = TRUE`). Every run gets its own seed derived
+  from a master `seed`, so results do not depend on `cores`.
+- [`ageint_pdf()`](https://poduval.github.io/ageint/reference/ageint_pdf.md)
+  and
+  [`ageint_cdf()`](https://poduval.github.io/ageint/reference/ageint_cdf.md)
+  are vectorised over `t` (matrix kernel sum and
+  [`findInterval()`](https://rdrr.io/r/base/findInterval.html) instead
+  of an R loop); values are unchanged, and
+  [`ageint_kernel()`](https://poduval.github.io/ageint/reference/ageint_kernel.md)
+  and
+  [`ageint_fit()`](https://poduval.github.io/ageint/reference/ageint_fit.md)
+  run about 1.3 to 3 times faster.
+- `parallel` is a new dependency (part of base R); `future.apply` is
+  suggested.
+
 ### S7 classes and new function names
 
 Results are now [S7](https://rconsortium.github.io/S7/) objects with
@@ -60,6 +84,25 @@ the plain vector.
   invisibly.
 - `ageint_fit(input = )` now returns `@ai` as a vector of `NA` of the
   right length.
+- [`ageint_empirical()`](https://poduval.github.io/ageint/reference/ageint_empirical.md)
+  returns `numeric(0)` (not an empty list with a deprecation warning)
+  for an empty `t`, and no longer warns about recycling when `t`
+  contains `NA`.
+- [`ageint_pdf()`](https://poduval.github.io/ageint/reference/ageint_pdf.md)
+  (and so
+  [`ageint_kernel()`](https://poduval.github.io/ageint/reference/ageint_kernel.md))
+  rejects vector-valued `bw_method` and `km_method` instead of silently
+  recycling them.
+- [`ageint_quantiles()`](https://poduval.github.io/ageint/reference/ageint_quantiles.md)
+  and
+  [`ageint_fit()`](https://poduval.github.io/ageint/reference/ageint_fit.md)
+  reject a non-integer `nq` (`nq = 2.5` used to return two quantiles).
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) for
+  `ageint_study` accepts `main` (and other arguments that it sets
+  itself) in `...` instead of failing with a duplicated argument.
+- [`ageint_study()`](https://poduval.github.io/ageint/reference/ageint_study.md)
+  gives a clear error for fits of real data (no true function) instead
+  of returning `NaN` tables.
 
 ### New features
 

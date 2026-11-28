@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 360" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+<rect width="980" height="360" rx="14" fill="#fbfcfe" stroke="#d7dde8"/>
+<text x="490" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1b2733">🚪 One door in, one shape out: whatever the distribution</text>
+<!-- distributions -->
+<g fill="#e8f1fb" stroke="#1f77b4" stroke-width="1.5">
+<rect x="20" y="60" width="150" height="40" rx="8"/><rect x="20" y="110" width="150" height="40" rx="8"/>
+<rect x="20" y="160" width="150" height="40" rx="8"/><rect x="20" y="210" width="150" height="40" rx="8"/></g>
+<g fill="#1b2733" text-anchor="middle"><text x="95" y="85">Weibull</text><text x="95" y="135">Gompertz</text><text x="95" y="185">Makeham</text><text x="95" y="235">Inverse Lomax</text></g>
+<rect x="20" y="285" width="150" height="48" rx="8" fill="#fff4e0" stroke="#e08a00" stroke-width="1.5"/>
+<text x="95" y="306" text-anchor="middle" fill="#1b2733">📋 your own data</text><text x="95" y="324" text-anchor="middle" font-size="12" fill="#4a5568">a plain numeric vector</text>
+<!-- arrows to simulate -->
+<g stroke="#4a5568" stroke-width="1.6" fill="none" marker-end="url(#a)"><path d="M170,80 L225,130"/><path d="M170,130 L225,140"/><path d="M170,180 L225,160"/><path d="M170,230 L225,170"/></g>
+<rect x="228" y="105" width="150" height="80" rx="10" fill="#1f77b4"/>
+<text x="303" y="138" text-anchor="middle" fill="#fff" font-weight="700">ageint_simulate()</text>
+<text x="303" y="160" text-anchor="middle" fill="#dbeafe" font-size="12">distribution = "…"</text>
+<!-- sample -->
+<path d="M378,145 L420,145" stroke="#4a5568" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="424" y="85" width="170" height="120" rx="10" fill="#e6f6ec" stroke="#2ca02c" stroke-width="1.5"/>
+<text x="509" y="108" text-anchor="middle" font-weight="700" fill="#1b2733">ageint_sample</text>
+<g fill="#1b2733" font-size="13"><text x="440" y="133">@values  🎲 lifetimes</text><text x="440" y="153">@params  ⚙️ settings</text><text x="440" y="173">@ai      🎯 true L(t)</text><text x="440" y="193">@seed    🔁 reproduce</text></g>
+<!-- fit -->
+<path d="M594,145 L636,145" stroke="#4a5568" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M95,285 L95,270 L640,270 L640,170" stroke="#e08a00" stroke-width="1.6" fill="none" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<text x="360" y="262" text-anchor="middle" font-size="12" fill="#b36b00">input = your_data</text>
+<rect x="640" y="105" width="130" height="80" rx="10" fill="#1f77b4"/>
+<text x="705" y="142" text-anchor="middle" fill="#fff" font-weight="700">ageint_fit()</text>
+<text x="705" y="162" text-anchor="middle" fill="#dbeafe" font-size="12">Ln  +  Lk</text>
+<path d="M770,145 L800,145" stroke="#4a5568" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="804" y="60" width="160" height="150" rx="10" fill="#e6f6ec" stroke="#2ca02c" stroke-width="1.5"/>
+<text x="884" y="83" text-anchor="middle" font-weight="700" fill="#1b2733">ageint_fit</text>
+<g fill="#1b2733" font-size="13"><text x="816" y="107">@t   📍 where</text><text x="816" y="127">@ln  🟦 empirical</text><text x="816" y="147">@lk  🟥 kernel</text><text x="816" y="167">@ai  🎯 truth</text><text x="816" y="187">@bw  📏 bandwidth</text></g>
+<!-- outputs -->
+<path d="M884,210 L884,245" stroke="#4a5568" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="690" y="248" width="274" height="86" rx="10" fill="#f3ecfb" stroke="#9467bd" stroke-width="1.5"/>
+<g fill="#1b2733" text-anchor="middle"><text x="827" y="274" font-weight="700">Same tools, every time</text>
+<text x="827" y="298">📊 plot()   🖨️ print()   🗂️ as.data.frame()</text><text x="827" y="320">🔁 ageint_study() → summary()</text></g>
+</svg>

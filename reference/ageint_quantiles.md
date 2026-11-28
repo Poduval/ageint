@@ -19,8 +19,8 @@ ageint_quantiles(x, nq = 9)
 
 - nq:
 
-  Number of quantiles (a single number, at least 1), default 9 (the
-  deciles). The probabilities are `1/(nq + 1), ..., nq/(nq + 1)`.
+  Number of quantiles (a single whole number, at least 1), default 9
+  (the deciles). The probabilities are `1/(nq + 1), ..., nq/(nq + 1)`.
 
 ## Value
 

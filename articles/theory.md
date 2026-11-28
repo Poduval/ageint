@@ -394,6 +394,56 @@ You can repeat a small version of this design with
 see
 [`vignette("technical")`](https://poduval.github.io/ageint/articles/technical.md).
 
+### Re-running the design with the package
+
+The design was re-run with the package (1000 replications, the same
+sample sizes and positions, default bandwidth rule; script
+`data-raw/simulations/paper-tables.R` in the source repository). The
+seeds of the paper are not known, so the comparison is of Monte Carlo
+summaries.
+
+- **Gompertz and Weibull.** The package reproduces the paper’s tables.
+  The median ratio of the kernel MSE (package over paper) is 0.98 for
+  Gompertz and 1.12 for Weibull, and the sign of the kernel bias agrees
+  in 27 of 27 and 25 of 27 cells. The one exception is the paper’s
+  Weibull kernel results at $`n = 100`$, where the paper’s bias at some
+  positions (for example $`P_2`$, $`+0.92`$) is larger than at
+  $`n = 30`$, while the package gives a smooth decrease.
+- **Makeham.** The empirical estimator agrees (median MSE ratio 0.95),
+  but the package’s kernel MSE is about four times the paper’s. Reading
+  the paper’s parameters the other way round makes no difference.
+- **Exponential and inverse Lomax.** The tables are not reproduced. The
+  paper’s Table 1 kernel columns at $`n = 30`$ and $`n = 100`$ are
+  almost identical to its Weibull Table 2 (differences of about $`0.01`$
+  in bias), although the true $`L_X`$ differs (1 versus 4), which
+  suggests they come from the same run. The paper’s inverse Lomax kernel
+  rows have $`\mathrm{MSE} \approx \mathrm{bias}^2`$ at every position
+  and sample size (about $`-2.2`$ and $`5.1`$), that is, almost no
+  variance, which a smooth estimator on heavy-tailed data does not show.
+  The package gives an MSE of about $`0.3`$ there.
+- **Relative efficiency.** $`L_k`$ beats $`L_n`$ in most cells for
+  Weibull (24 of 27), Gompertz (24 of 27) and Makeham (21 of 24), as in
+  the paper. It is weaker for the exponential (16 of 24) and does not
+  hold for the inverse Lomax (2 of 18 comparable cells).
+
+Two finite-sample features of the package explain part of the
+differences and are worth knowing:
+
+- **$`L_n`$ is undefined near zero.** When $`t`$ lies in the first
+  interval $`[0, h)`$, $`N_1 = n`$ and $`\log(N_1/n) = 0`$, so
+  [`ageint_empirical()`](https://poduval.github.io/ageint/reference/ageint_empirical.md)
+  returns `NA`. This happens at the lowest deciles, for example at
+  $`P_1`$ and $`P_2`$ for the exponential law at $`n = 30`$ (almost
+  always), while the paper reports finite values in some of these cells.
+- **Boundary bias of $`L_k`$.** The Gaussian kernel is not corrected at
+  $`t = 0`$. At low quantiles the bandwidth can exceed $`t`$: for the
+  exponential law with mean $`0.5`$ at $`n = 100`$, $`h \approx 0.21`$
+  while the first decile is $`\approx 0.05`$. The kernel bias at such
+  positions (about $`-0.15`$ for Makeham and the exponential at $`P_1`$)
+  therefore does not shrink between $`n = 30`$ and $`n = 100`$. The
+  paper’s consistency results are for fixed $`t > 0`$ as $`b \to 0`$ and
+  are not contradicted, but the convergence is slow at these positions.
+
 **Real data** (RSP 2023, Section 4.2). The `bearings` data are the
 millions of revolutions to failure of 23 deep-groove ball bearings
 (Kundu and Manglick, 2004), who found a Weibull law with shape about 2

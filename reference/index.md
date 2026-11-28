@@ -40,8 +40,11 @@ estimators.
 
 ## Monte Carlo summaries
 
-Bias, mean squared error and relative efficiency over many runs.
+Run many replications, optionally in parallel, and summarise bias, mean
+squared error and relative efficiency.
 
+- [`ageint_replicate()`](https://poduval.github.io/ageint/reference/ageint_replicate.md)
+  : Run many ageing intensity simulations, optionally in parallel
 - [`ageint_study()`](https://poduval.github.io/ageint/reference/ageint_study.md)
   : Summarise many ageing intensity runs
 - [`ageint_study-methods`](https://poduval.github.io/ageint/reference/ageint_study-methods.md)

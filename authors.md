@@ -2,11 +2,11 @@
 
 ## Authors
 
-- **R S Rasin**. Author.
+- **R S Rasin**. Author, copyright holder.
 
-- **S M Sunoj**. Author.
+- **S M Sunoj**. Author, copyright holder.
 
-- **Rakesh Poduval**. Author, maintainer.
+- **Rakesh Poduval**. Author, maintainer, copyright holder.
 
 ## Citation
 
