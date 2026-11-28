@@ -66,8 +66,8 @@ ageint_kernel <- function(t, X, bw_method = 1, km_method = 1) {
   # hazard rate and cumulative hazard
   hnt <- function(t) fnt(t) / (1 - Fnt(t))
   Hnt <- function(t) {
-    unlist(lapply(t, function(u) {
-      integrate(hnt, 0, u, stop.on.error = FALSE)$value}))
+    vapply(t, function(u) {
+      integrate(hnt, 0, u, stop.on.error = FALSE)$value}, numeric(1))
   }
 
   # Ai function
@@ -159,17 +159,18 @@ ageint_pdf <- function(t, X, bw_method = 1, km_method = 1) {
   h <- (bw_method == 1) * (1.06 * sd(X) * n^(-1 / 5)) +
     (bw_method == 2) * (0.9 * min(sd(X), IQR(X) / 1.34) * n^(-1 / 5))
 
-  # internal function for single entry of t
-  fn_ <- function(t, X, n, h, km_method = 1) {
-    Ku <- function(u) dnorm(u)
-    if (km_method == 2)
-      Ku <- function(u) (abs(u) <= 1) * 0.75 * (1 - u^2)
+  Ku <- dnorm
+  if (km_method == 2) Ku <- function(u) (abs(u) <= 1) * 0.75 * (1 - u^2)
 
-    (1 / (n * h)) * sum(Ku((t - X) / h))
+  # vectorised over t, in blocks of rows so the (block x n) matrix of scaled
+  # distances stays small even when every observation is an evaluation point
+  values <- numeric(length(t))
+  block <- max(1L, 1e6 %/% n)
+  for (i in seq_len(ceiling(length(t) / block)) * block - block + 1L) {
+    j <- i:min(i + block - 1L, length(t))
+    values[j] <- rowSums(Ku(outer(t[j], X, "-") / h)) / (n * h)
   }
-  structure(list(
-    values = unlist(lapply(t, fn_, X, n, h, km_method)),
-    bw = h))
+  structure(list(values = values, bw = h))
 }
 
 #' Empirical distribution function
@@ -187,6 +188,7 @@ ageint_pdf <- function(t, X, bw_method = 1, km_method = 1) {
 #' @export
 ageint_cdf <- function(t, X) {
   X <- lifetimes(X)
-  Fn_ <- function(t, X) 1 / length(X) * sum(X <= t)
-  unlist(lapply(t, Fn_, X))
+  if (anyNA(X)) return(rep(NA_real_, length(t)))
+  # number of observations <= t, via binary search on the sorted sample
+  findInterval(t, sort(X)) / length(X)
 }

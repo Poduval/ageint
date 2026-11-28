@@ -138,3 +138,12 @@ test_that("bearings data set is available and sensible", {
   r <- suppressMessages(ageint_fit(input = bearings, nq = NULL, bw_value = 21))
   expect_length(r@lk, 23)
 })
+
+test_that("ageint_pdf and ageint_cdf are vectorised and handle edge cases", {
+  x <- c(0.4, 0.9, 1.3, 2.2, 3.1, 0.7)
+  one <- vapply(c(0.5, 1, 2), function(t) ageint_pdf(t, x)$values, numeric(1))
+  expect_equal(ageint_pdf(c(0.5, 1, 2), x)$values, one)
+  expect_equal(ageint_pdf(numeric(0), x)$values, numeric(0))
+  expect_equal(ageint_cdf(c(0, 1, 5), x), c(0, 3, 6) / 6)
+  expect_equal(ageint_cdf(numeric(0), x), numeric(0))
+})
