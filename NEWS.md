@@ -2,39 +2,65 @@
 
 First CRAN release.
 
+The package is named `ageint`.
+
+## S7 classes and new function names
+
+Results are now [S7](https://rconsortium.github.io/S7/) objects with validated
+properties instead of attribute-laden S3 objects, and every exported function
+uses the `ageint_` prefix (the legacy `rs` prefix and the `Emperical`/`Kernal`
+spellings are gone). The estimators and their numerical results are unchanged.
+`S7` is a new dependency. Version 0.1.0 was never released, so no deprecation
+layer is provided.
+
+| Old | New |
+|:--|:--|
+| `rsCall()` | `ageint_simulate()`, returns an `ageint_sample` |
+| `rsKDE()` | `ageint_fit()`, returns an `ageint_fit` |
+| `rsExtract()` | `ageint_study()`, returns an `ageint_study` |
+| `rsQuantiles()` | `ageint_quantiles()`, returns an `ageint_quantiles` |
+| `rsEmpericalKernal()` | `ageint_kernel()` |
+| `rsEmpericalDensity()` | `ageint_empirical()` |
+| `rsPDF()`, `rsCDF()` | `ageint_pdf()`, `ageint_cdf()` |
+
+Read results with `@` instead of `$` or `attr()`: `fit@ln`, `fit@lk`, `fit@ai`,
+`fit@t`, `fit@bw`, `fit@seed`, `sample@ai` (the true function), `study@performance`
+and `study@residuals` (formerly `$res`). `ageint_sample` and `ageint_quantiles`
+keep `length()`, `[` and `as.numeric()`; use `@values` for the plain vector.
+
 ## Bug fixes
 
 * Fixed the sign of the true ageing intensity function of the `invlomax`
-  distribution in `rsCall()`; it was negative, but `L_X(t)` is positive.
+  distribution in `ageint_simulate()`; it was negative, but `L_X(t)` is positive.
 * Fixed the true ageing intensity function of the `makeham` distribution in
-  `rsCall()`: the cumulative hazard was missing the `shape` factor and did not
+  `ageint_simulate()`: the cumulative hazard was missing the `shape` factor and did not
   match the VGAM parameterisation used by the generator.
-* `summary.rsExtract()` no longer orders positions as text (`P1, P10, P2, ...`)
+* `summary()` for `ageint_study` no longer orders positions as text (`P1, P10, P2, ...`)
   when more than nine quantiles are used.
-* `print.rsExtract()` and `summary.rsExtract()` now follow the S3 generic
+* The `print()` and `summary()` methods for `ageint_study` follow the generic
   signatures (`...`), and `print()` returns its argument invisibly.
-* `rsKDE(input = )` now returns `Ai` as a vector of `NA` of the right length.
+* `ageint_fit(input = )` now returns `@ai` as a vector of `NA` of the right length.
 
 ## New features
 
-* Added `print()`, `plot()` and `as.data.frame()` methods for `rsKDE` objects,
-  a `print()` method for `rsCall` objects and a `plot()` method for `rsExtract`
+* Added `print()`, `plot()` and `as.data.frame()` methods for `ageint_fit` objects,
+  a `print()` method for `ageint_sample` objects and a `plot()` method for `ageint_study`
   objects.
 * Added the `bearings` data set (23 ball-bearing lifetimes) as a real-data
   example.
-* `rsKDE()` results now carry the evaluation `points` and the `distribution`
-  as attributes.
+* `ageint_fit()` results now carry the evaluation points (`@t`) and the `@distribution`
+  as properties.
 * Added a vignette, "Estimating the ageing intensity function".
 * Cited the published article (Austrian Journal of Statistics 52(5), 2023, doi:10.17713/ajs.v52i5.1497) in the documentation, `DESCRIPTION` and `CITATION`.
 * Input validation with informative errors for lifetimes, `nq` and `bw_value`.
 
 ## Improvements
 
-* `rsCall()` no longer changes the global random number stream: the supplied
+* `ageint_simulate()` no longer changes the global random number stream: the supplied
   (or generated) `seed` is used internally and the session's RNG state is
   restored.
 * Complete documentation: bandwidth rules, return values, references and
-  runnable examples for every exported function; package help page `?rs`.
+  runnable examples for every exported function; package help page `?ageint`.
 * Added a test suite, GitHub Actions (R CMD check, coverage, pkgdown), a
   `CITATION` file and a pkgdown website.
 * `DESCRIPTION`: proper title and description, `URL`, `BugReports`, `Suggests`.
@@ -42,7 +68,7 @@ First CRAN release.
 ## Breaking changes
 
 * Removed the experimental, unfinished bivariate code (`rBED2()`, the
-  `biExponential` option of `rsCall()`), which depended on the `MDBED` package
+  `biExponential` option of `ageint_simulate()`), which depended on the `MDBED` package
   that is not on CRAN. It is kept for future development in `dev/experimental/`.
 
 # Changes in version 0.0.5

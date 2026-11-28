@@ -1,21 +1,21 @@
-url: https://poduval.github.io/r-package.rs/
+url: https://poduval.github.io/ageint/
 template:
   bootstrap: 5
 reference:
   - title: Estimate
     desc: The main entry point and the two estimators.
-    contents: [rsKDE, rsEmpericalKernal, rsEmpericalDensity, plot.rsKDE]
+    contents: [ageint_fit, ageint_fit-methods, ageint_kernel, ageint_empirical]
   - title: Simulate
     desc: Reproducible lifetimes with their true ageing intensity function.
-    contents: [rsCall, rinvlomax]
+    contents: [ageint_simulate, ageint_sample, ageint_sample-methods, rinvlomax]
   - title: Building blocks
-    contents: [rsPDF, rsCDF, rsQuantiles]
+    contents: [ageint_pdf, ageint_cdf, ageint_quantiles]
   - title: Monte Carlo summaries
-    contents: [rsExtract, rsExtract-methods]
+    contents: [ageint_study, ageint_study-methods]
   - title: Data
     contents: [bearings]
   - title: Package
-    contents: [rs-package]
+    contents: [ageint-package]
 articles:
   - title: Guides
     contents: [ageing-intensity]

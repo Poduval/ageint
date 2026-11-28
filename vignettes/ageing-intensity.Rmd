@@ -10,7 +10,7 @@ vignette: >
 ```{r, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6.5,
                       fig.height = 4, fig.align = "center")
-library(rs)
+library(ageint)
 ```
 
 ## The ageing intensity function
@@ -31,17 +31,17 @@ parameter at every $t$.
 The package implements two non-parametric estimators:
 
 * $L_n$, the **empirical** estimator, based on counts in intervals of width
-  equal to the bandwidth (`rsEmpericalDensity()`);
+  equal to the bandwidth (`ageint_empirical()`);
 * $L_k$, the **kernel** estimator, built from a kernel density estimate and
-  the empirical distribution function (`rsEmpericalKernal()`).
+  the empirical distribution function (`ageint_kernel()`).
 
 ## One simulated sample
 
-`rsKDE()` simulates lifetimes, evaluates both estimators at sample quantiles
+`ageint_fit()` simulates lifetimes, evaluates both estimators at sample quantiles
 and attaches the true function:
 
 ```{r}
-fit <- rsKDE(n = 100, shape = 2, scale = 2, seed = 11)
+fit <- ageint_fit(n = 100, shape = 2, scale = 2, seed = 11)
 fit
 ```
 
@@ -49,22 +49,26 @@ fit
 plot(fit, ylim = c(0, 5))
 ```
 
+The result is an S7 object; its properties are read with `@`, for example
+`fit@lk` (kernel estimates), `fit@ln` (empirical), `fit@ai` (truth), `fit@t`
+(evaluation points) and `fit@bw` (bandwidth).
+
 The `seed` is stored in the result, so the run can always be reproduced.
 The session's own random number stream is left untouched.
 
 ## Other lifetime distributions
 
-`rsCall()` supports Weibull, Gompertz, Makeham and inverse Lomax lifetimes and
+`ageint_simulate()` supports Weibull, Gompertz, Makeham and inverse Lomax lifetimes and
 returns the true $L_X$ as a function:
 
 ```{r}
 t <- seq(0.05, 3, length.out = 200)
-g <- rsCall(n = 10, shape = 1, rate = 1, distribution = "gompertz", seed = 1)
-m <- rsCall(n = 10, shape = 1, scale = 1, epsilon = 0.5,
+g <- ageint_simulate(n = 10, shape = 1, rate = 1, distribution = "gompertz", seed = 1)
+m <- ageint_simulate(n = 10, shape = 1, scale = 1, epsilon = 0.5,
             distribution = "makeham", seed = 1)
-plot(t, attr(g, "Ai")(t), type = "l", lwd = 2, col = "#d62728", ylim = c(0, 4),
+plot(t, g@ai(t), type = "l", lwd = 2, col = "#d62728", ylim = c(0, 4),
      xlab = "t", ylab = expression(L[X](t)))
-lines(t, attr(m, "Ai")(t), lwd = 2, col = "#2ca02c")
+lines(t, m@ai(t), lwd = 2, col = "#2ca02c")
 legend("topright", c("Gompertz", "Makeham"), col = c("#d62728", "#2ca02c"),
        lwd = 2, bty = "n")
 ```
@@ -82,19 +86,19 @@ Two bandwidth rules (`bw_method`) and two kernels (`km_method`) are available:
 estimator can additionally use a fixed `bw_value`.
 
 ```{r}
-rsKDE(n = 50, shape = 2, seed = 4, bw_method = 2, km_method = 2, nq = 4)
+ageint_fit(n = 50, shape = 2, seed = 4, bw_method = 2, km_method = 2, nq = 4)
 ```
 
 ## A Monte Carlo study
 
-`rsExtract()` aggregates many runs into bias, mean squared error and the
+`ageint_study()` aggregates many runs into bias, mean squared error and the
 relative efficiency $RE = \mathrm{MSE}(L_n)/\mathrm{MSE}(L_k)$; values above 1
 favour the kernel estimator.
 
 ```{r}
-runs <- lapply(1:50, function(s) rsKDE(n = 50, shape = 2, scale = 2,
+runs <- lapply(1:50, function(s) ageint_fit(n = 50, shape = 2, scale = 2,
                                        nq = 5, seed = s))
-res <- rsExtract(runs)
+res <- ageint_study(runs)
 summary(res)
 ```
 
@@ -109,7 +113,7 @@ ball bearings. Passing them through `input` skips the simulation; with
 `nq = NULL` every observation is an evaluation point.
 
 ```{r}
-rb <- rsKDE(input = bearings, nq = NULL, bw_value = 21)
+rb <- ageint_fit(input = bearings, nq = NULL, bw_value = 21)
 d <- as.data.frame(rb)
 d <- d[is.finite(d$Ln) & is.finite(d$Lk), ]
 d <- d[order(d$t), ]
@@ -126,4 +130,4 @@ returns `NA` where it is undefined.
 
 ## References
 
-Rasin R.S., Sunoj S.M. and Poduval R. (2023). Kernel-based Estimation of Ageing Intensity Function: Properties and Applications. *Austrian Journal of Statistics*, 52(5), 16-33. [doi:10.17713/ajs.v52i5.1497](https://doi.org/10.17713/ajs.v52i5.1497)
+Rasin R S, Sunoj S M and Poduval R (2023). Kernel-based Estimation of Ageing Intensity Function: Properties and Applications. *Austrian Journal of Statistics*, 52(5), 16-33. [doi:10.17713/ajs.v52i5.1497](https://doi.org/10.17713/ajs.v52i5.1497)
