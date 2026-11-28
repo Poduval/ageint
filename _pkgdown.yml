@@ -1,6 +1,34 @@
 url: https://poduval.github.io/ageint/
+
 template:
   bootstrap: 5
+
+development:
+  mode: auto
+
+home:
+  title: Kernel and Empirical Estimation of the Ageing Intensity Function
+  links:
+    - text: Paper (Austrian Journal of Statistics)
+      href: https://doi.org/10.17713/ajs.v52i5.1497
+    - text: Report a bug
+      href: https://github.com/Poduval/ageint/issues
+
+navbar:
+  structure:
+    left: [intro, theory, technical, reference, news]
+    right: [search, github, lightswitch]
+  components:
+    intro:
+      text: Get started
+      href: articles/ageing-intensity.html
+    theory:
+      text: Theory
+      href: articles/theory.html
+    technical:
+      text: Technical notes
+      href: articles/technical.html
+
 reference:
   - title: Estimate
     desc: The main entry point and the two estimators.
@@ -9,13 +37,17 @@ reference:
     desc: Reproducible lifetimes with their true ageing intensity function.
     contents: [ageint_simulate, ageint_sample, ageint_sample-methods, rinvlomax]
   - title: Building blocks
+    desc: Density, distribution function and evaluation points used by the estimators.
     contents: [ageint_pdf, ageint_cdf, ageint_quantiles]
   - title: Monte Carlo summaries
+    desc: Bias, mean squared error and relative efficiency over many runs.
     contents: [ageint_study, ageint_study-methods]
   - title: Data
     contents: [bearings]
   - title: Package
     contents: [ageint-package]
+
 articles:
   - title: Guides
-    contents: [ageing-intensity]
+    desc: Start here, then read the theory and the implementation notes.
+    contents: [ageing-intensity, theory, technical]
