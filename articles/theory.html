@@ -62,11 +62,15 @@
     
 <p>This article states the mathematics behind <code>ageint</code>: what
 the ageing intensity function is, how to read it, its closed form for
-the supported lifetime laws, and how the empirical and kernel estimators
-are built. The estimators are those of Rasin, Sunoj and Poduval (2023);
-the formulas below are the ones the code implements. For the exact
-algorithms and their numerical behaviour see
-<code><a href="../articles/technical.html">vignette("technical")</a></code>.</p>
+the supported lifetime laws, how the empirical and kernel estimators are
+built, and what is known about their asymptotic behaviour. The kernel
+estimator and its asymptotic results are from Rasin, Sunoj and Poduval
+(2023), cited below as RSP (2023); the ageing intensity function itself
+is due to Jiang, Ji and Xiao (2003). Statements taken from the paper are
+marked as such and numbered as in the paper; statements marked
+<em>(derived here)</em> are elementary consequences added for this
+article and are not claimed by the paper. For the exact algorithms and
+their numerical behaviour see <code><a href="../articles/technical.html">vignette("technical")</a></code>.</p>
 <div class="section level2">
 <h2 id="definition">1. Definition<a class="anchor" aria-label="anchor" href="#definition"></a>
 </h2>
@@ -100,6 +104,12 @@ is rescaled to
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">cX</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mrow><mi>c</mi><mi>X</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>L</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L_{cX}(ct) = L_X(t)</annotation></semantics></math>,
 so only the <em>shape</em> of ageing is measured, not the time unit.</p>
+<p>The ratio is taken against a <em>baseline</em> hazard, here the
+average hazard (Jiang et al., 2003). The larger
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>X</mi></msub><annotation encoding="application/x-tex">L_X</annotation></semantics></math>,
+the stronger the tendency of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+to age (RSP 2023, Section 1).</p>
 </div>
 <div class="section level2">
 <h2 id="interpretation">2. Interpretation<a class="anchor" aria-label="anchor" href="#interpretation"></a>
@@ -171,6 +181,30 @@ The converse does not hold:
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>X</mi></msub><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L_X \ge 1</annotation></semantics></math>
 is a weaker statement than monotone hazard.</li>
 </ul>
+<p><strong>Characterisations</strong> (RSP 2023, eq. 2 and Section 1).
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>H</mi><mo>′</mo></msup><mo>=</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">H' = h</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>t</mi></mrow></mfrac><mo>⇔</mo><mfrac><mrow><msub><mi>L</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>t</mi></mfrac><mo>=</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>⇔</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>∝</mo><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo></mrow><mspace width="-0.167em"></mspace><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">{</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mfrac><mrow><msub><mi>L</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>u</mi></mfrac><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L_X(t) = \frac{h(t)}{H(t)/t} \iff \frac{L_X(t)}{t} = \frac{d}{dt}\log H(t)
+\iff h(t) \propto \frac{d}{dt}\exp\!\Bigl\{\int_0^t \frac{L_X(u)}{u}\,du\Bigr\}.
+</annotation></semantics></math></p>
+<p>So the hazard rate determines
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>X</mi></msub><annotation encoding="application/x-tex">L_X</annotation></semantics></math>
+uniquely, but
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>X</mi></msub><annotation encoding="application/x-tex">L_X</annotation></semantics></math>
+determines the hazard only up to a multiplicative constant: the ageing
+intensity is scale free and cannot distinguish
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mspace width="0.167em"></mspace><mi>h</mi></mrow><annotation encoding="application/x-tex">c\,h</annotation></semantics></math>.
+Moreover
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">L_X(t) = c</annotation></semantics></math>
+for all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t &gt; 0</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+a constant, characterises the Weibull family with shape
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>.</p>
 <p>A useful reading is that
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>X</mi></msub><annotation encoding="application/x-tex">L_X</annotation></semantics></math>
 measures the <em>intensity</em> of ageing, not only its direction:
@@ -184,7 +218,17 @@ far.</p>
 <h2 id="closed-forms-for-the-supported-laws">3. Closed forms for the supported laws<a class="anchor" aria-label="anchor" href="#closed-forms-for-the-supported-laws"></a>
 </h2>
 <p><code><a href="../reference/ageint_simulate.html">ageint_simulate()</a></code> returns the true function in
-<code>@ai</code> for each distribution.</p>
+<code>@ai</code> for each distribution. The first three closed forms
+below appear as Examples 4.1 to 4.4 in RSP (2023), credited there to
+Jiang et al. (2003) and Szymkowiak (2018); the package parameter names
+follow R’s generators (<code>rweibull</code>,
+<code><a href="https://chjackson.github.io/flexsurv/reference/Gompertz.html" class="external-link">flexsurv::rgompertz</a></code>, <code><a href="https://rdrr.io/pkg/VGAM/man/makehamUC.html" class="external-link">VGAM::rmakeham</a></code>,
+<code>rinvlomax</code>) and differ from the paper’s symbols, but the
+functions of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+agree. The package formulas were also checked numerically against
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mspace width="0.167em"></mspace><msup><mi>H</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">t\,H'(t)/H(t)</annotation></semantics></math>
+computed from the distribution functions.</p>
 <p><strong>Weibull</strong> with shape
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>
 and scale
@@ -258,10 +302,30 @@ into the definition. Each is evaluated on a grid of points
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
 (by default the sample deciles, <code><a href="../reference/ageint_quantiles.html">ageint_quantiles()</a></code>).</p>
 <div class="section level3">
-<h3 id="empirical-estimator-l_n">4.1 Empirical estimator
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub><annotation encoding="application/x-tex">L_n</annotation></semantics></math><a class="anchor" aria-label="anchor" href="#empirical-estimator-l_n"></a>
+<h3 id="empirical-classical-estimator-l_n">4.1 Empirical (classical) estimator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub><annotation encoding="application/x-tex">L_n</annotation></semantics></math><a class="anchor" aria-label="anchor" href="#empirical-classical-estimator-l_n"></a>
 </h3>
-<p>Cut the time axis into intervals of width
+<p>RSP (2023, Section 2.1) take as the <em>classical</em> estimator the
+one of Nanda, Bhattacharjee and Alam (2007), also analysed by Szymkowiak
+(2018). Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+units on test at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>s</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N_s(t_j)</annotation></semantics></math>
+be the number still surviving at the ordered time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>j</mi></msub><annotation encoding="application/x-tex">t_j</annotation></semantics></math>.
+For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>j</mi></msub><mo>&lt;</mo><mi>t</mi><mo>&lt;</mo><msub><mi>t</mi><mi>j</mi></msub><mo>+</mo><mi mathvariant="normal">Δ</mi><msub><mi>t</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">t_j &lt; t &lt; t_j + \Delta t_j</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>−</mi><mi>t</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">{</mo><msub><mi>N</mi><mi>s</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>N</mi><mi>s</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>j</mi></msub><mo>+</mo><mi mathvariant="normal">Δ</mi><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo></mrow><mrow><msub><mi>N</mi><mi>s</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi mathvariant="normal">Δ</mi><msub><mi>t</mi><mi>j</mi></msub><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mspace width="-0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>N</mi><mi>s</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>N</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mrow></mfrac><mspace width="2.0em"></mspace><mtext mathvariant="normal">(RSP eq. 3).</mtext></mrow><annotation encoding="application/x-tex">
+L_n(t) = \frac{-t\,\{N_s(t_j) - N_s(t_j + \Delta t_j)\}}
+              {N_s(t_j)\,\Delta t_j\,\log\!\bigl(N_s(t_j)/N\bigr)}
+\qquad\text{(RSP eq. 3).}
+</annotation></semantics></math></p>
+<p>In the package the interval width
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>t</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\Delta t_j</annotation></semantics></math>
+is the bandwidth. In terms of the counts: cut the time axis into
+intervals of width
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
 (the bandwidth). For a point
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
@@ -286,7 +350,8 @@ survival to its start, divided by the width, estimates the hazard:
 </ul>
 <p>Substituting in
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>t</mi><mspace width="0.167em"></mspace><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L_X(t) = -t\,h(t)/\log S(t)</annotation></semantics></math>
-gives</p>
+gives the same estimator, written with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">N = n</annotation></semantics></math>:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mfrac><mrow><mi>t</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mn>1</mn></msub><mo>−</mo><msub><mi>N</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msub><mi>N</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><mi>h</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mn>1</mn></msub><mi>/</mi><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 L_n(t) = -\frac{t\,(N_1 - N_2)}{N_1\,h\,\log(N_1/n)} .
 </annotation></semantics></math></p>
@@ -303,18 +368,26 @@ returns <code>NA</code>.</p>
 <h3 id="kernel-estimator-l_k">4.2 Kernel estimator
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>k</mi></msub><annotation encoding="application/x-tex">L_k</annotation></semantics></math><a class="anchor" aria-label="anchor" href="#kernel-estimator-l_k"></a>
 </h3>
-<p>The kernel estimator replaces the histogram density by a smooth
-kernel density estimate and uses the empirical distribution function
+<p>RSP (2023, Section 2.2) propose combining kernel estimators of the
+hazard and of the cumulative hazard, following the density-ratio
+approach of Chen, Hsu and Liaw (2009), and denote the result
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>L</mi><mi>n</mi><mo>*</mo></msubsup><annotation encoding="application/x-tex">L_n^{*}</annotation></semantics></math>
+(the package’s
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>k</mi></msub><annotation encoding="application/x-tex">L_k</annotation></semantics></math>).
+Earlier, Misra and Bhattacharjee (2018) used a plug-in with the
+Nelson-Aalen hazard estimator for censored data, without asymptotics.
+The kernel estimator replaces the histogram density by a smooth kernel
+density estimate and uses the empirical distribution function
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mi>n</mi></msub><annotation encoding="application/x-tex">F_n</annotation></semantics></math>
 for the survival function:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>f</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>n</mi><mi>h</mi></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>K</mi><mspace width="-0.167em"></mspace><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>t</mi><mo>−</mo><msub><mi>X</mi><mi>i</mi></msub></mrow><mi>h</mi></mfrac><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mover><mi>F</mi><mo accent="true">̂</mo></mover><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mn>𝟏</mn><mo stretchy="false" form="prefix">{</mo><msub><mi>X</mi><mi>i</mi></msub><mo>≤</mo><mi>t</mi><mo stretchy="false" form="postfix">}</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
 \hat f(t) = \frac{1}{nh}\sum_{i=1}^{n} K\!\Bigl(\frac{t - X_i}{h}\Bigr), \qquad
 \hat F_n(t) = \frac1n\sum_{i=1}^n \mathbf 1\{X_i \le t\},
 </annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>h</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mover><mi>f</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><msub><mover><mi>F</mi><mo accent="true">̂</mo></mover><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>H</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mover><mi>h</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>L</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>t</mi><mspace width="0.167em"></mspace><mover><mi>h</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mover><mi>H</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>h</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mover><mi>f</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><msub><mover><mi>F</mi><mo accent="true">̂</mo></mover><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mover><mi>H</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mover><mi>h</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>L</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>t</mi><mspace width="0.167em"></mspace><mover><mi>h</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mover><mi>H</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mspace width="2.0em"></mspace><mtext mathvariant="normal">(RSP eqs. 4 to 8).</mtext></mrow><annotation encoding="application/x-tex">
 \hat h(t) = \frac{\hat f(t)}{1 - \hat F_n(t)}, \qquad
 \hat H(t) = \int_0^t \hat h(u)\,du, \qquad
-L_k(t) = \frac{t\,\hat h(t)}{\hat H(t)} .
+L_k(t) = \frac{t\,\hat h(t)}{\hat H(t)} \qquad\text{(RSP eqs. 4 to 8).}
 </annotation></semantics></math></p>
 <p>The kernel
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
@@ -353,7 +426,12 @@ the sample standard deviation:</p>
 </tr>
 </tbody>
 </table>
-<p>Both are of order
+<p>Note on naming: RSP (2023, Section 4.1) call
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.06</mn><mspace width="0.167em"></mspace><mi>s</mi><mspace width="0.167em"></mspace><msup><mi>n</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.06\,s\,n^{-1/5}</annotation></semantics></math>
+“Silverman’s rule” and use it in all their simulations; the package
+labels it the normal-reference rule and reserves “Silverman” for rule 2,
+and <code>bw_method = 1</code> is the default, as in the paper. Both are
+of order
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>5</mn></mrow></msup><annotation encoding="application/x-tex">n^{-1/5}</annotation></semantics></math>,
 the usual rate for kernel density estimation. For
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub><annotation encoding="application/x-tex">L_n</annotation></semantics></math>
@@ -362,7 +440,154 @@ can be supplied with <code>bw_value</code>.</p>
 </div>
 </div>
 <div class="section level2">
-<h2 id="judging-an-estimator-bias-mse-and-relative-efficiency">5. Judging an estimator: bias, MSE and relative efficiency<a class="anchor" aria-label="anchor" href="#judging-an-estimator-bias-mse-and-relative-efficiency"></a>
+<h2 id="asymptotic-theory">5. Asymptotic theory<a class="anchor" aria-label="anchor" href="#asymptotic-theory"></a>
+</h2>
+<p>This section reproduces the results of RSP (2023, Section 3) for the
+kernel estimator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>k</mi></msub><mo>=</mo><msubsup><mi>L</mi><mi>n</mi><mo>*</mo></msubsup></mrow><annotation encoding="application/x-tex">L_k = L_n^{*}</annotation></semantics></math>,
+with the paper’s bandwidth
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+(the package’s <code>bw</code>). The paper proves them for the i.i.d.
+complete-sample case. It gives no asymptotic results for the empirical
+estimator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub><annotation encoding="application/x-tex">L_n</annotation></semantics></math>;
+for that estimator the evidence in the paper is numerical (Section
+7).</p>
+<p><strong>Decomposition.</strong> A Taylor expansion of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mover><mi>H</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/\hat H(t)</annotation></semantics></math>
+about
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(t)</annotation></semantics></math>
+gives (RSP eqs. 9 and 10)</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>t</mi><mspace width="0.167em"></mspace><mover><mi>h</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>−</mo><mfrac><mrow><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mover><mi>H</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>t</mi><mspace width="0.167em"></mspace><mover><mi>h</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mo>+</mo><msub><mi>R</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+L_k(t) = \frac{t\,\hat h(t)}{H(t)}
+ - \frac{\bigl(\hat H(t) - H(t)\bigr)\,t\,\hat h(t)}{H(t)^2} + R_n(t),
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>n</mi></msub><annotation encoding="application/x-tex">R_n</annotation></semantics></math>
+is the Taylor remainder, so that (RSP eq. 13)</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>L</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>t</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mover><mi>h</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>−</mo><mfrac><mrow><mi>t</mi><mspace width="0.167em"></mspace><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mover><mi>H</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><mi>t</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mover><mi>H</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mover><mi>h</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mi>t</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>h</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><msub><mi>R</mi><mi>n</mi></msub><mo>+</mo><mi>t</mi><mspace width="0.167em"></mspace><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>R</mi><mi>n</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L_k(t) - L_X(t) = \frac{t\,(\hat h(t) - h(t))}{H(t)}
+ - \frac{t\,h(t)\,(\hat H(t) - H(t))}{H(t)^2}
+ - \frac{t\,(\hat H(t)-H(t))(\hat h(t)-h(t))}{H(t)^2}
+ + t(\hat h(t) - h(t))R_n + t\,h(t)R_n .
+</annotation></semantics></math></p>
+<p>The error of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>k</mi></msub><annotation encoding="application/x-tex">L_k</annotation></semantics></math>
+is thus driven by the errors of the hazard estimate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>h</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat h</annotation></semantics></math>
+and of the cumulative hazard estimate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>H</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat H</annotation></semantics></math>.</p>
+<p><strong>Theorem 3.1 (bias and MSE).</strong> The paper gives exact
+expressions</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Bias</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>L</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>t</mi><mrow><mi mathvariant="normal">Bias</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>h</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>−</mo><mfrac><mrow><mi>t</mi><mrow><mi mathvariant="normal">Cov</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>H</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mover><mi>h</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mo>−</mo><mfrac><mrow><mi>t</mi><mspace width="0.167em"></mspace><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">Bias</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>H</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac><mo>+</mo><mi>t</mi><mspace width="0.167em"></mspace><mi>E</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mover><mi>h</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><msub><mi>R</mi><mi>n</mi></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>+</mo><mi>t</mi><mspace width="0.167em"></mspace><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mi>E</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>R</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\operatorname{Bias}(L_k(t)) = \frac{t\operatorname{Bias}(\hat h(t))}{H(t)}
+ - \frac{t\operatorname{Cov}(\hat H(t),\hat h(t))}{H(t)^2}
+ - \frac{t\,h(t)\operatorname{Bias}(\hat H(t))}{H(t)^2}
+ + t\,E\bigl((\hat h(t)-h(t))R_n\bigr) + t\,h(t)E(R_n),
+</annotation></semantics></math></p>
+<p>and the corresponding expression for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">MSE</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>L</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{MSE}(L_k(t))</annotation></semantics></math>
+(RSP eq. 12) in terms of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">MSE</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>h</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{MSE}(\hat h)</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">MSE</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>H</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{MSE}(\hat H)</annotation></semantics></math>
+and moments of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>n</mi></msub><annotation encoding="application/x-tex">R_n</annotation></semantics></math>.</p>
+<p><strong>Theorem 3.2 (weak consistency).</strong> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b \to 0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">n \to \infty</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>b</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">nb \to \infty</annotation></semantics></math>
+(equivalently
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1/(nb) \to 0</annotation></semantics></math>),
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Bias</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>L</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\operatorname{Bias}(L_k(t)) \to 0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">MSE</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>L</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\operatorname{MSE}(L_k(t)) \to 0</annotation></semantics></math>.
+Hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>k</mi></msub><annotation encoding="application/x-tex">L_k</annotation></semantics></math>
+is asymptotically unbiased and consistent in mean square. The paper’s
+argument bounds the remainder
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>n</mi></msub><annotation encoding="application/x-tex">R_n</annotation></semantics></math>
+using Rao (2014) and Chen et al. (2009), and uses that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>h</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat h</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>H</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat H</annotation></semantics></math>
+are consistent for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>.</p>
+<p><strong>Theorem 3.3 (integrated consistency).</strong> Under the
+assumptions of Theorem 3.2,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>k</mi></msub><annotation encoding="application/x-tex">L_k</annotation></semantics></math>
+is consistent in integrated quadratic mean:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">lim</mi><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mi>E</mi><mo>∫</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>L</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>L</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\lim_{n\to\infty} E\int \bigl(L_k(t) - L_X(t)\bigr)^2\,dt = 0 .
+</annotation></semantics></math></p>
+<p>For the bandwidth, the paper recalls the standard density result:
+under weak assumptions on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>o</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msup><mi>b</mi><mn>4</mn></msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{MISE}(b) = \mathrm{AMISE}(b) + o\bigl(1/(nb) + b^4\bigr)</annotation></semantics></math>
+with</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>n</mi><mi>b</mi></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mspace width="0.167em"></mspace><msub><mi>m</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>K</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mspace width="0.167em"></mspace><msup><mi>b</mi><mn>4</mn></msup><mspace width="0.167em"></mspace><mi>R</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>f</mi><mo>″</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∫</mo><msup><mi>g</mi><mn>2</mn></msup><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>m</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>∫</mo><msup><mi>t</mi><mn>2</mn></msup><mi>K</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathrm{AMISE}(b) = \frac{R(K)}{nb} + \frac14\,m_2(K)^2\,b^4\,R(f''),
+\qquad R(g) = \int g^2,\quad m_2(K) = \int t^2K(t)\,dt .
+</annotation></semantics></math></p>
+<p><em>(Derived here.)</em> Setting the derivative in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+to zero gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">{</mo><mi>R</mi><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>m</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>K</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>R</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>f</mi><mo>″</mo></msup><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>n</mi><mo stretchy="false" form="postfix">)</mo><msup><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">}</mo><mrow><mn>1</mn><mi>/</mi><mn>5</mn></mrow></msup><mo>∝</mo><msup><mi>n</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">b_{\mathrm{opt}} = \bigl\{R(K)/(m_2(K)^2R(f'')\,n)\bigr\}^{1/5} \propto n^{-1/5}</annotation></semantics></math>,
+which is why both package bandwidth rules are proportional to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>5</mn></mrow></msup><annotation encoding="application/x-tex">n^{-1/5}</annotation></semantics></math>.
+Note that this is the optimality criterion for the <em>density</em>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>;
+the paper does not derive a bandwidth that is optimal for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>X</mi></msub><annotation encoding="application/x-tex">L_X</annotation></semantics></math>
+itself.</p>
+<p><strong>Theorem 3.4 (asymptotic normality).</strong> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b \to 0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">n \to \infty</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>b</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">nb \to \infty</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1/(nb) \to 0</annotation></semantics></math>,
+then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mi>n</mi><mi>b</mi></mrow></msqrt><mspace width="0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><msub><mi>L</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>L</mi><mi>X</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mspace width="0.278em"></mspace><mover><mo>→</mo><mi>d</mi></mover><mspace width="0.278em"></mspace><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\sqrt{nb}\,\bigl(L_k(t) - L_X(t)\bigr) \;\xrightarrow{d}\; N(\mu, \sigma^2).
+</annotation></semantics></math></p>
+<p>The proof writes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mi>n</mi><mi>b</mi></mrow></msqrt><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mover><mi>h</mi><mo accent="true">̂</mo></mover><mi>/</mi><mover><mi>H</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>t</mi><mi>h</mi><mi>/</mi><mi>H</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>/</mi><mover><mi>H</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msqrt><mrow><mi>n</mi><mi>b</mi></mrow></msqrt><mo stretchy="false" form="prefix">(</mo><mover><mi>h</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>h</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mi>h</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>H</mi><mover><mi>H</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msqrt><mrow><mi>n</mi><mi>b</mi></mrow></msqrt><mo stretchy="false" form="prefix">(</mo><mover><mi>H</mi><mo accent="true">̂</mo></mover><mo>−</mo><mi>H</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\sqrt{nb}\,(t\hat h/\hat H - t h/H) = (t/\hat H)\,\sqrt{nb}(\hat h - h) - (t h/(H\hat H))\,\sqrt{nb}(\hat H - H)</annotation></semantics></math>
+and uses the joint asymptotic normality of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>h</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat h</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>H</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat H</annotation></semantics></math>
+(Chen et al., 2009, Remark 4). The paper states the limit with a mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>
+and a variance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>
+but does not give explicit expressions for them, so they are not
+available as a formula for confidence intervals in this package. The
+paper checks the normality numerically with Q-Q plots of the
+standardised estimates at the nine decile positions (its Figure 3),
+noting that the normal shape improves with the sample size.</p>
+<p>Two practical remarks, both about the paper’s own statements:</p>
+<ul>
+<li>the results are pointwise in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+for fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t &gt; 0</annotation></semantics></math>,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">H(t) &gt; 0</annotation></semantics></math>,
+and say nothing uniform over the right tail where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mover><mi>F</mi><mo accent="true">̂</mo></mover><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">1 - \hat F_n</annotation></semantics></math>
+vanishes;</li>
+<li>the theorems are asymptotic. Finite-sample behaviour, in particular
+at the extreme quantiles, is studied by simulation only.</li>
+</ul>
+</div>
+<div class="section level2">
+<h2 id="judging-an-estimator-bias-mse-and-relative-efficiency">6. Judging an estimator: bias, MSE and relative efficiency<a class="anchor" aria-label="anchor" href="#judging-an-estimator-bias-mse-and-relative-efficiency"></a>
 </h2>
 <p>For a simulated study, with
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>L</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\hat L</annotation></semantics></math>
@@ -389,7 +614,91 @@ favours the kernel estimator. Runs where an estimate is <code>NA</code>
 are dropped from the averages.</p>
 </div>
 <div class="section level2">
-<h2 id="limitations-to-keep-in-mind">6. Limitations to keep in mind<a class="anchor" aria-label="anchor" href="#limitations-to-keep-in-mind"></a>
+<h2 id="what-the-papers-numerical-study-found">7. What the paper’s numerical study found<a class="anchor" aria-label="anchor" href="#what-the-papers-numerical-study-found"></a>
+</h2>
+<p><strong>Design</strong> (RSP 2023, Section 4.1).
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">m = 1000</annotation></semantics></math>
+replications at each of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>30</mn><mo>,</mo><mn>50</mn><mo>,</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">n = 30, 50, 100</annotation></semantics></math>,
+evaluated at the nine decile positions
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>P</mi><mn>9</mn></msub></mrow><annotation encoding="application/x-tex">P_1, \dots, P_9</annotation></semantics></math>
+of the sample (the package default, <code>nq = 9</code>), with the
+Gaussian kernel and bandwidth
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.06</mn><mspace width="0.167em"></mspace><mi>s</mi><mspace width="0.167em"></mspace><msup><mi>n</mi><mrow><mi>−</mi><mn>1</mn><mi>/</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.06\,s\,n^{-1/5}</annotation></semantics></math>.
+The laws were exponential with mean
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.5</mn><annotation encoding="application/x-tex">0.5</annotation></semantics></math>
+(Table 1), then Weibull (shape 4, scale 2), Gompertz
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mi>α</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\gamma = \alpha = 2</annotation></semantics></math>),
+Makeham
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\alpha = 2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\beta = 3</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\lambda = 4</annotation></semantics></math>)
+and inverse Lomax
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\alpha = 2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\beta = 3</annotation></semantics></math>)
+(Tables 2 to 5).</p>
+<p><strong>Findings, as stated by the authors.</strong></p>
+<ul>
+<li>Bias and MSE of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>k</mi></msub><annotation encoding="application/x-tex">L_k</annotation></semantics></math>
+decrease as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+grows.</li>
+<li>In most cases
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>E</mi><mo>=</mo><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>L</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>L</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">RE = \mathrm{MSE}(L_n)/\mathrm{MSE}(L_k)</annotation></semantics></math>
+exceeds one, so the kernel estimator outperforms the classical
+estimator, and the MSE of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub><annotation encoding="application/x-tex">L_n</annotation></semantics></math>
+is much more scattered across positions than that of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>k</mi></msub><annotation encoding="application/x-tex">L_k</annotation></semantics></math>.</li>
+<li>The Q-Q plots indicate normality improving with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.</li>
+<li>The paper does not claim
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>E</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">RE &gt; 1</annotation></semantics></math>
+uniformly: individual positions and sample sizes give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>E</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">RE &lt; 1</annotation></semantics></math>
+(for example, the Weibull law at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">n = 30</annotation></semantics></math>,
+position
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>9</mn></msub><annotation encoding="application/x-tex">P_9</annotation></semantics></math>,
+in its Table 2, where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>E</mi><mo>≈</mo><mn>0.78</mn></mrow><annotation encoding="application/x-tex">RE \approx 0.78</annotation></semantics></math>).</li>
+<li>At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">n = 50</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>
+the empirical estimator is undefined at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>1</mn></msub><annotation encoding="application/x-tex">P_1</annotation></semantics></math>
+for the exponential law, and at some positions for other laws; these
+cells are blank in the tables. This is the <code>NA</code> behaviour of
+<code><a href="../reference/ageint_empirical.html">ageint_empirical()</a></code>.</li>
+</ul>
+<p>You can repeat a small version of this design with
+<code><a href="../reference/ageint_study.html">ageint_study()</a></code>; see <code><a href="../articles/technical.html">vignette("technical")</a></code>.</p>
+<p><strong>Real data</strong> (RSP 2023, Section 4.2). The
+<code>bearings</code> data are the millions of revolutions to failure of
+23 deep-groove ball bearings (Kundu and Manglick, 2004), who found a
+Weibull law with shape about 2 to fit best; the authors report a
+Kolmogorov-Smirnov distance of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.1521</mn><annotation encoding="application/x-tex">0.1521</annotation></semantics></math>
+(p-value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.63</mn><annotation encoding="application/x-tex">0.63</annotation></semantics></math>).
+Both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>n</mi></msub><annotation encoding="application/x-tex">L_n</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>k</mi></msub><annotation encoding="application/x-tex">L_k</annotation></semantics></math>
+oscillate around the Weibull value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>X</mi></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">L_X = 2</annotation></semantics></math>,
+and the authors report that the proposed kernel estimate lies closer to
+it than the others (its Figure 6). The authors suggest two uses of the
+estimator: to examine the ageing behaviour of a lifetime, and, because a
+constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>X</mi></msub><annotation encoding="application/x-tex">L_X</annotation></semantics></math>
+characterises the Weibull family, to help identify the underlying
+distribution.</p>
+</div>
+<div class="section level2">
+<h2 id="limitations-to-keep-in-mind">8. Limitations to keep in mind<a class="anchor" aria-label="anchor" href="#limitations-to-keep-in-mind"></a>
 </h2>
 <ul>
 <li>The ratio
@@ -415,9 +724,28 @@ laws such as the inverse Lomax need larger samples.</li>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<p>Rasin R S, Sunoj S M and Poduval R (2023). Kernel-based Estimation of
-Ageing Intensity Function: Properties and Applications. <em>Austrian
-Journal of Statistics</em>, 52(5), 16-33. <a href="https://doi.org/10.17713/ajs.v52i5.1497" class="external-link">doi:10.17713/ajs.v52i5.1497</a></p>
+<p>Chen S M, Hsu Y S and Liaw J T (2009). On kernel estimators of
+density ratio. <em>Statistics</em>, 43(5), 463-479.</p>
+<p>Jiang R, Ji P and Xiao X (2003). Aging property of unimodal failure
+rate models. <em>Reliability Engineering &amp; System Safety</em>,
+79(1), 113-116.</p>
+<p>Kundu D and Manglick A (2004). Discriminating between the Weibull and
+log-normal distributions. <em>Naval Research Logistics</em>, 51(6),
+893-905.</p>
+<p>Misra S K and Bhattacharjee S (2018). A case study of aging intensity
+function on censored data. <em>Alexandria Engineering Journal</em>,
+57(4), 3931-3952.</p>
+<p>Nanda A K, Bhattacharjee S and Alam S S (2007). Properties of aging
+intensity function. <em>Statistics &amp; Probability Letters</em>,
+77(4), 365-373.</p>
+<p>Rao B L S P (2014). <em>Nonparametric Functional Estimation</em>.
+Academic Press.</p>
+<p>Szymkowiak M (2018). Characterizations of distributions through aging
+intensity. <em>IEEE Transactions on Reliability</em>, 67(2),
+446-458.</p>
+<p>Rasin R S, Sunoj S M and Poduval R (2023) [RSP (2023)]. Kernel-based
+Estimation of Ageing Intensity Function: Properties and Applications.
+<em>Austrian Journal of Statistics</em>, 52(5), 16-33. <a href="https://doi.org/10.17713/ajs.v52i5.1497" class="external-link">doi:10.17713/ajs.v52i5.1497</a></p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
