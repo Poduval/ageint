@@ -1,9 +1,9 @@
 # ==== Package details ====
-packageDescription("rs")
-news(package = "rs")
+packageDescription("ageint")
+news(package = "ageint")
 
 # ==== Function ===
-library(rs)
+library(ageint)
 if (FALSE) {
   library(flexsurv)
   library(VGAM)
@@ -15,22 +15,22 @@ sample_size <- rep(c(30, 50, 100), each = 1000)
 
 suppressMessages(
   system.time(r1 <- lapply(
-    sample_size, rsKDE, shape = 4, scale = 2, bw_value = 0.2,
+    sample_size, ageint_fit, shape = 4, scale = 2, bw_value = 0.2,
     distribution = "weibull"))
 )
 suppressMessages(
   system.time(r2 <- lapply(
-    sample_size, rsKDE, shape = 2, scale = 2, bw_value = 0.075,
+    sample_size, ageint_fit, shape = 2, scale = 2, bw_value = 0.075,
     distribution = "gompertz"))
 )
 suppressMessages(
   system.time(r3 <- lapply(
-    sample_size, rsKDE, shape = 2, scale = 3, epsilon= 4, bw_value = 0.075,
+    sample_size, ageint_fit, shape = 2, scale = 3, epsilon= 4, bw_value = 0.075,
     distribution = "makeham"))
 )
 suppressMessages(
   system.time(r4 <- lapply(
-    sample_size, rsKDE, shape = 2, scale = 3, bw_value = 0.075,
+    sample_size, ageint_fit, shape = 2, scale = 3, bw_value = 0.075,
     distribution = "invlomax"))
 )
 
@@ -41,7 +41,7 @@ suppressMessages(
 # r=r3   #makeham
 # r=r4   #invlomax
 
-if (F) rsKDE(n = 30, shape = 2, scale = 2, bw_value = 3, 
+if (F) ageint_fit(n = 30, shape = 2, scale = 2, bw_value = 3, 
              distribution = "gompertz")
 
 stopifnot(length(r) == length(sample_size))
@@ -51,7 +51,7 @@ table(names(r))
 sample_nms <- sort(unique(names(r)))
 (sample_lvl <- paste0(prefix, sort(as.numeric(gsub(prefix, "", sample_nms)))))
 
-result <- lapply(sample_nms, function(x) rsExtract(r[names(r) == x]))
+result <- lapply(sample_nms, function(x) ageint_study(r[names(r) == x]))
 names(result) <- sample_nms
 lapply(result, summary)
 
@@ -186,7 +186,7 @@ names(r) <- paste0(prefix, sample_size)
 sample_nms <- sort(unique(names(r)))
 (sample_lvl <- paste0(prefix, sort(as.numeric(gsub(prefix, "", sample_nms)))))
 
-result <- lapply(sample_nms, function(x) rsExtract(r[names(r) == x]))
+result <- lapply(sample_nms, function(x) ageint_study(r[names(r) == x]))
 names(result) <- sample_nms
 lapply(result, summary)
 
@@ -201,6 +201,6 @@ summary( resid$bw)
 
 set.seed(10)
 x=rexp(200, .2)
-plot(as.numeric(rsKDE(input = x,nq=100)$Ln), type ="l")
-abline(as.numeric(rsKDE(input = x,nq=100)$Ln), type ="l")
+plot(as.numeric(ageint_fit(input = x,nq=100)@ln), type ="l")
+abline(as.numeric(ageint_fit(input = x,nq=100)@ln), type ="l")
 

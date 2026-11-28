@@ -8,7 +8,7 @@ png_ <- function(f, w = 1000, h = 640) png(file.path("man/figures", f), w, h, re
 # 1. Estimators versus truth ------------------------------------------------
 png_("estimators.png")
 par(mar = c(4.2, 4.4, 2.4, 1))
-r <- suppressMessages(rsKDE(n = 100, shape = 2, scale = 2, seed = 11, nq = 19))
+r <- suppressMessages(ageint_fit(n = 100, shape = 2, scale = 2, seed = 11, nq = 19))
 plot(r, ylim = c(0, 5), main = "Weibull(shape = 2, scale = 2), n = 100")
 dev.off()
 
@@ -16,7 +16,7 @@ dev.off()
 png_("distributions.png")
 par(mar = c(4.2, 4.4, 2.4, 1))
 t <- seq(0.05, 3, length.out = 300)
-mk <- function(...) attr(suppressMessages(rsCall(n = 2, ..., seed = 1)), "Ai")
+mk <- function(...) suppressMessages(ageint_simulate(n = 2, ..., seed = 1))@ai
 curves <- list(
   "Weibull (shape = 2)" = mk(shape = 2),
   "Gompertz (shape = 1)" = mk(shape = 1, rate = 1, distribution = "gompertz"),
@@ -32,14 +32,14 @@ dev.off()
 # 3. Monte Carlo: bias and MSE -------------------------------------------------
 png_("montecarlo.png", 1300, 600)
 set.seed(2024)
-x <- suppressMessages(lapply(1:100, function(s) rsKDE(n = 50, shape = 2, scale = 2, nq = 9, seed = s)))
-plot(rsExtract(x))
+x <- suppressMessages(lapply(1:100, function(s) ageint_fit(n = 50, shape = 2, scale = 2, nq = 9, seed = s)))
+plot(ageint_study(x))
 dev.off()
 
 # 4. Real data ----------------------------------------------------------------
 png_("bearings.png")
 par(mar = c(4.2, 4.4, 2.4, 1))
-rb <- suppressMessages(rsKDE(input = bearings, nq = NULL, bw_value = 21))
+rb <- suppressMessages(ageint_fit(input = bearings, nq = NULL, bw_value = 21))
 d <- as.data.frame(rb); d <- d[is.finite(d$Ln) & is.finite(d$Lk), ]
 d <- d[order(d$t), ]
 plot(d$t, d$Lk, type = "n", ylim = c(0, 8), xlab = "millions of revolutions",
@@ -65,6 +65,6 @@ lines(xs, -0.35 + 0.9 * (tt^0.5) * 0.9, col = "#ffd166", lwd = 7)
 lines(xs, -0.35 + 0.9 * (tt^0.5) * 0.9 + 0 * tt, col = NA)
 segments(-0.62, -0.38, 0.62, -0.38, col = "white", lwd = 3)
 segments(-0.62, -0.38, -0.62, 0.55, col = "white", lwd = 3)
-text(0, 0.62, "rs", col = "white", cex = 4.2, font = 2)
+text(0, 0.62, "ageint", col = "white", cex = 2.4, font = 2)
 text(0, -0.78, "L(t)", col = "#ffd166", cex = 2.2, font = 3)
 dev.off()

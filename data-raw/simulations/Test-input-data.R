@@ -1,5 +1,5 @@
 # ==== Function ===
-library(rs)
+library(ageint)
 library(dplyr)
 library(ggplot2)
 
@@ -9,8 +9,8 @@ X <- c(17.88, 28.92, 33.00, 41.52, 42.12, 45.60, 48.80, 51.84,
        93.12, 98.64, 105.12, 105.84, 127.92, 128.04, 173.40)
 length(X)
 
-result <- rsKDE(input = X, nq = NULL, bw_value = 21)
-df <- data.frame(X = X, Ln = result$Ln, Lk = result$Lk, L = 2) %>% 
+result <- ageint_fit(input = X, nq = NULL, bw_value = 21)
+df <- data.frame(X = X, Ln = result@ln, Lk = result@lk, L = 2) %>% 
   filter_all(all_vars(!is.infinite(.))) %>% 
   filter(abs(2 - Lk) <= 2)
 df

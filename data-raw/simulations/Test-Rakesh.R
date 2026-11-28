@@ -1,9 +1,9 @@
 # ==== Package details ====
-packageDescription("rs")
-news(package = "rs")
+packageDescription("ageint")
+news(package = "ageint")
 
 # ==== Function ===
-library(rs)
+library(ageint)
 if (FALSE) {
   library(flexsurv)
   library(VGAM)
@@ -15,11 +15,11 @@ sample_size <- rep(c(30, 50, 10), each = 10)
 
 suppressMessages(
   system.time(r <- lapply(
-    sample_size, rsKDE, shape = 2, scale = 2, bw_value = 0.02,
+    sample_size, ageint_fit, shape = 2, scale = 2, bw_value = 0.02,
     distribution = "gompertz"))
 )
 
-if (F) rsKDE(n = 30, shape = 2, scale = 2, bw_value = 3, 
+if (F) ageint_fit(n = 30, shape = 2, scale = 2, bw_value = 3, 
              distribution = "gompertz")
 
 stopifnot(length(r) == length(sample_size))
@@ -29,7 +29,7 @@ table(names(r))
 sample_nms <- sort(unique(names(r)))
 (sample_lvl <- paste0(prefix, sort(as.numeric(gsub(prefix, "", sample_nms)))))
 
-result <- lapply(sample_nms, function(x) rsExtract(r[names(r) == x]))
+result <- lapply(sample_nms, function(x) ageint_study(r[names(r) == x]))
 names(result) <- sample_nms
 lapply(result, summary)
 
