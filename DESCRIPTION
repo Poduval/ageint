@@ -1,7 +1,7 @@
 Package: ageint
 Title: Kernel and Empirical Estimation of the Ageing Intensity Function
 Version: 0.1.0
-Date: 2026-11-25
+Date: 2026-11-28
 Authors@R: 
     c(person(given = "R S",
              family = "Rasin",
