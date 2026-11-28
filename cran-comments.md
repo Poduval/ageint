@@ -5,7 +5,11 @@ This is the first CRAN submission of `ageint` (version 0.1.0).
 ## Test environments
 
 * local macOS (aarch64), R 4.5.0
-* GitHub Actions: macOS, Windows, Ubuntu (R devel, release, oldrel)
+* GitHub Actions (commit 5db64e3): macOS (R release), Windows (R release),
+  Ubuntu (R devel, release, oldrel-1)
+
+Windows and R-devel were tested on GitHub Actions; the package was not
+submitted to win-builder. It is pure R code with no compiled code.
 
 ## R CMD check results
 
