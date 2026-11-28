@@ -16,12 +16,15 @@ home:
 
 navbar:
   structure:
-    left: [intro, theory, technical, reference, news]
+    left: [intro, handbook, theory, technical, reference, news]
     right: [search, github, lightswitch]
   components:
     intro:
       text: Get started
       href: articles/ageing-intensity.html
+    handbook:
+      text: Handbook
+      href: articles/handbook.html
     theory:
       text: Theory
       href: articles/theory.html
@@ -50,4 +53,4 @@ reference:
 articles:
   - title: Guides
     desc: Start here, then read the theory and the implementation notes.
-    contents: [ageing-intensity, theory, technical]
+    contents: [ageing-intensity, handbook, theory, technical]

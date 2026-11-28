@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+<rect width="980" height="430" rx="14" fill="#fbfcfe" stroke="#d7dde8"/>
+<text x="490" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1b2733">🧭 Which path do I take?</text>
+<rect x="370" y="50" width="240" height="46" rx="23" fill="#1f77b4"/><text x="490" y="79" text-anchor="middle" fill="#fff" font-weight="700">🤔 What do I have?</text>
+<g stroke="#4a5568" stroke-width="1.6" fill="none" marker-end="url(#a)"><path d="M420,96 L220,140"/><path d="M560,96 L760,140"/></g>
+<text x="290" y="112" text-anchor="middle" fill="#4a5568" font-size="13">real lifetimes</text><text x="700" y="112" text-anchor="middle" fill="#4a5568" font-size="13">a model to study</text>
+<rect x="80" y="142" width="280" height="62" rx="10" fill="#fff4e0" stroke="#e08a00" stroke-width="1.5"/>
+<text x="220" y="168" text-anchor="middle" fill="#1b2733" font-weight="700">📋 Data path</text><text x="220" y="190" text-anchor="middle" fill="#1b2733" font-family="Menlo,monospace" font-size="12">ageint_fit(input = x, nq = NULL)</text>
+<rect x="620" y="142" width="280" height="62" rx="10" fill="#e6f6ec" stroke="#2ca02c" stroke-width="1.5"/>
+<text x="760" y="168" text-anchor="middle" fill="#1b2733" font-weight="700">🎲 Simulation path</text><text x="760" y="190" text-anchor="middle" fill="#1b2733" font-family="Menlo,monospace" font-size="12">ageint_fit(n=, shape=, distribution=)</text>
+<g stroke="#4a5568" stroke-width="1.6" fill="none" marker-end="url(#a)"><path d="M220,204 L220,250"/><path d="M760,204 L760,250"/></g>
+<rect x="80" y="252" width="280" height="62" rx="10" fill="#fbfcfe" stroke="#9aa5b8" stroke-width="1.5"/>
+<text x="220" y="278" text-anchor="middle" fill="#1b2733" font-weight="700">📏 Small sample (n &lt; ~50)?</text><text x="220" y="298" text-anchor="middle" fill="#4a5568" font-size="13">trust Lk, treat Ln as a rough guide</text>
+<rect x="620" y="252" width="280" height="62" rx="10" fill="#fbfcfe" stroke="#9aa5b8" stroke-width="1.5"/>
+<text x="760" y="278" text-anchor="middle" fill="#1b2733" font-weight="700">🔁 Need bias / MSE?</text><text x="760" y="298" text-anchor="middle" fill="#4a5568" font-size="13">many runs → ageint_replicate()</text>
+<g stroke="#4a5568" stroke-width="1.6" fill="none" marker-end="url(#a)"><path d="M220,314 L220,350"/><path d="M760,314 L760,350"/></g>
+<rect x="80" y="352" width="280" height="62" rx="10" fill="#fde8e8" stroke="#d62728" stroke-width="1.5"/>
+<text x="220" y="378" text-anchor="middle" fill="#1b2733" font-weight="700">⚠️ Check the tails</text><text x="220" y="398" text-anchor="middle" fill="#4a5568" font-size="13">first and last points are unstable</text>
+<rect x="620" y="352" width="280" height="62" rx="10" fill="#f3ecfb" stroke="#9467bd" stroke-width="1.5"/>
+<text x="760" y="378" text-anchor="middle" fill="#1b2733" font-weight="700">🏆 Read RE = MSE(Ln) / MSE(Lk)</text><text x="760" y="398" text-anchor="middle" fill="#4a5568" font-size="13">RE &gt; 1: the kernel estimator wins</text>
+<path d="M360,383 L620,383" stroke="#9aa5b8" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/>
+<text x="490" y="376" text-anchor="middle" fill="#4a5568" font-size="12">same plot() · summary() · as.data.frame()</text>
+</svg>

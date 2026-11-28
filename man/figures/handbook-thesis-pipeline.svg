@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 250" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+<rect width="980" height="250" rx="14" fill="#fbfcfe" stroke="#d7dde8"/>
+<text x="490" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#1b2733">🎓 A thesis chapter in five steps</text>
+<g stroke-width="1.5">
+<rect x="18" y="55" width="172" height="150" rx="10" fill="#e8f1fb" stroke="#1f77b4"/>
+<rect x="210" y="55" width="172" height="150" rx="10" fill="#e6f6ec" stroke="#2ca02c"/>
+<rect x="402" y="55" width="172" height="150" rx="10" fill="#fff4e0" stroke="#e08a00"/>
+<rect x="594" y="55" width="172" height="150" rx="10" fill="#f3ecfb" stroke="#9467bd"/>
+<rect x="786" y="55" width="176" height="150" rx="10" fill="#fde8e8" stroke="#d62728"/></g>
+<g fill="#1b2733" text-anchor="middle" font-weight="700" font-size="15">
+<text x="104" y="82">1️⃣ Choose</text><text x="296" y="82">2️⃣ Look</text><text x="488" y="82">3️⃣ Repeat</text><text x="680" y="82">4️⃣ Summarise</text><text x="874" y="82">5️⃣ Report</text></g>
+<g fill="#1b2733" text-anchor="middle" font-size="13">
+<text x="104" y="110">a lifetime law</text><text x="104" y="130">+ parameters</text><text x="104" y="150">+ sample size</text><text x="104" y="178" font-family="Menlo,monospace" font-size="12" fill="#1f5f99">distribution, n, …</text>
+<text x="296" y="110">fit one sample,</text><text x="296" y="130">plot Ln, Lk, truth</text><text x="296" y="150">sanity check</text><text x="296" y="178" font-family="Menlo,monospace" font-size="12" fill="#1f5f99">ageint_fit() + plot()</text>
+<text x="488" y="110">hundreds of runs,</text><text x="488" y="130">many sample sizes,</text><text x="488" y="150">all cores, one seed</text><text x="488" y="178" font-family="Menlo,monospace" font-size="12" fill="#b36b00">ageint_replicate()</text>
+<text x="680" y="110">bias · MSE ·</text><text x="680" y="130">relative efficiency</text><text x="680" y="150">per time point</text><text x="680" y="178" font-family="Menlo,monospace" font-size="12" fill="#6b3fa0">ageint_study()</text>
+<text x="874" y="110">table for LaTeX,</text><text x="874" y="130">figure for the</text><text x="874" y="150">thesis, stored seed</text><text x="874" y="178" font-family="Menlo,monospace" font-size="12" fill="#a61e1e">summary(), plot()</text></g>
+<g stroke="#4a5568" stroke-width="1.8" marker-end="url(#a)"><path d="M190,130 L208,130"/><path d="M382,130 L400,130"/><path d="M574,130 L592,130"/><path d="M766,130 L784,130"/></g>
+<text x="490" y="232" text-anchor="middle" font-size="13" fill="#4a5568">Real data skips steps 1 and 3: pass it straight to ageint_fit(input = …)</text>
+</svg>
