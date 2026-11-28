@@ -53,4 +53,4 @@ reference:
 articles:
   - title: Guides
     desc: Start here, then read the theory and the implementation notes.
-    contents: [ageing-intensity, handbook, theory, technical]
+    contents: [ageing-intensity, articles/handbook, theory, technical]
