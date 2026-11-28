@@ -15,9 +15,13 @@ library(ageint)
 
 This article states the mathematics behind `ageint`: what the ageing intensity
 function is, how to read it, its closed form for the supported lifetime laws,
-and how the empirical and kernel estimators are built. The estimators are those
-of Rasin, Sunoj and Poduval (2023); the formulas below are the ones the code
-implements. For the exact algorithms and their numerical behaviour see
+how the empirical and kernel estimators are built, and what is known about their
+asymptotic behaviour. The kernel estimator and its asymptotic results are from
+Rasin, Sunoj and Poduval (2023), cited below as RSP (2023); the ageing intensity
+function itself is due to Jiang, Ji and Xiao (2003). Statements taken from the
+paper are marked as such and numbered as in the paper; statements marked
+*(derived here)* are elementary consequences added for this article and are not
+claimed by the paper. For the exact algorithms and their numerical behaviour see
 `vignette("technical")`.
 
 ## 1. Definition
@@ -36,6 +40,10 @@ $(0, t]$. Hence $L_X(t)$ is the ratio of the **instantaneous hazard** to the
 **average hazard so far**. It is dimensionless: if $X$ is rescaled to $cX$,
 $L_{cX}(ct) = L_X(t)$, so only the *shape* of ageing is measured, not the time
 unit.
+
+The ratio is taken against a *baseline* hazard, here the average hazard
+(Jiang et al., 2003). The larger $L_X$, the stronger the tendency of $X$ to
+age (RSP 2023, Section 1).
 
 ## 2. Interpretation
 
@@ -64,6 +72,18 @@ Two exact consequences follow.
   $L_X \ge 1$. The converse does not hold: $L_X \ge 1$ is a weaker statement
   than monotone hazard.
 
+**Characterisations** (RSP 2023, eq. 2 and Section 1). Since $H' = h$,
+
+$$
+L_X(t) = \frac{h(t)}{H(t)/t} \iff \frac{L_X(t)}{t} = \frac{d}{dt}\log H(t)
+\iff h(t) \propto \frac{d}{dt}\exp\!\Bigl\{\int_0^t \frac{L_X(u)}{u}\,du\Bigr\}.
+$$
+
+So the hazard rate determines $L_X$ uniquely, but $L_X$ determines the hazard
+only up to a multiplicative constant: the ageing intensity is scale free and
+cannot distinguish $h$ from $c\,h$. Moreover $L_X(t) = c$ for all $t > 0$, with
+$c$ a constant, characterises the Weibull family with shape $c$.
+
 A useful reading is that $L_X$ measures the *intensity* of ageing, not only its
 direction: $L_X = 3$ at $t$ says the current hazard is three times the average
 hazard accumulated so far.
@@ -71,6 +91,12 @@ hazard accumulated so far.
 ## 3. Closed forms for the supported laws
 
 `ageint_simulate()` returns the true function in `@ai` for each distribution.
+The first three closed forms below appear as Examples 4.1 to 4.4 in RSP (2023),
+credited there to Jiang et al. (2003) and Szymkowiak (2018); the package
+parameter names follow R's generators (`rweibull`, `flexsurv::rgompertz`,
+`VGAM::rmakeham`, `rinvlomax`) and differ from the paper's symbols, but the
+functions of $t$ agree. The package formulas were also checked numerically
+against $t\,H'(t)/H(t)$ computed from the distribution functions.
 
 **Weibull** with shape $\beta$ and scale $\sigma$: $h(t) = \beta t^{\beta-1}/\sigma^\beta$
 and $H(t) = (t/\sigma)^\beta$, so
@@ -129,9 +155,21 @@ without assuming a parametric family. Both estimators plug estimates of $f$,
 $S$ and $H$ into the definition. Each is evaluated on a grid of points $t$
 (by default the sample deciles, `ageint_quantiles()`).
 
-### 4.1 Empirical estimator $L_n$
+### 4.1 Empirical (classical) estimator $L_n$
 
-Cut the time axis into intervals of width $h$ (the bandwidth). For a point $t$
+RSP (2023, Section 2.1) take as the *classical* estimator the one of Nanda,
+Bhattacharjee and Alam (2007), also analysed by Szymkowiak (2018). Put $N$
+units on test at $t=0$ and let $N_s(t_j)$ be the number still surviving at the
+ordered time $t_j$. For $t_j < t < t_j + \Delta t_j$,
+
+$$
+L_n(t) = \frac{-t\,\{N_s(t_j) - N_s(t_j + \Delta t_j)\}}
+              {N_s(t_j)\,\Delta t_j\,\log\!\bigl(N_s(t_j)/N\bigr)}
+\qquad\text{(RSP eq. 3).}
+$$
+
+In the package the interval width $\Delta t_j$ is the bandwidth. In terms of the
+counts: cut the time axis into intervals of width $h$ (the bandwidth). For a point $t$
 let $N_1$ be the number of observations at or beyond the start of the interval
 containing $t$, and $N_2$ the number at or beyond the start of the interval
 containing $t + h$. Then
@@ -140,7 +178,8 @@ containing $t + h$. Then
 * the conditional probability of failing in the interval given survival to its
   start, divided by the width, estimates the hazard: $h(t) \approx (N_1 - N_2)/(N_1 h)$.
 
-Substituting in $L_X(t) = -t\,h(t)/\log S(t)$ gives
+Substituting in $L_X(t) = -t\,h(t)/\log S(t)$ gives the same estimator, written
+with $N = n$:
 
 $$
 L_n(t) = -\frac{t\,(N_1 - N_2)}{N_1\,h\,\log(N_1/n)} .
@@ -153,7 +192,11 @@ logarithm is zero) in the extreme tails, where the package returns `NA`.
 
 ### 4.2 Kernel estimator $L_k$
 
-The kernel estimator replaces the histogram density by a smooth kernel density
+RSP (2023, Section 2.2) propose combining kernel estimators of the hazard and of
+the cumulative hazard, following the density-ratio approach of Chen, Hsu and
+Liaw (2009), and denote the result $L_n^{*}$ (the package's $L_k$). Earlier,
+Misra and Bhattacharjee (2018) used a plug-in with the Nelson-Aalen hazard
+estimator for censored data, without asymptotics. The kernel estimator replaces the histogram density by a smooth kernel density
 estimate and uses the empirical distribution function $F_n$ for the survival
 function:
 
@@ -165,7 +208,7 @@ $$
 $$
 \hat h(t) = \frac{\hat f(t)}{1 - \hat F_n(t)}, \qquad
 \hat H(t) = \int_0^t \hat h(u)\,du, \qquad
-L_k(t) = \frac{t\,\hat h(t)}{\hat H(t)} .
+L_k(t) = \frac{t\,\hat h(t)}{\hat H(t)} \qquad\text{(RSP eqs. 4 to 8).}
 $$
 
 The kernel $K$ is Gaussian (`km_method = 1`) or Epanechnikov,
@@ -182,11 +225,108 @@ Both estimators share one bandwidth, computed once from the whole sample
 | `1` | normal reference: $h = 1.06\,s\,n^{-1/5}$ |
 | `2` | Silverman: $h = 0.9\,\min(s,\ \mathrm{IQR}/1.34)\,n^{-1/5}$ |
 
+Note on naming: RSP (2023, Section 4.1) call $1.06\,s\,n^{-1/5}$ "Silverman's
+rule" and use it in all their simulations; the package labels it the
+normal-reference rule and reserves "Silverman" for rule 2, and `bw_method = 1`
+is the default, as in the paper.
 Both are of order $n^{-1/5}$, the usual rate for kernel density estimation. For
 $L_n$ the same number plays the role of the interval width, and a fixed width can
 be supplied with `bw_value`.
 
-## 5. Judging an estimator: bias, MSE and relative efficiency
+## 5. Asymptotic theory
+
+This section reproduces the results of RSP (2023, Section 3) for the kernel
+estimator $L_k = L_n^{*}$, with the paper's bandwidth $b$ (the package's `bw`). The paper proves them for the i.i.d. complete-sample
+case. It gives no asymptotic results for the empirical estimator $L_n$; for
+that estimator the evidence in the paper is numerical (Section 7).
+
+**Decomposition.** A Taylor expansion of $1/\hat H(t)$ about $H(t)$ gives
+(RSP eqs. 9 and 10)
+
+$$
+L_k(t) = \frac{t\,\hat h(t)}{H(t)}
+ - \frac{\bigl(\hat H(t) - H(t)\bigr)\,t\,\hat h(t)}{H(t)^2} + R_n(t),
+$$
+
+where $R_n$ is the Taylor remainder, so that (RSP eq. 13)
+
+$$
+L_k(t) - L_X(t) = \frac{t\,(\hat h(t) - h(t))}{H(t)}
+ - \frac{t\,h(t)\,(\hat H(t) - H(t))}{H(t)^2}
+ - \frac{t\,(\hat H(t)-H(t))(\hat h(t)-h(t))}{H(t)^2}
+ + t(\hat h(t) - h(t))R_n + t\,h(t)R_n .
+$$
+
+The error of $L_k$ is thus driven by the errors of the hazard estimate $\hat h$
+and of the cumulative hazard estimate $\hat H$.
+
+**Theorem 3.1 (bias and MSE).** The paper gives exact expressions
+
+$$
+\operatorname{Bias}(L_k(t)) = \frac{t\operatorname{Bias}(\hat h(t))}{H(t)}
+ - \frac{t\operatorname{Cov}(\hat H(t),\hat h(t))}{H(t)^2}
+ - \frac{t\,h(t)\operatorname{Bias}(\hat H(t))}{H(t)^2}
+ + t\,E\bigl((\hat h(t)-h(t))R_n\bigr) + t\,h(t)E(R_n),
+$$
+
+and the corresponding expression for $\operatorname{MSE}(L_k(t))$ (RSP eq. 12) in
+terms of $\operatorname{MSE}(\hat h)$, $\operatorname{MSE}(\hat H)$ and moments of
+$R_n$.
+
+**Theorem 3.2 (weak consistency).** If $b \to 0$ and $n \to \infty$ with
+$nb \to \infty$ (equivalently $1/(nb) \to 0$), then
+$\operatorname{Bias}(L_k(t)) \to 0$ and $\operatorname{MSE}(L_k(t)) \to 0$. Hence
+$L_k$ is asymptotically unbiased and consistent in mean square. The paper's
+argument bounds the remainder $R_n$ using Rao (2014) and Chen et al. (2009), and
+uses that $\hat h$ and $\hat H$ are consistent for $h$ and $H$.
+
+**Theorem 3.3 (integrated consistency).** Under the assumptions of Theorem 3.2,
+$L_k$ is consistent in integrated quadratic mean:
+
+$$
+\lim_{n\to\infty} E\int \bigl(L_k(t) - L_X(t)\bigr)^2\,dt = 0 .
+$$
+
+For the bandwidth, the paper recalls the standard density result: under weak
+assumptions on $f$ and $K$,
+$\mathrm{MISE}(b) = \mathrm{AMISE}(b) + o\bigl(1/(nb) + b^4\bigr)$ with
+
+$$
+\mathrm{AMISE}(b) = \frac{R(K)}{nb} + \frac14\,m_2(K)^2\,b^4\,R(f''),
+\qquad R(g) = \int g^2,\quad m_2(K) = \int t^2K(t)\,dt .
+$$
+
+*(Derived here.)* Setting the derivative in $b$ to zero gives
+$b_{\mathrm{opt}} = \bigl\{R(K)/(m_2(K)^2R(f'')\,n)\bigr\}^{1/5} \propto n^{-1/5}$,
+which is why both package bandwidth rules are proportional to $n^{-1/5}$. Note
+that this is the optimality criterion for the *density* $f$; the paper does not
+derive a bandwidth that is optimal for $L_X$ itself.
+
+**Theorem 3.4 (asymptotic normality).** If $b \to 0$, $n \to \infty$, $nb \to \infty$
+and $1/(nb) \to 0$, then
+
+$$
+\sqrt{nb}\,\bigl(L_k(t) - L_X(t)\bigr) \;\xrightarrow{d}\; N(\mu, \sigma^2).
+$$
+
+The proof writes
+$\sqrt{nb}\,(t\hat h/\hat H - t h/H) = (t/\hat H)\,\sqrt{nb}(\hat h - h) - (t h/(H\hat H))\,\sqrt{nb}(\hat H - H)$
+and uses the joint asymptotic normality of $\hat h$ and $\hat H$ (Chen et al.,
+2009, Remark 4). The paper states the limit with a mean $\mu$ and a variance
+$\sigma^2$ but does not give explicit expressions for them, so they are not
+available as a formula for confidence intervals in this package. The paper
+checks the normality numerically with Q-Q plots of the standardised estimates at
+the nine decile positions (its Figure 3), noting that the normal
+shape improves with the sample size.
+
+Two practical remarks, both about the paper's own statements:
+
+* the results are pointwise in $t$ for fixed $t > 0$, with $H(t) > 0$, and say
+  nothing uniform over the right tail where $1 - \hat F_n$ vanishes;
+* the theorems are asymptotic. Finite-sample behaviour, in particular at the
+  extreme quantiles, is studied by simulation only.
+
+## 6. Judging an estimator: bias, MSE and relative efficiency
 
 For a simulated study, with $\hat L$ either $L_n$ or $L_k$ and the true
 $L_X$ known from the simulation, `ageint_study()` reports at each evaluation
@@ -207,7 +347,43 @@ Note the sign convention: bias is *truth minus estimate*. $RE > 1$ favours
 the kernel estimator. Runs where an estimate is `NA` are dropped from the
 averages.
 
-## 6. Limitations to keep in mind
+## 7. What the paper's numerical study found
+
+**Design** (RSP 2023, Section 4.1). $m = 1000$ replications at each of
+$n = 30, 50, 100$, evaluated at the nine decile positions $P_1, \dots, P_9$ of the
+sample (the package default, `nq = 9`), with the Gaussian kernel and bandwidth
+$1.06\,s\,n^{-1/5}$. The laws were exponential with mean $0.5$ (Table 1), then
+Weibull (shape 4, scale 2), Gompertz ($\gamma = \alpha = 2$), Makeham
+($\alpha = 2$, $\beta = 3$, $\lambda = 4$) and inverse Lomax ($\alpha = 2$,
+$\beta = 3$) (Tables 2 to 5).
+
+**Findings, as stated by the authors.**
+
+* Bias and MSE of $L_k$ decrease as $n$ grows.
+* In most cases $RE = \mathrm{MSE}(L_n)/\mathrm{MSE}(L_k)$ exceeds one, so the
+  kernel estimator outperforms the classical estimator, and the MSE of $L_n$ is
+  much more scattered across positions than that of $L_k$.
+* The Q-Q plots indicate normality improving with $n$.
+* The paper does not claim $RE > 1$ uniformly: individual positions and
+  sample sizes give $RE < 1$ (for example, the Weibull law at $n = 30$,
+  position $P_9$, in its Table 2, where $RE \approx 0.78$).
+* At $n = 50$ and $100$ the empirical estimator is undefined at $P_1$ for the
+  exponential law, and at some positions for other laws; these cells are blank
+  in the tables. This is the `NA` behaviour of `ageint_empirical()`.
+
+You can repeat a small version of this design with `ageint_study()`; see
+`vignette("technical")`.
+
+**Real data** (RSP 2023, Section 4.2). The `bearings` data are the millions of
+revolutions to failure of 23 deep-groove ball bearings (Kundu and Manglick,
+2004), who found a Weibull law with shape about 2 to fit best; the authors report
+a Kolmogorov-Smirnov distance of $0.1521$ (p-value $0.63$). Both $L_n$ and $L_k$
+oscillate around the Weibull value $L_X = 2$, and the authors report that the
+proposed kernel estimate lies closer to it than the others (its Figure 6). The authors suggest two uses of the estimator: to examine the ageing
+behaviour of a lifetime, and, because a constant $L_X$ characterises the
+Weibull family, to help identify the underlying distribution.
+
+## 8. Limitations to keep in mind
 
 * The ratio $\hat h/\hat H$ becomes unstable where $1 - \hat F_n$ approaches
   zero, that is, beyond the largest observations. Tail estimates should be read
@@ -220,7 +396,27 @@ averages.
 
 ## References
 
-Rasin R S, Sunoj S M and Poduval R (2023). Kernel-based Estimation of Ageing
+Chen S M, Hsu Y S and Liaw J T (2009). On kernel estimators of density ratio.
+*Statistics*, 43(5), 463-479.
+
+Jiang R, Ji P and Xiao X (2003). Aging property of unimodal failure rate models.
+*Reliability Engineering & System Safety*, 79(1), 113-116.
+
+Kundu D and Manglick A (2004). Discriminating between the Weibull and
+log-normal distributions. *Naval Research Logistics*, 51(6), 893-905.
+
+Misra S K and Bhattacharjee S (2018). A case study of aging intensity function
+on censored data. *Alexandria Engineering Journal*, 57(4), 3931-3952.
+
+Nanda A K, Bhattacharjee S and Alam S S (2007). Properties of aging intensity
+function. *Statistics & Probability Letters*, 77(4), 365-373.
+
+Rao B L S P (2014). *Nonparametric Functional Estimation*. Academic Press.
+
+Szymkowiak M (2018). Characterizations of distributions through aging
+intensity. *IEEE Transactions on Reliability*, 67(2), 446-458.
+
+Rasin R S, Sunoj S M and Poduval R (2023) [RSP (2023)]. Kernel-based Estimation of Ageing
 Intensity Function: Properties and Applications. *Austrian Journal of
 Statistics*, 52(5), 16-33.
 [doi:10.17713/ajs.v52i5.1497](https://doi.org/10.17713/ajs.v52i5.1497)
