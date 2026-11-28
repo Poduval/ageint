@@ -1,0 +1,15 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.DS_Store
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Saved simulation results and local build output
+data-raw/results/
+dev/build/
+docs/
+*.Rcheck/
+ageint_*.tar.gz
+README.html

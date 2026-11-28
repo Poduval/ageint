@@ -1,0 +1,129 @@
+---
+title: "Estimating the ageing intensity function"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Estimating the ageing intensity function}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6.5,
+                      fig.height = 4, fig.align = "center")
+library(rs)
+```
+
+## The ageing intensity function
+
+For a non-negative lifetime $X$ with density $f$, survival function $S$, hazard
+rate $h = f/S$ and cumulative hazard $H = -\log S$, the **ageing intensity
+function** is
+
+$$
+L_X(t) = \frac{t\,h(t)}{H(t)} = -\frac{t\,f(t)}{S(t)\log S(t)} .
+$$
+
+It compares the hazard at time $t$ with the average hazard up to $t$, so it is
+scale free: $L_X(t) > 1$ signals an ageing (increasing-hazard) population,
+$L_X(t) < 1$ the opposite, and for the Weibull law it equals the shape
+parameter at every $t$.
+
+The package implements two non-parametric estimators:
+
+* $L_n$, the **empirical** estimator, based on counts in intervals of width
+  equal to the bandwidth (`rsEmpericalDensity()`);
+* $L_k$, the **kernel** estimator, built from a kernel density estimate and
+  the empirical distribution function (`rsEmpericalKernal()`).
+
+## One simulated sample
+
+`rsKDE()` simulates lifetimes, evaluates both estimators at sample quantiles
+and attaches the true function:
+
+```{r}
+fit <- rsKDE(n = 100, shape = 2, scale = 2, seed = 11)
+fit
+```
+
+```{r}
+plot(fit, ylim = c(0, 5))
+```
+
+The `seed` is stored in the result, so the run can always be reproduced.
+The session's own random number stream is left untouched.
+
+## Other lifetime distributions
+
+`rsCall()` supports Weibull, Gompertz, Makeham and inverse Lomax lifetimes and
+returns the true $L_X$ as a function:
+
+```{r}
+t <- seq(0.05, 3, length.out = 200)
+g <- rsCall(n = 10, shape = 1, rate = 1, distribution = "gompertz", seed = 1)
+m <- rsCall(n = 10, shape = 1, scale = 1, epsilon = 0.5,
+            distribution = "makeham", seed = 1)
+plot(t, attr(g, "Ai")(t), type = "l", lwd = 2, col = "#d62728", ylim = c(0, 4),
+     xlab = "t", ylab = expression(L[X](t)))
+lines(t, attr(m, "Ai")(t), lwd = 2, col = "#2ca02c")
+legend("topright", c("Gompertz", "Makeham"), col = c("#d62728", "#2ca02c"),
+       lwd = 2, bty = "n")
+```
+
+## Bandwidth and kernel
+
+Two bandwidth rules (`bw_method`) and two kernels (`km_method`) are available:
+
+| `bw_method` | rule |
+|:--|:--|
+| `1` | normal reference, $1.06\, s\, n^{-1/5}$ |
+| `2` | Silverman, $0.9 \min(s, \mathrm{IQR}/1.34)\, n^{-1/5}$ |
+
+`km_method = 1` is the Gaussian and `2` the Epanechnikov kernel. The empirical
+estimator can additionally use a fixed `bw_value`.
+
+```{r}
+rsKDE(n = 50, shape = 2, seed = 4, bw_method = 2, km_method = 2, nq = 4)
+```
+
+## A Monte Carlo study
+
+`rsExtract()` aggregates many runs into bias, mean squared error and the
+relative efficiency $RE = \mathrm{MSE}(L_n)/\mathrm{MSE}(L_k)$; values above 1
+favour the kernel estimator.
+
+```{r}
+runs <- lapply(1:50, function(s) rsKDE(n = 50, shape = 2, scale = 2,
+                                       nq = 5, seed = s))
+res <- rsExtract(runs)
+summary(res)
+```
+
+```{r, fig.width = 8, fig.height = 3.6}
+plot(res)
+```
+
+## Real data
+
+The `bearings` data are the lifetimes (millions of revolutions) of 23
+ball bearings. Passing them through `input` skips the simulation; with
+`nq = NULL` every observation is an evaluation point.
+
+```{r}
+rb <- rsKDE(input = bearings, nq = NULL, bw_value = 21)
+d <- as.data.frame(rb)
+d <- d[is.finite(d$Ln) & is.finite(d$Lk), ]
+d <- d[order(d$t), ]
+plot(d$t, d$Lk, type = "o", pch = 17, col = "#d62728", lwd = 2, ylim = c(0, 8),
+     xlab = "millions of revolutions", ylab = expression(L[X](t)))
+lines(d$t, d$Ln, type = "o", pch = 16, col = "#1f77b4", lwd = 2)
+abline(h = 2, lty = 2)
+```
+
+Away from the extremes the kernel estimate stays close to 2, consistent with
+a Weibull law of shape about 2. Estimates in the far tail are unstable by
+nature (the survival function approaches zero), and the empirical estimator
+returns `NA` where it is undefined.
+
+## References
+
+Rasin R.S., Sunoj S.M. and Poduval R. (2023). Kernel-based Estimation of Ageing Intensity Function: Properties and Applications. *Austrian Journal of Statistics*, 52(5), 16-33. [doi:10.17713/ajs.v52i5.1497](https://doi.org/10.17713/ajs.v52i5.1497)
