@@ -29,7 +29,7 @@ Releases go through `dev/build-package.R` (document â†’ build to `dev/build/` â†
 - `R/class-study.R`: `ageint_study` aggregates many runs into bias/MSE.
 - Results are **S7** classes (`R/class-sample.R`, `class-quantiles.R`, `class-fit.R`, `class-study.R`), read
   with `@` (`fit@lk`, `fit@bw`, `fit@seed`, `sample@ai`, `study@performance`). Methods (print, format,
-  summary, plot, as.data.frame, length, `[`) live in `R/methods-*.R`; `.onLoad` in `R/zzz.R` calls
+  summary, plot, as.data.frame, length, `[`) live in `R/methods-*.R`; `.onLoad` in `R/onload.R` calls
   `S7::methods_register()` and registers `as.double` for `as.numeric()`.
 - `data-raw/` holds manual simulation/plot scripts (`simulations/`, `figures/`) and local saved results,
   **not** automated tests (those are in `tests/testthat/`). `dev/` holds maintainer material: `paper/`,

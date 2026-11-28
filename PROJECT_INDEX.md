@@ -10,7 +10,7 @@ Last indexed: 2026-11-23. Regenerate by re-scanning the tree when the layout cha
 
 | Path | Purpose | Ships in package? |
 |---|---|---|
-| `R/` | Package source: `distributions.R`, `kernel-univariate.R`, `class-{sample,quantiles,fit,study}.R`, `methods-{sample,fit,study}.R`, `zzz.R` (bivariate parked in `dev/experimental/`) | Yes |
+| `R/` | Package source: `distributions.R`, `kernel-univariate.R`, `class-{sample,quantiles,fit,study}.R`, `methods-{sample,fit,study}.R`, `onload.R` (bivariate parked in `dev/experimental/`) | Yes |
 | `man/` | roxygen-generated `.Rd` (11 files, **do not hand-edit**) | Yes |
 | `DESCRIPTION`, `NAMESPACE`, `NEWS.md` | Package metadata (NAMESPACE is generated) | Yes |
 | `tests/testthat/` | Automated tests (`test-univariate.R`) | Yes |
