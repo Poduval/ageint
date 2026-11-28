@@ -23,7 +23,7 @@ roughly constant ageing intensity function \eqn{L_X(t) \approx 2}.
 }
 \examples{
 summary(bearings)
-r <- rsKDE(input = bearings, nq = NULL, bw_value = 21)
+r <- ageint_fit(input = bearings, nq = NULL, bw_value = 21)
 plot(r, ylim = c(0, 8))
 }
 \keyword{datasets}

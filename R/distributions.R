@@ -22,7 +22,7 @@ rinvlomax <- function(n, shape = 1, scale = 1) {
 #' @description Draws a random sample from one of the supported lifetime
 #' distributions and returns it together with the **true** ageing intensity
 #' function \eqn{L_X(t)} of that distribution, the parameters used and the
-#' random seed. The result is the input of [rsKDE()] and is what makes
+#' random seed. The result is the input of [ageint_fit()] and is what makes
 #' simulation studies reproducible.
 #'
 #' @details Supported distributions and the arguments passed through `...`:
@@ -49,31 +49,27 @@ rinvlomax <- function(n, shape = 1, scale = 1) {
 #'   or `"invlomax"`.
 #' @param seed Integer seed. If `NULL` a random seed is drawn and stored, so any
 #'   run can be reproduced afterwards.
-#' @return An object of class `rsCall`: the numeric sample with attributes
-#'   `params` (parameters used), `Ai` (the true ageing intensity function, a
-#'   function of `x`), `seed` and `distribution`.
+#' @return An [ageint_sample] object: the numeric sample (`@values`) with the
+#'   parameters used (`@params`), the true ageing intensity function
+#'   (`@ai`, a function of `t`), the `@seed` and the `@distribution`.
 #' @references
-#' Rasin R.S., Sunoj S.M. and Poduval R. (2023). Kernel-based Estimation of
+#' Rasin R S, Sunoj S M and Poduval R (2023). Kernel-based Estimation of
 #' Ageing Intensity Function: Properties and Applications. *Austrian Journal of
 #' Statistics*, 52(5), 16-33. \doi{10.17713/ajs.v52i5.1497}
 #' @examples
-#' x <- rsCall(n = 30, shape = 2, seed = 500)
+#' x <- ageint_simulate(n = 30, shape = 2, seed = 500)
 #' x
-#' attr(x, "Ai")(c(0.5, 1, 2)) # true L_X(t): constant for the Weibull law
+#' x@ai(c(0.5, 1, 2)) # true L_X(t): constant for the Weibull law
 #'
-#' g <- rsCall(n = 30, shape = 1.5, rate = 0.5, distribution = "gompertz")
-#' attr(g, "Ai")(c(0.5, 1, 2))
+#' g <- ageint_simulate(n = 30, shape = 1.5, rate = 0.5, distribution = "gompertz")
+#' g@ai(c(0.5, 1, 2))
 #' @export
 #' @importFrom stats rweibull
 #' @importFrom flexsurv rgompertz
 #' @importFrom VGAM rmakeham
-rsCall <- function(..., distribution = "weibull", seed = NULL) {
+ageint_simulate <- function(..., distribution = "weibull", seed = NULL) {
 
-  dist_list <- c("weibull", "gompertz", "makeham", "invlomax")
-  if (!is.character(distribution) || length(distribution) != 1L ||
-      !distribution %in% dist_list)
-    stop("`distribution` must be one of: ",
-         paste(dist_list, collapse = ", "), call. = FALSE)
+  check_distribution(distribution)
 
   distribution_fn <- switch(
     distribution,
@@ -150,23 +146,15 @@ rsCall <- function(..., distribution = "weibull", seed = NULL) {
 
   X <- do.call(distribution_fn, p)
 
-  structure(X, params = pp, Ai = Ai, seed = seed,
-            distribution = distribution, class = "rsCall")
+  ageint_sample(values = as.numeric(X), params = pp, ai = Ai, seed = seed,
+                distribution = distribution)
 }
 
-#' @describeIn rsCall Print method: shows the sample size, distribution,
-#'   parameters and seed instead of the raw attributes.
-#' @param x An `rsCall` object.
-#' @param digits Number of significant digits shown.
-#' @export
-print.rsCall <- function(x, digits = 4, ...) {
-  pars <- attr(x, "params")
-  cat("<rsCall> ", length(x), " lifetimes from the ",
-      attr(x, "distribution"), " distribution\n", sep = "")
-  cat("  parameters: ",
-      paste(names(pars), signif(pars, digits), sep = " = ", collapse = ", "),
-      "\n", sep = "")
-  cat("  seed: ", attr(x, "seed"), "\n", sep = "")
-  print(signif(as.numeric(x), digits), ...)
-  invisible(x)
+# Internal: validate the `distribution` argument --------------------------
+check_distribution <- function(distribution) {
+  if (!is.character(distribution) || length(distribution) != 1L ||
+      !distribution %in% .distributions)
+    stop("`distribution` must be one of: ",
+         paste(.distributions, collapse = ", "), call. = FALSE)
+  invisible(TRUE)
 }

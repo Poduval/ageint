@@ -11,6 +11,6 @@
 #'   National Bureau of Standards*, 57(5), 273-316.
 #' @examples
 #' summary(bearings)
-#' r <- rsKDE(input = bearings, nq = NULL, bw_value = 21)
+#' r <- ageint_fit(input = bearings, nq = NULL, bw_value = 21)
 #' plot(r, ylim = c(0, 8))
 "bearings"
