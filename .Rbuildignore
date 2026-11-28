@@ -25,3 +25,4 @@
 ^vignettes/.*_files$
 ^README\.html$
 ^vignettes/articles$
+^\.quarto$
