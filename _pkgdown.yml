@@ -40,8 +40,8 @@ reference:
     desc: Density, distribution function and evaluation points used by the estimators.
     contents: [ageint_pdf, ageint_cdf, ageint_quantiles]
   - title: Monte Carlo summaries
-    desc: Bias, mean squared error and relative efficiency over many runs.
-    contents: [ageint_study, ageint_study-methods]
+    desc: Run many replications, optionally in parallel, and summarise bias, mean squared error and relative efficiency.
+    contents: [ageint_replicate, ageint_study, ageint_study-methods]
   - title: Data
     contents: [bearings]
   - title: Package

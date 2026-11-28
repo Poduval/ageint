@@ -105,6 +105,7 @@ flowchart LR
 | 🎲 simulate | `ageint_simulate()` | Weibull, Gompertz, Makeham, inverse Lomax, with the **true** $L_X$ and a stored seed |
 | 📐 estimate | `ageint_fit()` | $L_n$ and $L_k$ at sample quantiles (or at every observation) |
 | 🧱 building blocks | `ageint_pdf()`, `ageint_cdf()`, `ageint_quantiles()`, `ageint_kernel()`, `ageint_empirical()` | kernel density, empirical cdf, evaluation grid, the two estimators |
+| ⚡ replicate | `ageint_replicate()` | many runs, optionally in parallel (`cores`) |
 | 🔁 summarise | `ageint_study()` | bias, MSE and relative efficiency over Monte Carlo runs |
 | 🗃️ data | `bearings` | 23 ball-bearing lifetimes |
 

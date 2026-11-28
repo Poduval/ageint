@@ -9,6 +9,17 @@ package, versions 0.0.1 to 0.0.5, last updated in January 2022). The git history
 of this repository starts at the S7 refactoring that produced `ageint`; the
 earlier history is not kept here.
 
+## Faster simulation studies
+
+* Added `ageint_replicate()`, which runs many `ageint_fit()` replications, optionally
+  in parallel (`cores`, base `parallel`; or `backend = "future"` with `future.apply`),
+  and can return the `ageint_study()` summary directly (`study = TRUE`). Every run gets
+  its own seed derived from a master `seed`, so results do not depend on `cores`.
+* `ageint_pdf()` and `ageint_cdf()` are vectorised over `t` (matrix kernel sum and
+  `findInterval()` instead of an R loop); values are unchanged, and `ageint_kernel()`
+  and `ageint_fit()` run about 1.3 to 3 times faster.
+* `parallel` is a new dependency (part of base R); `future.apply` is suggested.
+
 ## S7 classes and new function names
 
 Results are now [S7](https://rconsortium.github.io/S7/) objects with validated
