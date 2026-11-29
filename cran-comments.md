@@ -8,14 +8,21 @@ This is the first CRAN submission of `ageint` (version 0.1.0).
 * GitHub Actions (commit 5db64e3): macOS (R release), Windows (R release),
   Ubuntu (R devel, release, oldrel-1)
 
-Windows and R-devel were tested on GitHub Actions; the package was not
-submitted to win-builder. It is pure R code with no compiled code.
+* win-builder incoming pre-tests (Windows and Debian)
+
+It is pure R code with no compiled code.
 
 ## R CMD check results
 
 0 errors | 0 warnings | 1 note
 
 * "New submission" (first release).
+* "Possibly misspelled words in DESCRIPTION": Gompertz, Lomax and Makeham are
+  proper names of lifetime distributions and are spelled correctly.
+
+The Debian pre-test also reported "Rd files without \usage" for the
+`*-methods` help pages; this is fixed (arguments are now documented in an
+"Arguments" section instead of `\arguments`).
 
 ## Notes for the reviewers
 
