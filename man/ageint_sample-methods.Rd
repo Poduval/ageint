@@ -3,16 +3,6 @@
 \name{ageint_sample-methods}
 \alias{ageint_sample-methods}
 \title{Methods for ageint_sample and ageint_quantiles objects}
-\arguments{
-\item{x}{An \link{ageint_sample} or \link{ageint_quantiles} object.}
-
-\item{i}{Index: positive, negative or logical subscript, as for a vector.}
-
-\item{digits}{Number of significant digits shown (default 4).}
-
-\item{...}{Further arguments passed to \code{\link[=print]{print()}} for \code{print()}; ignored by
-the others.}
-}
 \value{
 \code{print()} returns \code{x} invisibly, \code{format()} a character string,
 \code{length()} an integer, \code{[} and \code{as.numeric()} numeric vectors.
@@ -23,6 +13,17 @@ Both classes behave like numeric vectors: \code{length()}, \code{[}
 property. \code{print()} shows the sample together with its settings and
 \code{format()} returns a one-line description.
 }
+\section{Arguments}{
+
+\describe{
+\item{\code{x}}{An \link{ageint_sample} or \link{ageint_quantiles} object.}
+\item{\code{i}}{Index: positive, negative or logical subscript, as for a vector.}
+\item{\code{digits}}{Number of significant digits shown (default 4).}
+\item{\code{...}}{Further arguments passed to \code{\link[=print]{print()}} for \code{print()}; ignored
+by the others.}
+}
+}
+
 \examples{
 x <- ageint_simulate(n = 8, shape = 2, seed = 9)
 x

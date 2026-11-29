@@ -3,23 +3,6 @@
 \name{ageint_fit-methods}
 \alias{ageint_fit-methods}
 \title{Methods for ageint_fit objects}
-\arguments{
-\item{x}{An \link{ageint_fit} object.}
-
-\item{digits}{Number of significant digits shown (default 4).}
-
-\item{ylim}{Optional y-axis limits; by default chosen robustly from the
-finite estimates.}
-
-\item{legend}{Logical; draw a legend? Default \code{TRUE}.}
-
-\item{row.names, optional}{Ignored; present for compatibility with the
-\code{as.data.frame()} generic.}
-
-\item{...}{Further arguments passed to \code{\link[=print]{print()}} (\code{print}) or
-\code{\link[graphics:plot]{graphics::plot()}} (\code{plot}, which overrides the default axis labels and
-limits); ignored by the others.}
-}
 \value{
 \code{print()} and \code{plot()} return \code{x} invisibly, \code{format()} a character
 string and \code{as.data.frame()} a data frame.
@@ -32,6 +15,22 @@ returns a one-line description, and
 (\eqn{L_k}) estimates against \code{t}, together with the true ageing intensity
 function when it is known.
 }
+\section{Arguments}{
+
+\describe{
+\item{\code{x}}{An \link{ageint_fit} object.}
+\item{\code{digits}}{Number of significant digits shown (default 4).}
+\item{\code{ylim}}{Optional y-axis limits; by default chosen robustly from the
+finite estimates.}
+\item{\code{legend}}{Logical; draw a legend? Default \code{TRUE}.}
+\item{\code{row.names}, \code{optional}}{Ignored; present for compatibility with the
+\code{as.data.frame()} generic.}
+\item{\code{...}}{Further arguments passed to \code{\link[=print]{print()}} (\code{print}) or
+\code{\link[graphics:plot]{graphics::plot()}} (\code{plot}, which overrides the default axis labels and
+limits); ignored by the others.}
+}
+}
+
 \examples{
 r <- ageint_fit(n = 50, shape = 2, seed = 3)
 r

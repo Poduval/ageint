@@ -4,10 +4,14 @@
 #' with bias (MSE) of each estimator and the relative efficiency
 #' \eqn{RE = MSE(L_n)/MSE(L_k)}, and `plot()` draws bias and MSE per position.
 #'
-#' @param x,object An [ageint_study] object (`x` for `print()` and `plot()`,
-#'   `object` for `summary()`).
-#' @param ... Further arguments: passed to [print()] for `print()`, to
-#'   [graphics::matplot()] for `plot()`, ignored by `summary()`.
+#' @section Arguments:
+#' \describe{
+#'   \item{`x`, `object`}{An [ageint_study] object (`x` for `print()` and
+#'     `plot()`, `object` for `summary()`).}
+#'   \item{`...`}{Further arguments: passed to [print()] for `print()`, to
+#'     [graphics::matplot()] for `plot()`, ignored by `summary()`.}
+#' }
+#'
 #' @return `print()` and `plot()` return `x` invisibly. `summary()` returns a
 #'   data frame with columns `position`, `empirical` and `kernel` (bias (MSE),
 #'   formatted) and `RE`, the relative efficiency.

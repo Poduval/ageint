@@ -7,16 +7,20 @@
 #' (\eqn{L_k}) estimates against `t`, together with the true ageing intensity
 #' function when it is known.
 #'
-#' @param x An [ageint_fit] object.
-#' @param digits Number of significant digits shown (default 4).
-#' @param ylim Optional y-axis limits; by default chosen robustly from the
-#'   finite estimates.
-#' @param legend Logical; draw a legend? Default `TRUE`.
-#' @param row.names,optional Ignored; present for compatibility with the
-#'   `as.data.frame()` generic.
-#' @param ... Further arguments passed to [print()] (`print`) or
-#'   [graphics::plot()] (`plot`, which overrides the default axis labels and
-#'   limits); ignored by the others.
+#' @section Arguments:
+#' \describe{
+#'   \item{`x`}{An [ageint_fit] object.}
+#'   \item{`digits`}{Number of significant digits shown (default 4).}
+#'   \item{`ylim`}{Optional y-axis limits; by default chosen robustly from the
+#'     finite estimates.}
+#'   \item{`legend`}{Logical; draw a legend? Default `TRUE`.}
+#'   \item{`row.names`, `optional`}{Ignored; present for compatibility with the
+#'     `as.data.frame()` generic.}
+#'   \item{`...`}{Further arguments passed to [print()] (`print`) or
+#'     [graphics::plot()] (`plot`, which overrides the default axis labels and
+#'     limits); ignored by the others.}
+#' }
+#'
 #' @return `print()` and `plot()` return `x` invisibly, `format()` a character
 #'   string and `as.data.frame()` a data frame.
 #' @seealso [ageint_fit()]

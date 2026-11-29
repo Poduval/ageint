@@ -5,11 +5,15 @@
 #' property. `print()` shows the sample together with its settings and
 #' `format()` returns a one-line description.
 #'
-#' @param x An [ageint_sample] or [ageint_quantiles] object.
-#' @param i Index: positive, negative or logical subscript, as for a vector.
-#' @param digits Number of significant digits shown (default 4).
-#' @param ... Further arguments passed to [print()] for `print()`; ignored by
-#'   the others.
+#' @section Arguments:
+#' \describe{
+#'   \item{`x`}{An [ageint_sample] or [ageint_quantiles] object.}
+#'   \item{`i`}{Index: positive, negative or logical subscript, as for a vector.}
+#'   \item{`digits`}{Number of significant digits shown (default 4).}
+#'   \item{`...`}{Further arguments passed to [print()] for `print()`; ignored
+#'     by the others.}
+#' }
+#'
 #' @return `print()` returns `x` invisibly, `format()` a character string,
 #'   `length()` an integer, `[` and `as.numeric()` numeric vectors.
 #' @seealso [ageint_simulate()], [ageint_quantiles()]

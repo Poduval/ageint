@@ -3,13 +3,6 @@
 \name{ageint_study-methods}
 \alias{ageint_study-methods}
 \title{Methods for ageint_study objects}
-\arguments{
-\item{x, object}{An \link{ageint_study} object (\code{x} for \code{print()} and \code{plot()},
-\code{object} for \code{summary()}).}
-
-\item{...}{Further arguments: passed to \code{\link[=print]{print()}} for \code{print()}, to
-\code{\link[graphics:matplot]{graphics::matplot()}} for \code{plot()}, ignored by \code{summary()}.}
-}
 \value{
 \code{print()} and \code{plot()} return \code{x} invisibly. \code{summary()} returns a
 data frame with columns \code{position}, \code{empirical} and \code{kernel} (bias (MSE),
@@ -20,6 +13,16 @@ formatted) and \code{RE}, the relative efficiency.
 with bias (MSE) of each estimator and the relative efficiency
 \eqn{RE = MSE(L_n)/MSE(L_k)}, and \code{plot()} draws bias and MSE per position.
 }
+\section{Arguments}{
+
+\describe{
+\item{\code{x}, \code{object}}{An \link{ageint_study} object (\code{x} for \code{print()} and
+\code{plot()}, \code{object} for \code{summary()}).}
+\item{\code{...}}{Further arguments: passed to \code{\link[=print]{print()}} for \code{print()}, to
+\code{\link[graphics:matplot]{graphics::matplot()}} for \code{plot()}, ignored by \code{summary()}.}
+}
+}
+
 \examples{
 x <- lapply(rep(40, 5), ageint_fit, shape = 1, scale = 2, distribution = "weibull")
 r <- ageint_study(x)
