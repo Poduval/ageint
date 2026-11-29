@@ -9,41 +9,6 @@ plots). [`plot()`](https://rdrr.io/r/graphics/plot.default.html) draws
 the empirical (\\L_n\\) and kernel (\\L_k\\) estimates against `t`,
 together with the true ageing intensity function when it is known.
 
-## Arguments
-
-- x:
-
-  An
-  [ageint_fit](https://poduval.github.io/ageint/reference/ageint_fit.md)
-  object.
-
-- digits:
-
-  Number of significant digits shown (default 4).
-
-- ylim:
-
-  Optional y-axis limits; by default chosen robustly from the finite
-  estimates.
-
-- legend:
-
-  Logical; draw a legend? Default `TRUE`.
-
-- row.names, optional:
-
-  Ignored; present for compatibility with the
-  [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html)
-  generic.
-
-- ...:
-
-  Further arguments passed to
-  [`print()`](https://rdrr.io/r/base/print.html) (`print`) or
-  [`graphics::plot()`](https://rdrr.io/r/graphics/plot.default.html)
-  (`plot`, which overrides the default axis labels and limits); ignored
-  by the others.
-
 ## Value
 
 [`print()`](https://rdrr.io/r/base/print.html) and
@@ -52,6 +17,41 @@ invisibly, [`format()`](https://rdrr.io/r/base/format.html) a character
 string and
 [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html) a data
 frame.
+
+## Arguments
+
+- `x`:
+
+  An
+  [ageint_fit](https://poduval.github.io/ageint/reference/ageint_fit.md)
+  object.
+
+- `digits`:
+
+  Number of significant digits shown (default 4).
+
+- `ylim`:
+
+  Optional y-axis limits; by default chosen robustly from the finite
+  estimates.
+
+- `legend`:
+
+  Logical; draw a legend? Default `TRUE`.
+
+- `row.names`, `optional`:
+
+  Ignored; present for compatibility with the
+  [`as.data.frame()`](https://rdrr.io/r/base/as.data.frame.html)
+  generic.
+
+- `...`:
+
+  Further arguments passed to
+  [`print()`](https://rdrr.io/r/base/print.html) (`print`) or
+  [`graphics::plot()`](https://rdrr.io/r/graphics/plot.default.html)
+  (`plot`, which overrides the default axis labels and limits); ignored
+  by the others.
 
 ## See also
 

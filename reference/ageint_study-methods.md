@@ -7,25 +7,6 @@ MSE(L_n)/MSE(L_k)\\, and
 [`plot()`](https://rdrr.io/r/graphics/plot.default.html) draws bias and
 MSE per position.
 
-## Arguments
-
-- x, object:
-
-  An
-  [ageint_study](https://poduval.github.io/ageint/reference/ageint_study.md)
-  object (`x` for [`print()`](https://rdrr.io/r/base/print.html) and
-  [`plot()`](https://rdrr.io/r/graphics/plot.default.html), `object` for
-  [`summary()`](https://rdrr.io/r/base/summary.html)).
-
-- ...:
-
-  Further arguments: passed to
-  [`print()`](https://rdrr.io/r/base/print.html) for
-  [`print()`](https://rdrr.io/r/base/print.html), to
-  [`graphics::matplot()`](https://rdrr.io/r/graphics/matplot.html) for
-  [`plot()`](https://rdrr.io/r/graphics/plot.default.html), ignored by
-  [`summary()`](https://rdrr.io/r/base/summary.html).
-
 ## Value
 
 [`print()`](https://rdrr.io/r/base/print.html) and
@@ -33,6 +14,25 @@ MSE per position.
 invisibly. [`summary()`](https://rdrr.io/r/base/summary.html) returns a
 data frame with columns `position`, `empirical` and `kernel` (bias
 (MSE), formatted) and `RE`, the relative efficiency.
+
+## Arguments
+
+- `x`, `object`:
+
+  An
+  [ageint_study](https://poduval.github.io/ageint/reference/ageint_study.md)
+  object (`x` for [`print()`](https://rdrr.io/r/base/print.html) and
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html), `object` for
+  [`summary()`](https://rdrr.io/r/base/summary.html)).
+
+- `...`:
+
+  Further arguments: passed to
+  [`print()`](https://rdrr.io/r/base/print.html) for
+  [`print()`](https://rdrr.io/r/base/print.html), to
+  [`graphics::matplot()`](https://rdrr.io/r/graphics/matplot.html) for
+  [`plot()`](https://rdrr.io/r/graphics/plot.default.html), ignored by
+  [`summary()`](https://rdrr.io/r/base/summary.html).
 
 ## See also
 

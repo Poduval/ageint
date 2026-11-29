@@ -9,9 +9,16 @@ sample together with its settings and
 [`format()`](https://rdrr.io/r/base/format.html) returns a one-line
 description.
 
+## Value
+
+[`print()`](https://rdrr.io/r/base/print.html) returns `x` invisibly,
+[`format()`](https://rdrr.io/r/base/format.html) a character string,
+[`length()`](https://rdrr.io/r/base/length.html) an integer, `[` and
+[`as.numeric()`](https://rdrr.io/r/base/numeric.html) numeric vectors.
+
 ## Arguments
 
-- x:
+- `x`:
 
   An
   [ageint_sample](https://poduval.github.io/ageint/reference/ageint_sample.md)
@@ -19,26 +26,19 @@ description.
   [ageint_quantiles](https://poduval.github.io/ageint/reference/ageint_quantiles.md)
   object.
 
-- i:
+- `i`:
 
   Index: positive, negative or logical subscript, as for a vector.
 
-- digits:
+- `digits`:
 
   Number of significant digits shown (default 4).
 
-- ...:
+- `...`:
 
   Further arguments passed to
   [`print()`](https://rdrr.io/r/base/print.html) for
   [`print()`](https://rdrr.io/r/base/print.html); ignored by the others.
-
-## Value
-
-[`print()`](https://rdrr.io/r/base/print.html) returns `x` invisibly,
-[`format()`](https://rdrr.io/r/base/format.html) a character string,
-[`length()`](https://rdrr.io/r/base/length.html) an integer, `[` and
-[`as.numeric()`](https://rdrr.io/r/base/numeric.html) numeric vectors.
 
 ## See also
 
